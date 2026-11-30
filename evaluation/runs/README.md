@@ -36,6 +36,8 @@ Note the schema/prompt variant in the table below with every run.
 | 11 | 2026-11-17 | qwen2.5:14b-instruct | sharpened | static (ablation) | ✓ confirmed in 12 steps, 0 repair rounds |
 | 12 | 2026-11-24 | qwen2.5:14b-instruct | sharpened | dynamic enums | ✓ confirmed in 11 steps, 0 repair rounds — conference scenario |
 | 13 | 2026-11-24 | qwen2.5:14b-instruct | sharpened | static (ablation) | ✓ confirmed in 11 steps, 0 repair rounds — conference scenario |
+| 14 | 2026-11-30 | qwen2.5:7b-instruct | sharpened | dynamic enums | ✗ repeat-guard abort at step 7 — conference scenario |
+| 15 | 2026-11-30 | qwen2.5:7b-instruct | sharpened | static (ablation) | ✗ repeat-guard abort at step 13 — conference scenario |
 
 Reports for runs 1–5 were written to a session scratchpad and lost; the
 step transcripts are preserved in the research notes. Key finding of the
@@ -64,6 +66,25 @@ exists on two entities and the environment resolved it to the wrong
 (author) form. Dynamic enums guard against nonexistent labels but not
 against AMBIGUOUS ones; fixing that needs entity-scoped reference
 resolution or per-step reasoning guards (improvement-ladder rungs 2–3).
+
+Runs 14/15 are the 7B pair on the conference scenario and the FIRST
+divergence between the conditions. Both runs wanted to group the
+nonexistent field "isTrackOf" (a relation, not a field). Static (15)
+could say it, was rejected with a corrective field list, partially
+recovered, then repeated an already-successful group three times and
+hit the repeat guard at step 13 (it never tried `done`). Dynamic (14)
+could NOT say it - the enum masked the token - but masking does not
+remove the intention: the model degenerated to the nearest legal
+string, "Track title" twice in one group, and the guard aborted at
+step 7. Lesson: grammar-level enums REDIRECT hallucinated references
+into different invalid actions and fail silently, while environment
+rejections at least explain themselves; preventing the error needs
+admissible-action reasoning before generation (ladder rungs 2-3).
+Also: dynamic cost real latency on 7B (mean 17.6 s vs 7.7 s per step;
+on 14B it was neutral), presumably per-step grammar recompilation -
+unverified. And the repeat guard also fires on three identical
+SUCCESSFUL no-op repeats, aborting a stable state that only lacked
+`done`.
 
 Runs 6–9 repeated the full matrix with the fixed schema (staging Ollama,
 8 vCPU; original-prompt cells from a worktree that reverts only loop.py
