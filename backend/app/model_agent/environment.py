@@ -18,8 +18,11 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from rdflib import Graph
+
 from app.model_generator.builder import GeneratedModel
 from app.model_generator.editing import EditError, EditSession
+from app.model_generator.soundness import check_workflow_soundness
 from app.model_tester import run_model_test
 from app.model_tester.reasoning import check_trace_consistency
 from app.model_tester.violations import DeterministicDecider
@@ -35,6 +38,25 @@ from .actions import (
 #: checker is fed back to the agent verbatim, so it must be specific enough
 #: to act on (a validation report, a reasoner explanation, a failing oracle).
 Checker = Callable[[str, str], tuple[bool, str]]
+
+
+def workflow_sound(fam_ttl: str, shapes_ttl: str) -> tuple[bool, str]:
+    """Checker 0: the BBO workflow is sound (pure graph traversal, ~ms).
+
+    Van-der-Aalst-style soundness over the process layer: one start and
+    an end per container, no dangling flows, every node reachable from
+    the start, an end reachable from every node (loops can exit). The
+    cheapest checker in the cascade, so it runs first; see
+    ``model_generator/soundness.py``.
+    """
+    graph = Graph()
+    graph.parse(data=fam_ttl, format="turtle")
+    problems = check_workflow_soundness(graph)
+    if problems:
+        return False, "workflow soundness violated: " + "; ".join(problems)
+    return True, (
+        "the workflow is sound (every node reachable, completion always possible)"
+    )
 
 
 def pellet_consistent(fam_ttl: str, shapes_ttl: str) -> tuple[bool, str]:
@@ -80,7 +102,11 @@ def green_light(fam_ttl: str, shapes_ttl: str) -> tuple[bool, str]:
 
 #: Part D order: cheapest first, stop at the first red. (The FAM meta-shapes
 #: need no entry here - they are a post-condition inside render() itself.)
-DEFAULT_CHECKERS: tuple[Checker, ...] = (pellet_consistent, green_light)
+DEFAULT_CHECKERS: tuple[Checker, ...] = (
+    workflow_sound,
+    pellet_consistent,
+    green_light,
+)
 
 
 class EditEnv:

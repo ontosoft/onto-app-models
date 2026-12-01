@@ -4,7 +4,8 @@ Status: **steps 1–4 implemented** (2026-11-13) — Part A lives in `obop.owl`
 V 0.2, Part B in `backend/app/ontologies/fam-meta.shapes.ttl`, Part C in
 `model_generator/editing.py` plus the LLM loop in `backend/app/model_agent/`,
 and Part D's repair loop in `model_agent/environment.py`. Step 5 (workflow
-soundness) is open.
+soundness) is implemented in `model_generator/soundness.py` and runs first
+in the default checker cascade (`workflow_sound`).
 The draft specifies the three artifacts an LLM-based `model_generator` variant needs
 *before* any LLM is involved: an axiomatization of OBOP that makes bad designs
 inconsistent (Part A), SHACL meta-shapes that make incomplete designs invalid
