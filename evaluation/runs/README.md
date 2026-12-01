@@ -38,6 +38,8 @@ Note the schema/prompt variant in the table below with every run.
 | 13 | 2026-11-24 | qwen2.5:14b-instruct | sharpened | static (ablation) | ✓ confirmed in 11 steps, 0 repair rounds — conference scenario |
 | 14 | 2026-11-30 | qwen2.5:7b-instruct | sharpened | dynamic enums | ✗ repeat-guard abort at step 7 — conference scenario |
 | 15 | 2026-11-30 | qwen2.5:7b-instruct | sharpened | static (ablation) | ✗ repeat-guard abort at step 13 — conference scenario |
+| 16 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | dynamic + fixes + guard | ✗ repeat-guard abort at step 5 — conference scenario |
+| 17 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | static + fixes + guard | ✗ repeat-guard abort at step 5 — conference scenario |
 
 Reports for runs 1–5 were written to a session scratchpad and lost; the
 step transcripts are preserved in the research notes. Key finding of the
@@ -85,6 +87,18 @@ on 14B it was neutral), presumably per-step grammar recompilation -
 unverified. And the repeat guard also fires on three identical
 SUCCESSFUL no-op repeats, aborting a stable state that only lacked
 `done`.
+
+Runs 16/17 repeated the 7B pair after the run-14/15 fixes and the
+per-step guard (51337e8). The observation note works - the hallucinated
+"isTrackOf" is gone - but the error moved one level up: both conditions
+perseverated on a CROSS-FORM group ("Track title", "Chair name",
+"Affiliation"), correctly rejected three times, repeat-guard abort at
+step 5. No form hosts all three fields, so shared-form resolution cannot
+help, and the Pellet step guard never fired (guard_rejections 0 - the
+closed operations rarely produce inconsistencies). Cross-form grouping
+is exactly what the masked oneOf schema (rung 3, `--schema masked`)
+makes unutterable: the first sampled label commits the grammar to one
+form. Latency: dynamic again costs on 7B (11.4 vs 7.1 s/step).
 
 Runs 6–9 repeated the full matrix with the fixed schema (staging Ollama,
 8 vCPU; original-prompt cells from a worktree that reverts only loop.py
