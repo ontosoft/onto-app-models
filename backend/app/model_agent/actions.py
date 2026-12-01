@@ -132,6 +132,210 @@ def build_edit_schema(
     return schema
 
 
+def _masked_branch(
+    action: str, props: dict[str, Any], required: list[str]
+) -> dict[str, Any]:
+    """One ``oneOf`` branch: this action with EXACTLY its own parameters.
+
+    The decoder commits to a branch the moment it emits the ``action``
+    value: from then on the grammar can only derive this branch's keys,
+    enums and required list. That per-branch coupling of action and
+    parameters is what the flat EDIT_SCHEMA cannot express (hence its
+    globally-required ``position`` workaround). ``action`` is a one-value
+    enum rather than ``const`` because enum support in schema-to-grammar
+    converters is universal.
+    """
+    return {
+        "type": "object",
+        "properties": {
+            "reasoning": {
+                "type": "string",
+                "description": "One short sentence: why this operation.",
+            },
+            "action": {"type": "string", "enum": [action]},
+            **props,
+        },
+        "required": ["action", "reasoning", *required],
+    }
+
+
+def build_masked_schema(
+    forms: list[tuple[str, list[str]]],
+    relations_by_source: dict[str, list[str]],
+) -> dict[str, Any]:
+    """Admissible-action masking (ladder rung 3): the schema IS the menu.
+
+    The environment recomputes this schema from the symbolic model state
+    before every LLM call, so the decoding grammar offers exactly the
+    actions that are admissible RIGHT NOW - reasoning happens before
+    generation, then sampling chooses within the admissible set:
+
+    * an action that cannot apply is absent from the menu entirely
+      (``remove_relation`` without relations, ``move_entity`` with one
+      entity, ``group_fields`` when no form has two fields);
+    * ``group_fields`` scopes its ``fields`` enum per form: the first
+      sampled label commits the grammar to that form's array branch, so
+      every further label must come from the SAME form - cross-form
+      groups and wrongly bound duplicate labels (evaluation runs 12-15)
+      are unutterable;
+    * ``remove_relation`` gets one branch per source whose
+      ``property_iri`` enumerates only that source's existing relation
+      IRIs - removing what does not exist is unutterable.
+
+    Deliberate limits: ``add_relation.property_iri`` stays a free string
+    (the action mints NEW IRIs; the sh:datatype check in ``add_relation``
+    and the per-step guard stand behind it), duplicates inside one group
+    survive the grammar (``uniqueItems`` has no grammar encoding), and
+    numeric ``position`` bounds are advisory, as in
+    :func:`build_edit_schema`.
+
+    ``forms`` is (entity iri_token, field labels) per entity in current
+    order; ``relations_by_source`` maps an entity token to the relation
+    IRIs it currently stores.
+    """
+    entity_names = [name for name, _ in forms]
+    all_labels = [label for _, labels in forms for label in labels]
+    max_field_pos = max((len(labels) for _, labels in forms), default=1) - 1
+    branches: list[dict[str, Any]] = []
+
+    if all_labels:
+        branches.append(
+            _masked_branch(
+                "reorder_field",
+                {
+                    "field": {
+                        "type": "string",
+                        "enum": all_labels,
+                        "description": "The field label exactly as shown.",
+                    },
+                    "position": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": max(0, max_field_pos),
+                        "description": "Target position within its own form, 0-based.",
+                    },
+                },
+                ["field", "position"],
+            )
+        )
+    # One array branch PER FORM, each enumerating only that form's labels:
+    # the first sampled label picks the branch, the grammar then forces
+    # every further label onto the same form. Forms with fewer than two
+    # fields cannot host a row and get no branch.
+    per_form_groups = [
+        {
+            "type": "array",
+            "items": {"type": "string", "enum": list(labels)},
+            "minItems": 2,
+            "maxItems": len(labels),
+        }
+        for _, labels in forms
+        if len(labels) >= 2
+    ]
+    if per_form_groups:
+        branches.append(
+            _masked_branch(
+                "group_fields",
+                {
+                    "fields": {
+                        "description": "Two or more field labels of ONE form, "
+                        "rendered side by side in one row.",
+                        "oneOf": per_form_groups,
+                    },
+                },
+                ["fields"],
+            )
+        )
+    if len(entity_names) >= 2:
+        branches.append(
+            _masked_branch(
+                "move_entity",
+                {
+                    "entity": {"type": "string", "enum": list(entity_names)},
+                    "position": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": len(entity_names) - 1,
+                        "description": "Target position in the main sequence, 0-based.",
+                    },
+                },
+                ["entity", "position"],
+            )
+        )
+    branches.append(
+        _masked_branch(
+            "set_loop",
+            {
+                "entity": {"type": "string", "enum": list(entity_names)},
+                "looped": {
+                    "type": "boolean",
+                    "description": "true shows an 'Add another ...' button "
+                    "on the form, false removes it.",
+                },
+            },
+            ["entity", "looped"],
+        )
+    )
+    if len(entity_names) >= 2:
+        branches.append(
+            _masked_branch(
+                "add_relation",
+                {
+                    "source": {
+                        "type": "string",
+                        "enum": list(entity_names),
+                        "description": "The form whose instance stores the link.",
+                    },
+                    "target": {
+                        "type": "string",
+                        "enum": list(entity_names),
+                        "description": "The form whose instance is linked to.",
+                    },
+                    "property_iri": {
+                        "type": "string",
+                        "description": "Absolute IRI of the object property "
+                        "that stores the link.",
+                    },
+                    "multiple": {
+                        "type": "boolean",
+                        "description": "true if one source instance links "
+                        "many target instances.",
+                    },
+                },
+                ["source", "target", "property_iri"],
+            )
+        )
+    # One branch per source that HAS relations: choosing the source commits
+    # the grammar to that source's relation IRIs. No relations anywhere
+    # means remove_relation is simply not on the menu.
+    for source, iris in relations_by_source.items():
+        if iris:
+            branches.append(
+                _masked_branch(
+                    "remove_relation",
+                    {
+                        "source": {"type": "string", "enum": [source]},
+                        "property_iri": {"type": "string", "enum": list(iris)},
+                    },
+                    ["source", "property_iri"],
+                )
+            )
+    branches.append(_masked_branch("inspect", {}, []))
+    branches.append(
+        _masked_branch(
+            "done",
+            {
+                "rationale": {
+                    "type": "string",
+                    "description": "Why the design is good now.",
+                }
+            },
+            [],
+        )
+    )
+    return {"oneOf": branches}
+
+
 @dataclass
 class EditAction:
     """One decision of the design agent - the Python mirror of EDIT_SCHEMA.

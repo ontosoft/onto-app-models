@@ -24,7 +24,12 @@ from app.model_tester import run_model_test
 from app.model_tester.reasoning import check_trace_consistency
 from app.model_tester.violations import DeterministicDecider
 
-from .actions import EDIT_SCHEMA, EditAction, build_edit_schema
+from .actions import (
+    EDIT_SCHEMA,
+    EditAction,
+    build_edit_schema,
+    build_masked_schema,
+)
 
 #: A checker: (fam_ttl, shapes_ttl) -> (ok, detail). The detail of a red
 #: checker is fed back to the agent verbatim, so it must be specific enough
@@ -149,6 +154,26 @@ class EditEnv:
             - 1
         )
         return build_edit_schema(labels, names, max_position)
+
+    def masked_schema(self) -> dict[str, Any]:
+        """The admissible-action menu for the CURRENT state (rung 3).
+
+        The environment computes symbolically which operations can apply
+        right now and hands the decoder a ``oneOf`` of exactly those, with
+        per-form and per-source scoped enums - see
+        :func:`build_masked_schema`. Rebuilt per step, like
+        :meth:`edit_schema`.
+        """
+        forms = [
+            (ent.iri_token, [prop.label for prop in ent.properties])
+            for ent in self.session.entities
+        ]
+        relations = {
+            ent.iri_token: [rel.path for rel in ent.relationships]
+            for ent in self.session.entities
+            if ent.relationships
+        }
+        return build_masked_schema(forms, relations)
 
     def observe(self) -> str:
         """The agent's view: the IR summary, plus pending repair feedback.

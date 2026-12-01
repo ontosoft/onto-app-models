@@ -60,14 +60,15 @@ def run_edit_loop(
     decide: EditDecider,
     system_prompt: str,
     max_steps: int = 20,
-    dynamic_schema: bool = True,
+    schema_mode: str = "dynamic",
 ) -> Transcript:
     """Run the loop until the environment finishes or a guard trips.
 
-    ``dynamic_schema`` picks the action schema handed to the decider each
-    step: the environment's state-specialised one (enums of the names that
-    exist right now), or the static ``EDIT_SCHEMA`` as the ablation
-    baseline - everything else is identical between the two conditions.
+    ``schema_mode`` picks the action schema handed to the decider each
+    step - the three ablation conditions, everything else identical:
+    ``"static"`` is the fixed ``EDIT_SCHEMA`` baseline, ``"dynamic"``
+    enumerates the names that exist right now (rung 1), and ``"masked"``
+    is the admissible-action menu (rung 3, ``env.masked_schema()``).
 
     Termination is one of:
 
@@ -86,7 +87,12 @@ def run_edit_loop(
 
     for index in range(max_steps):
         observation = env.observe()
-        schema = env.edit_schema() if dynamic_schema else EDIT_SCHEMA
+        if schema_mode == "masked":
+            schema = env.masked_schema()
+        elif schema_mode == "dynamic":
+            schema = env.edit_schema()
+        else:
+            schema = EDIT_SCHEMA
         action, llm_ms = decide(
             system_prompt, _user_prompt(history, observation), schema
         )
@@ -225,7 +231,7 @@ def agentic_generate(
     max_steps: int = 20,
     max_repair_rounds: int = 5,
     checkers: tuple[Checker, ...] | None = None,
-    dynamic_schema: bool = True,
+    schema_mode: str = "dynamic",
     step_guard: Checker | None = None,
 ) -> AgenticResult:
     """Generate a model agentically: deterministic draft + LLM edits + checkers.
@@ -251,7 +257,7 @@ def agentic_generate(
         decide,
         system_prompt,
         max_steps=max_steps,
-        dynamic_schema=dynamic_schema,
+        schema_mode=schema_mode,
     )
     return AgenticResult(
         confirmed=env.confirmed,

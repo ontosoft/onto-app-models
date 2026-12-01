@@ -64,11 +64,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-repair-rounds", type=int, default=5)
     parser.add_argument(
         "--schema",
-        choices=("dynamic", "static"),
+        choices=("dynamic", "static", "masked"),
         default="dynamic",
-        help="Action schema per step: 'dynamic' = enums of the names that "
-        "currently exist in the model, 'static' = the fixed EDIT_SCHEMA "
-        "(ablation baseline)",
+        help="Action schema per step: 'static' = the fixed EDIT_SCHEMA "
+        "(ablation baseline), 'dynamic' = enums of the names that "
+        "currently exist in the model (rung 1), 'masked' = oneOf menu of "
+        "only the currently admissible actions (rung 3)",
     )
     parser.add_argument(
         "--step-guard",
@@ -105,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
         base=args.base,
         max_steps=args.max_steps,
         max_repair_rounds=args.max_repair_rounds,
-        dynamic_schema=(args.schema == "dynamic"),
+        schema_mode=args.schema,
         step_guard=pellet_consistent if args.step_guard == "pellet" else None,
     )
 

@@ -257,5 +257,53 @@ def test_dynamic_schema_tracks_the_session_state() -> None:
     assert "enum" in dynamic.schemas[0]["properties"]["entity"]  # type: ignore[index]
 
     static = ScriptedDecider([{"action": "done", "rationale": "ok"}])
-    agentic_generate(shapes, static, checkers=(_stub_green,), dynamic_schema=False)
+    agentic_generate(shapes, static, checkers=(_stub_green,), schema_mode="static")
     assert static.schemas[0] is EDIT_SCHEMA
+
+
+def test_masked_schema_is_the_admissible_action_menu() -> None:
+    """Rung 3: a oneOf branch per admissible action; group branches are
+    scoped to ONE form's labels, remove_relation enumerates only existing
+    relation IRIs per source, and 'position' is required only where it
+    belongs."""
+    from app.model_agent.environment import EditEnv
+    from app.model_generator.editing import EditSession
+
+    shapes = _restaurant_shapes()
+    session = EditSession.from_shacl(shapes)
+    env = EditEnv(session, shapes)
+
+    schema = env.masked_schema()
+    by_action: dict[str, list[dict[str, Any]]] = {}
+    for branch in schema["oneOf"]:
+        name = branch["properties"]["action"]["enum"][0]
+        by_action.setdefault(name, []).append(branch)
+
+    # Group branches: one per form with >= 2 fields, scoped to its labels.
+    per_form = by_action["group_fields"][0]["properties"]["fields"]["oneOf"]
+    assert [b["items"]["enum"] for b in per_form] == [
+        [p.label for p in ent.properties]
+        for ent in session.entities
+        if len(ent.properties) >= 2
+    ]
+
+    # remove_relation: one branch per source, only its existing IRIs.
+    assert {
+        b["properties"]["source"]["enum"][0]: b["properties"]["property_iri"]["enum"]
+        for b in by_action["remove_relation"]
+    } == {
+        ent.iri_token: [rel.path for rel in ent.relationships]
+        for ent in session.entities
+        if ent.relationships
+    }
+
+    # Per-branch required lists replace the flat schema's position hack.
+    assert "position" in by_action["reorder_field"][0]["required"]
+    assert "position" in by_action["move_entity"][0]["required"]
+    assert "position" not in by_action["done"][0]["required"]
+    assert "inspect" in by_action
+
+    # The loop hands the masked menu to the decider.
+    masked = ScriptedDecider([{"action": "done", "rationale": "ok"}])
+    agentic_generate(shapes, masked, checkers=(_stub_green,), schema_mode="masked")
+    assert "oneOf" in masked.schemas[0]  # type: ignore[operator]
