@@ -41,6 +41,7 @@ Note the schema/prompt variant in the table below with every run.
 | 16 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | dynamic + fixes + guard | ✗ repeat-guard abort at step 5 — conference scenario |
 | 17 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | static + fixes + guard | ✗ repeat-guard abort at step 5 — conference scenario |
 | 18 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | masked (rung 3+3b) | ✓ confirmed in 16 steps, 0 rejections — conference scenario, first 7B pass |
+| 19 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | masked + cycle detector | ✓ confirmed in 7 steps, 0 rejections — conference scenario |
 
 Reports for runs 1–5 were written to a session scratchpad and lost; the
 step transcripts are preserved in the research notes. Key finding of the
@@ -112,6 +113,16 @@ is also the fastest condition on 7B (6.5 s/step vs 7.1 static / 11.4
 dynamic). Honest caveat: steps 6-14 cycle `move form review` through
 positions 2-5 (legal, all different, so no guard catches cycles - a
 known gap), and the Pellet step guard again never fired.
+
+Run 19 repeated the masked condition with the cycle detector (d7181f5)
+in place: confirmed in 7 steps - two field moves, four single-form
+rows, done - with zero rejections, zero cycle warnings and a silent
+guard. Honest attribution: the detector never had to fire (the run
+simply did not cycle; Ollama at temperature 0 is not bit-deterministic
+across server sessions, so the trajectory differs from run 18 from
+step 0). What run 19 does establish is robustness: the masked-schema
+pass of run 18 was not a one-off - second consecutive 7B success, this
+time without any wandering.
 
 Runs 6–9 repeated the full matrix with the fixed schema (staging Ollama,
 8 vCPU; original-prompt cells from a worktree that reverts only loop.py
