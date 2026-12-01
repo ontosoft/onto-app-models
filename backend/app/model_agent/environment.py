@@ -173,7 +173,19 @@ class EditEnv:
             for ent in self.session.entities
             if ent.relationships
         }
-        return build_masked_schema(forms, relations)
+        # Rung 3b: the add_relation menu = the SPARQL-derived shapes
+        # vocabulary minus what each source already stores.
+        vocab = self.session.object_properties()
+        addable = {
+            ent.iri_token: [
+                (iri, max_one)
+                for iri, max_one in vocab
+                if iri not in {rel.path for rel in ent.relationships}
+            ]
+            for ent in self.session.entities
+        }
+        addable = {src: props for src, props in addable.items() if props}
+        return build_masked_schema(forms, relations, addable_relations=addable)
 
     def observe(self) -> str:
         """The agent's view: the IR summary, plus pending repair feedback.

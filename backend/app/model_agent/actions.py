@@ -162,6 +162,7 @@ def _masked_branch(
 def build_masked_schema(
     forms: list[tuple[str, list[str]]],
     relations_by_source: dict[str, list[str]],
+    addable_relations: dict[str, list[tuple[str, bool]]] | None = None,
 ) -> dict[str, Any]:
     """Admissible-action masking (ladder rung 3): the schema IS the menu.
 
@@ -182,16 +183,22 @@ def build_masked_schema(
       ``property_iri`` enumerates only that source's existing relation
       IRIs - removing what does not exist is unutterable.
 
-    Deliberate limits: ``add_relation.property_iri`` stays a free string
-    (the action mints NEW IRIs; the sh:datatype check in ``add_relation``
-    and the per-step guard stand behind it), duplicates inside one group
-    survive the grammar (``uniqueItems`` has no grammar encoding), and
-    numeric ``position`` bounds are advisory, as in
-    :func:`build_edit_schema`.
+    With ``addable_relations`` (rung 3b) the ``add_relation`` branch
+    becomes a menu too: one branch per (source, property) pair that the
+    SPARQL-derived shapes vocabulary backs and the source does not store
+    yet, with ``multiple`` grammar-locked to ``false`` for ``sh:maxCount
+    1`` properties. Without it (None), ``property_iri`` stays a free
+    string that can mint NEW IRIs - the sh:datatype check in
+    ``add_relation`` and the per-step guard stand behind it.
+
+    Deliberate limits: duplicates inside one group survive the grammar
+    (``uniqueItems`` has no grammar encoding), and numeric ``position``
+    bounds are advisory, as in :func:`build_edit_schema`.
 
     ``forms`` is (entity iri_token, field labels) per entity in current
     order; ``relations_by_source`` maps an entity token to the relation
-    IRIs it currently stores.
+    IRIs it currently stores; ``addable_relations`` maps a source token
+    to the (property IRI, single-valued) pairs it may still add.
     """
     entity_names = [name for name, _ in forms]
     all_labels = [label for _, labels in forms for label in labels]
@@ -276,7 +283,39 @@ def build_masked_schema(
             ["entity", "looped"],
         )
     )
-    if len(entity_names) >= 2:
+    if addable_relations is not None:
+        # Rung 3b: one branch per (source, vocabulary property) the source
+        # may still add. Choosing the pair is the whole decision; only the
+        # target (and, where the shapes allow it, 'multiple') stays open.
+        for source, props_list in addable_relations.items():
+            for iri, max_one in props_list:
+                branches.append(
+                    _masked_branch(
+                        "add_relation",
+                        {
+                            "source": {"type": "string", "enum": [source]},
+                            "target": {
+                                "type": "string",
+                                "enum": list(entity_names),
+                                "description": "The form whose instance is linked to.",
+                            },
+                            "property_iri": {"type": "string", "enum": [iri]},
+                            "multiple": (
+                                # sh:maxCount 1 in the shapes: the grammar
+                                # itself forbids a multiple connection.
+                                {"type": "boolean", "enum": [False]}
+                                if max_one
+                                else {
+                                    "type": "boolean",
+                                    "description": "true if one source "
+                                    "instance links many target instances.",
+                                }
+                            ),
+                        },
+                        ["source", "target", "property_iri"],
+                    )
+                )
+    elif len(entity_names) >= 2:
         branches.append(
             _masked_branch(
                 "add_relation",

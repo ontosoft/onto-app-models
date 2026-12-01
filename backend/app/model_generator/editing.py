@@ -58,6 +58,7 @@ class EditSession:
     per_form_validation: bool = True
     owl_axioms: bool = True
     _next_row: int = dataclass_field(default=0)
+    _object_properties: list[tuple[str, bool]] | None = dataclass_field(default=None)
 
     @classmethod
     def from_shacl(cls, shapes_ttl: str, base: str = DEFAULT_BASE) -> EditSession:
@@ -264,6 +265,37 @@ class EditSession:
             host = hosts[0]
             return [next((e, p) for e, p in c if e is host) for c in candidates]
         return [c[0] for c in candidates]
+
+    def object_properties(self) -> list[tuple[str, bool]]:
+        """The relation vocabulary of the input shapes, via SPARQL.
+
+        Every property some property shape declares with ``sh:node`` or
+        ``sh:class`` is an object property a connection may store;
+        ``sh:maxCount 1`` marks it single-valued, so its connection must
+        not be ``multiple``. This is what "relations backed by the
+        shapes" means operationally - the masked action schema turns the
+        result into the ``add_relation`` menu. Cached: the shapes graph
+        never changes during a session.
+        """
+        if self._object_properties is None:
+            rows = self.shapes.query(
+                """
+                SELECT DISTINCT ?p ?maxCount WHERE {
+                    ?shape sh:path ?p .
+                    { ?shape sh:node ?node } UNION { ?shape sh:class ?cls }
+                    OPTIONAL { ?shape sh:maxCount ?maxCount }
+                }
+                """,
+                initNs={"sh": SH},
+            )
+            found: dict[str, bool] = {}
+            for row in rows:
+                iri = str(row.p)  # type: ignore[union-attr]
+                count = row.maxCount  # type: ignore[union-attr]
+                max_one = count is not None and int(count.toPython()) <= 1
+                found[iri] = found.get(iri, False) or max_one
+            self._object_properties = sorted(found.items())
+        return self._object_properties
 
     # -------------------------------------------------------- transactions
 

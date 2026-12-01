@@ -307,3 +307,63 @@ def test_masked_schema_is_the_admissible_action_menu() -> None:
     masked = ScriptedDecider([{"action": "done", "rationale": "ok"}])
     agentic_generate(shapes, masked, checkers=(_stub_green,), schema_mode="masked")
     assert "oneOf" in masked.schemas[0]  # type: ignore[operator]
+
+
+def test_masked_add_relation_menu_comes_from_the_shapes() -> None:
+    """Rung 3b: add_relation branches enumerate only vocabulary-backed
+    object properties the source does not already store (SPARQL over the
+    input shapes); sh:maxCount 1 locks 'multiple' to false in the
+    grammar."""
+    from app.model_agent.environment import EditEnv
+    from app.model_generator.editing import EditSession
+
+    ttl = """
+    @prefix sh:  <http://www.w3.org/ns/shacl#> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+    @prefix x:   <http://example.org/x/> .
+    x:AShape a sh:NodeShape ; sh:targetClass x:A ; sh:order 0 ;
+        sh:property [ sh:path x:aName ; sh:datatype xsd:string ;
+                      sh:name "A name" ; sh:order 0 ] ;
+        sh:property [ sh:path x:hasB ; sh:node x:BShape ;
+                      sh:maxCount 1 ; sh:order 1 ] .
+    x:BShape a sh:NodeShape ; sh:targetClass x:B ; sh:order 1 ;
+        sh:property [ sh:path x:bName ; sh:datatype xsd:string ;
+                      sh:name "B name" ; sh:order 0 ] .
+    """
+    session = EditSession.from_shacl(ttl)
+    assert session.object_properties() == [("http://example.org/x/hasB", True)]
+
+    # 'a' already stores hasB, so nothing is addable for it; after
+    # removing the relation the menu offers the pair again, with
+    # 'multiple' grammar-locked to false (sh:maxCount 1).
+    env = EditEnv(session, ttl)
+    adds = [
+        b
+        for b in env.masked_schema()["oneOf"]
+        if b["properties"]["action"]["enum"][0] == "add_relation"
+    ]
+    assert ("a", "http://example.org/x/hasB") not in {
+        (
+            b["properties"]["source"]["enum"][0],
+            b["properties"]["property_iri"]["enum"][0],
+        )
+        for b in adds
+    }
+
+    session.remove_relation("a", "http://example.org/x/hasB")
+    adds = [
+        b
+        for b in env.masked_schema()["oneOf"]
+        if b["properties"]["action"]["enum"][0] == "add_relation"
+    ]
+    menu = {
+        (
+            b["properties"]["source"]["enum"][0],
+            b["properties"]["property_iri"]["enum"][0],
+        ): b["properties"]["multiple"]
+        for b in adds
+    }
+    assert menu[("a", "http://example.org/x/hasB")] == {
+        "type": "boolean",
+        "enum": [False],
+    }
