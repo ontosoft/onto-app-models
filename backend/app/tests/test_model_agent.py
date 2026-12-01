@@ -391,3 +391,54 @@ def test_masked_add_relation_menu_comes_from_the_shapes() -> None:
         "type": "boolean",
         "enum": [False],
     }
+
+
+def test_masked_add_relation_scopes_source_and_target_by_domain_range() -> None:
+    """Rung 3c: a property is offered only from sources whose class falls
+    under a declared domain (incl. rdfs:subClassOf inheritance), and its
+    target enum holds only entities under a declared range."""
+    from app.model_agent.environment import EditEnv
+    from app.model_generator.editing import EditSession
+
+    ttl = """
+    @prefix sh:   <http://www.w3.org/ns/shacl#> .
+    @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+    @prefix x:    <http://example.org/x/> .
+    x:C rdfs:subClassOf x:A .
+    x:AShape a sh:NodeShape ; sh:targetClass x:A ; sh:order 0 ;
+        sh:property [ sh:path x:aName ; sh:datatype xsd:string ;
+                      sh:name "A name" ; sh:order 0 ] ;
+        sh:property [ sh:path x:hasB ; sh:node x:BShape ; sh:order 1 ] .
+    x:BShape a sh:NodeShape ; sh:targetClass x:B ; sh:order 1 ;
+        sh:property [ sh:path x:bName ; sh:datatype xsd:string ;
+                      sh:name "B name" ; sh:order 0 ] .
+    x:CShape a sh:NodeShape ; sh:targetClass x:C ; sh:order 2 ;
+        sh:property [ sh:path x:cName ; sh:datatype xsd:string ;
+                      sh:name "C name" ; sh:order 0 ] .
+    """
+    session = EditSession.from_shacl(ttl)
+    assert session.relation_catalog() == {
+        "http://example.org/x/hasB": (
+            False,
+            frozenset({"http://example.org/x/A"}),
+            frozenset({"http://example.org/x/B"}),
+        )
+    }
+
+    env = EditEnv(session, ttl)
+    adds = [
+        b
+        for b in env.masked_schema()["oneOf"]
+        if b["properties"]["action"]["enum"][0] == "add_relation"
+    ]
+    menu = {
+        (
+            b["properties"]["source"]["enum"][0],
+            b["properties"]["property_iri"]["enum"][0],
+        ): b["properties"]["target"]["enum"]
+        for b in adds
+    }
+    # 'a' stores hasB already, 'b' (class B) falls under no domain of it;
+    # 'c' inherits domain A via rdfs:subClassOf. Targets are range-scoped.
+    assert menu == {("c", "http://example.org/x/hasB"): ["b"]}

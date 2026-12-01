@@ -173,18 +173,31 @@ class EditEnv:
             for ent in self.session.entities
             if ent.relationships
         }
-        # Rung 3b: the add_relation menu = the SPARQL-derived shapes
-        # vocabulary minus what each source already stores.
-        vocab = self.session.object_properties()
-        addable = {
-            ent.iri_token: [
-                (iri, max_one)
-                for iri, max_one in vocab
-                if iri not in {rel.path for rel in ent.relationships}
-            ]
-            for ent in self.session.entities
-        }
-        addable = {src: props for src, props in addable.items() if props}
+        # Rungs 3b+3c: the add_relation menu = the SPARQL-derived shapes
+        # vocabulary minus what each source already stores, scoped by
+        # domain/range subsumption - a property is offered only from
+        # sources whose class falls under a declared domain, and its
+        # target enum holds only entities whose class falls under a
+        # declared range.
+        catalog = self.session.relation_catalog()
+        all_entities = self.session.entities
+        addable: dict[str, list[tuple[str, bool, list[str]]]] = {}
+        for ent in all_entities:
+            stored = {rel.path for rel in ent.relationships}
+            src_supers = self.session.superclasses(ent.class_uri)
+            options: list[tuple[str, bool, list[str]]] = []
+            for iri, (max_one, domains, ranges) in catalog.items():
+                if iri in stored or not (domains & src_supers):
+                    continue
+                targets = [
+                    other.iri_token
+                    for other in all_entities
+                    if ranges & self.session.superclasses(other.class_uri)
+                ]
+                if targets:
+                    options.append((iri, max_one, targets))
+            if options:
+                addable[ent.iri_token] = options
         return build_masked_schema(forms, relations, addable_relations=addable)
 
     def observe(self) -> str:

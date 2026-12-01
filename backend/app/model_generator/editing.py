@@ -31,7 +31,7 @@ from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 
 from rdflib import Graph, URIRef
-from rdflib.namespace import SH
+from rdflib.namespace import RDFS, SH
 
 from .builder import GeneratedModel, assemble_model, serialize_model
 from .ir import EntitySpec, PropSpec, RelationSpec
@@ -58,7 +58,10 @@ class EditSession:
     per_form_validation: bool = True
     owl_axioms: bool = True
     _next_row: int = dataclass_field(default=0)
-    _object_properties: list[tuple[str, bool]] | None = dataclass_field(default=None)
+    _relation_catalog: dict[str, tuple[bool, frozenset[str], frozenset[str]]] | None = (
+        dataclass_field(default=None)
+    )
+    _superclasses: dict[str, frozenset[str]] = dataclass_field(default_factory=dict)
 
     @classmethod
     def from_shacl(cls, shapes_ttl: str, base: str = DEFAULT_BASE) -> EditSession:
@@ -266,36 +269,81 @@ class EditSession:
             return [next((e, p) for e, p in c if e is host) for c in candidates]
         return [c[0] for c in candidates]
 
-    def object_properties(self) -> list[tuple[str, bool]]:
+    def relation_catalog(
+        self,
+    ) -> dict[str, tuple[bool, frozenset[str], frozenset[str]]]:
         """The relation vocabulary of the input shapes, via SPARQL.
 
-        Every property some property shape declares with ``sh:node`` or
-        ``sh:class`` is an object property a connection may store;
-        ``sh:maxCount 1`` marks it single-valued, so its connection must
-        not be ``multiple``. This is what "relations backed by the
-        shapes" means operationally - the masked action schema turns the
-        result into the ``add_relation`` menu. Cached: the shapes graph
-        never changes during a session.
+        Maps every object property (``sh:path`` declared with ``sh:node``
+        or ``sh:class``) to ``(single_valued, domains, ranges)``: the
+        declaring shapes' ``sh:targetClass``es are its domains, the
+        referenced shape's target class (or the ``sh:class`` value) its
+        ranges, and ``sh:maxCount 1`` marks it single-valued. This is
+        what "relations backed by the shapes" means operationally - the
+        masked action schema turns it into the ``add_relation`` menu,
+        scoped by domain/range subsumption (rung 3c). Cached: the shapes
+        graph never changes during a session.
         """
-        if self._object_properties is None:
+        if self._relation_catalog is None:
             rows = self.shapes.query(
                 """
-                SELECT DISTINCT ?p ?maxCount WHERE {
-                    ?shape sh:path ?p .
-                    { ?shape sh:node ?node } UNION { ?shape sh:class ?cls }
-                    OPTIONAL { ?shape sh:maxCount ?maxCount }
+                SELECT DISTINCT ?domain ?p ?range ?maxCount WHERE {
+                    ?nodeShape sh:targetClass ?domain ; sh:property ?ps .
+                    ?ps sh:path ?p .
+                    { ?ps sh:node ?tShape . ?tShape sh:targetClass ?range }
+                    UNION
+                    { ?ps sh:class ?range }
+                    OPTIONAL { ?ps sh:maxCount ?maxCount }
                 }
                 """,
                 initNs={"sh": SH},
             )
-            found: dict[str, bool] = {}
+            agg: dict[str, tuple[bool, set[str], set[str]]] = {}
             for row in rows:
                 iri = str(row.p)  # type: ignore[union-attr]
                 count = row.maxCount  # type: ignore[union-attr]
                 max_one = count is not None and int(count.toPython()) <= 1
-                found[iri] = found.get(iri, False) or max_one
-            self._object_properties = sorted(found.items())
-        return self._object_properties
+                prev = agg.setdefault(iri, (False, set(), set()))
+                agg[iri] = (
+                    prev[0] or max_one,
+                    prev[1] | {str(row.domain)},  # type: ignore[union-attr]
+                    prev[2] | {str(row.range)},  # type: ignore[union-attr]
+                )
+            self._relation_catalog = {
+                iri: (m, frozenset(d), frozenset(r))
+                for iri, (m, d, r) in sorted(agg.items())
+            }
+        return self._relation_catalog
+
+    def object_properties(self) -> list[tuple[str, bool]]:
+        """The relation vocabulary as (iri, single_valued) pairs - the
+        domain/range-free view of :meth:`relation_catalog`."""
+        return [(iri, m) for iri, (m, _, _) in self.relation_catalog().items()]
+
+    def superclasses(self, class_iri: str) -> frozenset[str]:
+        """The class plus all its rdfs:subClassOf ancestors in the shapes.
+
+        The subsumption test behind the domain/range scoping of the
+        masked ``add_relation`` menu: an entity is an admissible source
+        of a property when its class is-or-descends-from a declared
+        domain (analogously for targets and ranges). Deliberately the
+        SINGLE plug point for richer reasoning: today a reflexive-
+        transitive RDFS closure (SHACL-only inputs declare no OWL class
+        axioms, so a DL classification would infer nothing more); once
+        the shapes import a real ontology, a Pellet-classified
+        subsumption table replaces this closure and nothing else needs
+        to change.
+        """
+        cached = self._superclasses.get(class_iri)
+        if cached is None:
+            cached = frozenset(
+                str(c)
+                for c in self.shapes.transitive_objects(
+                    URIRef(class_iri), RDFS.subClassOf
+                )
+            )
+            self._superclasses[class_iri] = cached
+        return cached
 
     # -------------------------------------------------------- transactions
 

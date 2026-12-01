@@ -162,7 +162,7 @@ def _masked_branch(
 def build_masked_schema(
     forms: list[tuple[str, list[str]]],
     relations_by_source: dict[str, list[str]],
-    addable_relations: dict[str, list[tuple[str, bool]]] | None = None,
+    addable_relations: dict[str, list[tuple[str, bool, list[str]]]] | None = None,
 ) -> dict[str, Any]:
     """Admissible-action masking (ladder rung 3): the schema IS the menu.
 
@@ -183,13 +183,15 @@ def build_masked_schema(
       ``property_iri`` enumerates only that source's existing relation
       IRIs - removing what does not exist is unutterable.
 
-    With ``addable_relations`` (rung 3b) the ``add_relation`` branch
+    With ``addable_relations`` (rungs 3b+3c) the ``add_relation`` branch
     becomes a menu too: one branch per (source, property) pair that the
     SPARQL-derived shapes vocabulary backs and the source does not store
-    yet, with ``multiple`` grammar-locked to ``false`` for ``sh:maxCount
-    1`` properties. Without it (None), ``property_iri`` stays a free
-    string that can mint NEW IRIs - the sh:datatype check in
-    ``add_relation`` and the per-step guard stand behind it.
+    yet, with the ``target`` enum scoped to the property's admissible
+    range entities (domain/range subsumption, computed by the caller)
+    and ``multiple`` grammar-locked to ``false`` for ``sh:maxCount 1``
+    properties. Without it (None), ``property_iri`` stays a free string
+    that can mint NEW IRIs - the sh:datatype check in ``add_relation``
+    and the per-step guard stand behind it.
 
     Deliberate limits: duplicates inside one group survive the grammar
     (``uniqueItems`` has no grammar encoding), and numeric ``position``
@@ -198,7 +200,8 @@ def build_masked_schema(
     ``forms`` is (entity iri_token, field labels) per entity in current
     order; ``relations_by_source`` maps an entity token to the relation
     IRIs it currently stores; ``addable_relations`` maps a source token
-    to the (property IRI, single-valued) pairs it may still add.
+    to the (property IRI, single-valued, admissible target tokens)
+    triples it may still add.
     """
     entity_names = [name for name, _ in forms]
     all_labels = [label for _, labels in forms for label in labels]
@@ -284,11 +287,12 @@ def build_masked_schema(
         )
     )
     if addable_relations is not None:
-        # Rung 3b: one branch per (source, vocabulary property) the source
-        # may still add. Choosing the pair is the whole decision; only the
-        # target (and, where the shapes allow it, 'multiple') stays open.
+        # Rungs 3b+3c: one branch per (source, vocabulary property) the
+        # source may still add. Choosing the pair is the whole decision;
+        # only the range-scoped target (and, where the shapes allow it,
+        # 'multiple') stays open.
         for source, props_list in addable_relations.items():
-            for iri, max_one in props_list:
+            for iri, max_one, targets in props_list:
                 branches.append(
                     _masked_branch(
                         "add_relation",
@@ -296,7 +300,9 @@ def build_masked_schema(
                             "source": {"type": "string", "enum": [source]},
                             "target": {
                                 "type": "string",
-                                "enum": list(entity_names),
+                                # Rung 3c: only entities whose class falls
+                                # under the property's declared range.
+                                "enum": list(targets),
                                 "description": "The form whose instance is linked to.",
                             },
                             "property_iri": {"type": "string", "enum": [iri]},
