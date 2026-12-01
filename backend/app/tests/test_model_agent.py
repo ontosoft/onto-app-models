@@ -173,6 +173,54 @@ def test_edit_action_schema_and_describe() -> None:
     }
 
 
+def test_step_guard_rolls_back_a_red_edit() -> None:
+    """Ladder rung 2: a mutating edit the guard vetoes is rolled back and
+    explained; with no guard (None) the same edit sticks. The stub guard
+    exercises the transaction mechanics without Java/Pellet."""
+    from app.model_agent.environment import EditEnv
+    from app.model_generator.editing import EditSession
+
+    shapes = _restaurant_shapes()
+    session = EditSession.from_shacl(shapes)
+    env = EditEnv(
+        session,
+        shapes,
+        step_guard=lambda fam_ttl, shapes_ttl: (False, "stub veto"),
+    )
+
+    before = session.summary()
+    outcome = env.apply(
+        EditAction(action="group_fields", fields=["Price", "Description"])
+    )
+    assert "rejected by the step guard" in outcome
+    assert "stub veto" in outcome
+    assert "rolled back" in outcome
+    assert session.summary() == before
+    assert env.guard_rejections == 1
+
+
+def test_noop_edits_nudge_towards_done() -> None:
+    """An accepted edit that changes nothing must say so and point to
+    'done' instead of repeating a plain 'ok' (run 15: the agent looped on
+    an already-existing group until the repeat guard killed the run)."""
+    from app.model_agent.environment import EditEnv
+    from app.model_generator.editing import EditSession
+
+    shapes = _restaurant_shapes()
+    session = EditSession.from_shacl(shapes)
+    env = EditEnv(session, shapes)
+
+    first = env.apply(
+        EditAction(action="group_fields", fields=["Price", "Description"])
+    )
+    assert first == "ok - the fields now share one horizontal row"
+    again = env.apply(
+        EditAction(action="group_fields", fields=["Price", "Description"])
+    )
+    assert "nothing changed" in again
+    assert "'done'" in again
+
+
 def test_dynamic_schema_tracks_the_session_state() -> None:
     """The per-step schema enumerates exactly the names that currently
     exist, follows mutations, and leaves the static EDIT_SCHEMA untouched;

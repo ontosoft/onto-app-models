@@ -18,6 +18,7 @@ from typing import Any
 
 from app.model_generator.templates import DEFAULT_BASE
 
+from .environment import pellet_consistent
 from .loop import EditDecider, OllamaEditDecider, agentic_generate
 
 
@@ -70,6 +71,14 @@ def main(argv: list[str] | None = None) -> int:
         "(ablation baseline)",
     )
     parser.add_argument(
+        "--step-guard",
+        choices=("pellet", "off"),
+        default="pellet",
+        help="Per-step semantic guard (ladder rung 2): render + Pellet "
+        "consistency after every mutating edit, rolled back on red; "
+        "'off' = only the checker cascade at 'done'",
+    )
+    parser.add_argument(
         "--num-ctx",
         type=int,
         default=8192,
@@ -86,9 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         shapes_ttl = fh.read()
 
     decide = _live(
-        OllamaEditDecider(
-            model=args.model, host=args.ollama_host, num_ctx=args.num_ctx
-        )
+        OllamaEditDecider(model=args.model, host=args.ollama_host, num_ctx=args.num_ctx)
     )
     print(f"designing with {args.model} ...", flush=True)
     result = agentic_generate(
@@ -99,6 +106,7 @@ def main(argv: list[str] | None = None) -> int:
         max_steps=args.max_steps,
         max_repair_rounds=args.max_repair_rounds,
         dynamic_schema=(args.schema == "dynamic"),
+        step_guard=pellet_consistent if args.step_guard == "pellet" else None,
     )
 
     print(
@@ -109,7 +117,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.report:
         # The run's condition belongs in the archived report: every file in
         # evaluation/runs/ must say by itself how it was produced.
-        data = result.to_dict() | {"schema": args.schema, "model": args.model}
+        data = result.to_dict() | {
+            "schema": args.schema,
+            "model": args.model,
+            "step_guard": args.step_guard,
+        }
         with open(args.report, "w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=2)
         print(f"Wrote {args.report}", file=sys.stderr)

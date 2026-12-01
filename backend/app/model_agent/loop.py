@@ -202,6 +202,7 @@ class AgenticResult:
     transcript: Transcript
     repair_rounds: int
     checker_reports: list[list[dict[str, object]]]
+    guard_rejections: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         """JSON-serializable form for the CLI's report file (the model's
@@ -209,6 +210,7 @@ class AgenticResult:
         return {
             "confirmed": self.confirmed,
             "repair_rounds": self.repair_rounds,
+            "guard_rejections": self.guard_rejections,
             "checker_reports": self.checker_reports,
             "transcript": self.transcript.to_dict(),
         }
@@ -224,6 +226,7 @@ def agentic_generate(
     max_repair_rounds: int = 5,
     checkers: tuple[Checker, ...] | None = None,
     dynamic_schema: bool = True,
+    step_guard: Checker | None = None,
 ) -> AgenticResult:
     """Generate a model agentically: deterministic draft + LLM edits + checkers.
 
@@ -240,6 +243,7 @@ def agentic_generate(
         shapes_ttl,
         checkers=checkers,
         max_repair_rounds=max_repair_rounds,
+        step_guard=step_guard,
     )
     system_prompt = build_design_prompt(shapes_ttl, instructions)
     transcript = run_edit_loop(
@@ -255,6 +259,7 @@ def agentic_generate(
         transcript=transcript,
         repair_rounds=env.repair_rounds,
         checker_reports=env.checker_reports,
+        guard_rejections=env.guard_rejections,
     )
 
 

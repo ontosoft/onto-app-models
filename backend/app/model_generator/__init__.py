@@ -1,9 +1,12 @@
 """model_generator — turn a SHACL shapes file into a complete OntoUI app model.
 
-Deterministic rule core (this package) builds the BBO process + OBOP UI layer +
-embedded validation SHACL from SHACL NodeShapes, mirroring the hand-built
-restaurant pattern. Optional LLM enrichment and the test/repair loop live
-outside the core.
+DETERMINISTIC BY CONTRACT: nothing in this package calls an LLM - the same
+input always produces the same model. The rule core builds the BBO process +
+OBOP UI layer + embedded validation SHACL from SHACL NodeShapes, mirroring
+the hand-built restaurant pattern. ``editing.py`` adds equally deterministic
+edit operations over the parsed IR; the LLM agent that *chooses* those
+operations lives in ``app.model_agent``, and the simulated test/repair loop
+in ``app.model_tester``.
 """
 
 from .builder import (

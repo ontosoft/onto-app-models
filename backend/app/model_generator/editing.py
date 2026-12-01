@@ -5,8 +5,9 @@ closed set of operations that manipulate the parsed IR - never raw Turtle -
 so every expressible edit is syntactically well-formed by construction. The
 unchanged builder renders the edited IR through the same pipeline as a
 deterministic generation (OWL axioms, embedded shapes, FAM meta-shape
-post-condition). A future LLM agent picks these operations via constrained
-decoding; until then they are a plain Python API.
+post-condition). The LLM agent in ``app.model_agent`` picks these operations
+via constrained decoding; this module itself stays deterministic and
+LLM-free - the same calls always yield the same IR.
 
 Error contract: an operation either applies or raises :class:`EditError`
 with a message precise enough to serve as repair feedback for an agent
@@ -15,7 +16,9 @@ with a message precise enough to serve as repair feedback for an agent
 Deliberately NOT in v1 (see the draft): ``merge_forms``/``split_form`` and
 cross-entity ``assign_field`` - one block populates one entity instance, so
 these need engine support for multi-shape blocks first (they would violate
-meta-shape M3c today). Layout expressiveness is a flat "row" grouping for
+meta-shape M3c today).
+
+Layout expressiveness is a flat "row" grouping for
 now; the known upgrade path is a LayoutSpec tree in the IR (sections, tabs -
 the natural moment to extend OBOP with that vocabulary), to which ``row``
 groups migrate trivially as one-level horizontal children.
@@ -23,10 +26,12 @@ groups migrate trivially as one-level horizontal children.
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 
-from rdflib import Graph
+from rdflib import Graph, URIRef
+from rdflib.namespace import SH
 
 from .builder import GeneratedModel, assemble_model, serialize_model
 from .ir import EntitySpec, PropSpec, RelationSpec
@@ -77,13 +82,22 @@ class EditSession:
         known = ", ".join(e.iri_token for e in self.entities)
         raise EditError(f"no entity named {name!r} - the entities are: {known}")
 
+    def field_candidates(self, name: str) -> list[tuple[EntitySpec, PropSpec]]:
+        """All form fields matching ``name`` by label or iri_token
+        (case-insensitive) - a label may exist on several forms."""
+        wanted = name.strip().casefold()
+        return [
+            (ent, prop)
+            for ent in self.entities
+            for prop in ent.properties
+            if wanted in (prop.label.casefold(), prop.iri_token.casefold())
+        ]
+
     def field(self, name: str) -> tuple[EntitySpec, PropSpec]:
         """Find a form field by label or iri_token (case-insensitive)."""
-        wanted = name.strip().casefold()
-        for ent in self.entities:
-            for prop in ent.properties:
-                if wanted in (prop.label.casefold(), prop.iri_token.casefold()):
-                    return ent, prop
+        matches = self.field_candidates(name)
+        if matches:
+            return matches[0]
         known = ", ".join(
             prop.label for ent in self.entities for prop in ent.properties
         )
@@ -108,7 +122,7 @@ class EditSession:
         """
         if len(field_names) < 2:
             raise EditError("group_fields needs at least two fields")
-        found = [self.field(name) for name in field_names]
+        found = self._resolve_group(field_names)
         entities = {id(ent) for ent, _ in found}
         if len(entities) > 1:
             placed = ", ".join(
@@ -123,6 +137,13 @@ class EditSession:
         if len(set(map(id, props))) != len(props):
             raise EditError("the same field appears twice in the group")
         ent = found[0][0]
+        rows = {prop.row for prop in props}
+        if (
+            len(rows) == 1
+            and (existing := next(iter(rows))) is not None
+            and len([p for p in ent.properties if p.row == existing]) == len(props)
+        ):
+            return existing  # exactly this group already exists
         row = self._next_row
         self._next_row += 1
         anchor = min(ent.properties.index(prop) for prop in props)
@@ -167,6 +188,17 @@ class EditSession:
                 "needs the object property to store, e.g. "
                 "http://schema.org/hasMenu"
             )
+        prop_ref = URIRef(property_iri)
+        if any(
+            (shape, SH.datatype, None) in self.shapes
+            for shape in self.shapes.subjects(SH.path, prop_ref)
+        ):
+            raise EditError(
+                f"{property_iri} is declared with sh:datatype in the input "
+                "shapes - it is a literal field property, not an object "
+                "property; a connection between entities needs an object "
+                "property IRI."
+            )
         if any(rel.path == property_iri for rel in source.relationships):
             raise EditError(
                 f"{source.iri_token!r} already has a relation {property_iri}"
@@ -207,6 +239,43 @@ class EditSession:
             for rel in ent.relationships
         )
 
+    def _resolve_group(
+        self, field_names: tuple[str, ...]
+    ) -> list[tuple[EntitySpec, PropSpec]]:
+        """Resolve group members together: a duplicate label (the same
+        field name on two forms) binds to the one form that can host the
+        whole group, when such a form exists; otherwise each name falls
+        back to its first match and the share-a-form check explains."""
+        candidates = []
+        for name in field_names:
+            matches = self.field_candidates(name)
+            if not matches:
+                known = ", ".join(
+                    prop.label for ent in self.entities for prop in ent.properties
+                )
+                raise EditError(f"no field named {name!r} - the fields are: {known}")
+            candidates.append(matches)
+        hosts = [
+            ent
+            for ent, _ in candidates[0]
+            if all(any(ent is other for other, _ in c) for c in candidates[1:])
+        ]
+        if hosts:
+            host = hosts[0]
+            return [next((e, p) for e, p in c if e is host) for c in candidates]
+        return [c[0] for c in candidates]
+
+    # -------------------------------------------------------- transactions
+
+    def snapshot(self) -> tuple[list[EntitySpec], int]:
+        """Deep copy of the editable state, so an already-applied edit can
+        be rolled back (the per-step guard's transaction boundary)."""
+        return copy.deepcopy(self.entities), self._next_row
+
+    def restore(self, snap: tuple[list[EntitySpec], int]) -> None:
+        """Roll back to a snapshot taken before a rejected edit."""
+        self.entities, self._next_row = snap
+
     # ------------------------------------------------------------- output
 
     def summary(self) -> str:
@@ -221,6 +290,11 @@ class EditSession:
             for rel in ent.relationships:
                 many = " (multiple)" if rel.multiple else ""
                 lines.append(f"  - relation {rel.path} -> {rel.target_iri_token}{many}")
+        if any(ent.relationships for ent in self.entities):
+            lines.append(
+                "(relations are connections between forms, not form fields - "
+                "field operations accept only the field labels listed above)"
+            )
         return "\n".join(lines)
 
     def render(self) -> GeneratedModel:

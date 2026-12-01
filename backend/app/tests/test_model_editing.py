@@ -30,6 +30,46 @@ def _restaurant_shapes() -> str:
     return (EXAMPLES / "restaurant.shapes.ttl").read_text(encoding="utf-8")
 
 
+def _conference_shapes() -> str:
+    return (EXAMPLES / "conference.shapes.ttl").read_text(encoding="utf-8")
+
+
+def test_group_binds_duplicate_labels_to_the_shared_form() -> None:
+    """'Affiliation' exists on author AND reviewer; grouped together with
+    'Reviewer name' it must bind to the reviewer form - first-match
+    resolution broke exactly this in evaluation runs 12-15."""
+    session = EditSession.from_shacl(_conference_shapes())
+    row = session.group_fields("Reviewer name", "Affiliation")
+    reviewer = session.entity("reviewer")
+    assert [p.label for p in reviewer.properties if p.row == row] == [
+        "Reviewer name",
+        "Affiliation",
+    ]
+    author = session.entity("author")
+    assert all(p.row is None for p in author.properties)
+
+
+def test_add_relation_refuses_a_datatype_property() -> None:
+    """A connection needs an object property; an IRI the input shapes
+    declare with sh:datatype (a literal field like r:price) is rejected
+    with an explanation - domain/range reasoning from the shapes graph."""
+    session = EditSession.from_shacl(_restaurant_shapes())
+    with pytest.raises(EditError, match="sh:datatype"):
+        session.add_relation(
+            "menu", "dish", "http://example.org/generated/restaurant/price"
+        )
+
+
+def test_group_fields_is_idempotent() -> None:
+    """Re-grouping an existing row returns the same row id and leaves the
+    IR untouched (no fresh row ids for no-ops - run 15 looped on this)."""
+    session = EditSession.from_shacl(_restaurant_shapes())
+    first = session.group_fields("Price", "Description")
+    before = session.summary()
+    assert session.group_fields("Price", "Description") == first
+    assert session.summary() == before
+
+
 def test_edited_model_earns_the_green_light() -> None:
     """Group Price+Description into a row and move Description first: the
     rendered model must still pass meta-shapes AND a full cooperative run

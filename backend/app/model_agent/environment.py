@@ -94,11 +94,18 @@ class EditEnv:
         shapes_ttl: str,
         checkers: tuple[Checker, ...] | None = None,
         max_repair_rounds: int = 5,
+        step_guard: Checker | None = None,
     ) -> None:
         self.session = session
         self.shapes_ttl = shapes_ttl
         self.checkers = DEFAULT_CHECKERS if checkers is None else checkers
         self.max_repair_rounds = max_repair_rounds
+        #: Ladder rung 2: a checker run after EVERY mutating edit on the
+        #: hypothetical result; red rolls the edit back with an explanation
+        #: (None = off, the pre-rung-2 behaviour).
+        self.step_guard = step_guard
+        #: Edits the step guard rejected and rolled back.
+        self.guard_rejections = 0
         #: Failed 'done' attempts so far (= repair rounds used).
         self.repair_rounds = 0
         #: One list per 'done' attempt: [{"checker", "passed", "detail"}, ...]
@@ -161,8 +168,37 @@ class EditEnv:
 
     def apply(self, action: EditAction) -> str:
         """Apply one action and report the outcome as a short text."""
+        guard = self.step_guard
+        guarded = guard is not None and action.action not in ("inspect", "done")
         try:
-            return self._dispatch(action)
+            before = self.session.summary()
+            snap = self.session.snapshot() if guarded else None
+            outcome = self._dispatch(action)
+            if not outcome.startswith("ok"):
+                return outcome
+            if self.session.summary() == before:
+                # An accepted edit that changed nothing (an existing group
+                # re-grouped, a field moved onto its own position): say so
+                # and point to 'done' instead of letting the agent spin.
+                return (
+                    "ok, but nothing changed - the model already looked "
+                    "like this. If the design is finished, answer with "
+                    "the 'done' action."
+                )
+            if guard is not None and snap is not None:
+                # Ladder rung 2: check the hypothetical result symbolically
+                # NOW, roll back on red - immediate, explained feedback
+                # instead of a late red light at 'done'.
+                ok, detail = guard(self.session.render().rdf, self.shapes_ttl)
+                if not ok:
+                    self.session.restore(snap)
+                    self.guard_rejections += 1
+                    return (
+                        "rejected by the step guard: this edit would break "
+                        f"the model - {detail}. The edit was rolled back; "
+                        "the model is unchanged."
+                    )
+            return outcome
         except EditError as err:
             # The operation refused to apply; its message is written as
             # repair feedback ("no field named X - the fields are: ...").
