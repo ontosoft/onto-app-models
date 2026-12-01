@@ -43,6 +43,7 @@ Note the schema/prompt variant in the table below with every run.
 | 18 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | masked (rung 3+3b) | ✓ confirmed in 16 steps, 0 rejections — conference scenario, first 7B pass |
 | 19 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | masked + cycle detector | ✓ confirmed in 7 steps, 0 rejections — conference scenario |
 | 20 | 2026-12-01 | qwen2.5:14b-instruct | sharpened | masked + cycle detector | ✓ confirmed in 12 steps, 0 rejections — conference scenario |
+| 21 | 2026-12-02 | qwen2.5:7b-instruct | sharpened | masked + 3c menu | ✓ confirmed in 7 steps, 0 rejections — conference scenario, sequence identical to run 19 |
 
 Reports for runs 1–5 were written to a session scratchpad and lost; the
 step transcripts are preserved in the research notes. Key finding of the
@@ -135,6 +136,14 @@ the field's own position answered "nothing changed - if finished,
 say done", and step 11 was `done`. Masked therefore passes on BOTH
 model sizes (7B: runs 18/19 after an 0/4 record; 14B: run 20), at
 ~16 s/step on 14B - no latency penalty.
+
+Run 21 measured the domain/range-scoped menu (rung 3c, 403ac03: 10
+branches instead of 52, add_relation absent on the complete draft):
+action sequence and latency identical to run 19 - a behavioural null
+result, because the model never wanted add_relation on this scenario.
+The gain is structural and shown by construction: 42 declaration-
+violating (source, property) pairs left the search space at zero cost,
+mirroring the dynamic-enum lesson from runs 10/11.
 
 Runs 6–9 repeated the full matrix with the fixed schema (staging Ollama,
 8 vCPU; original-prompt cells from a worktree that reverts only loop.py
