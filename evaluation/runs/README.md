@@ -42,6 +42,7 @@ Note the schema/prompt variant in the table below with every run.
 | 17 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | static + fixes + guard | ✗ repeat-guard abort at step 5 — conference scenario |
 | 18 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | masked (rung 3+3b) | ✓ confirmed in 16 steps, 0 rejections — conference scenario, first 7B pass |
 | 19 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | masked + cycle detector | ✓ confirmed in 7 steps, 0 rejections — conference scenario |
+| 20 | 2026-12-01 | qwen2.5:14b-instruct | sharpened | masked + cycle detector | ✓ confirmed in 12 steps, 0 rejections — conference scenario |
 
 Reports for runs 1–5 were written to a session scratchpad and lost; the
 step transcripts are preserved in the research notes. Key finding of the
@@ -123,6 +124,17 @@ across server sessions, so the trajectory differs from run 18 from
 step 0). What run 19 does establish is robustness: the masked-schema
 pass of run 18 was not a one-off - second consecutive 7B success, this
 time without any wandering.
+
+Run 20 completes the masked matrix upwards: 14B confirmed in 12 steps
+with zero rejections. It followed the exact runs-12/13 plan for the
+first six steps, then sailed through the old failure point - the
+reviewer "Affiliation" group that was rejected twice back then is a
+regular success under the per-form grammar. Step 10 is the first
+field sighting of the no-op nudge working as designed: a move onto
+the field's own position answered "nothing changed - if finished,
+say done", and step 11 was `done`. Masked therefore passes on BOTH
+model sizes (7B: runs 18/19 after an 0/4 record; 14B: run 20), at
+~16 s/step on 14B - no latency penalty.
 
 Runs 6–9 repeated the full matrix with the fixed schema (staging Ollama,
 8 vCPU; original-prompt cells from a worktree that reverts only loop.py
