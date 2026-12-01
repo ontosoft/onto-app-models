@@ -40,6 +40,7 @@ Note the schema/prompt variant in the table below with every run.
 | 15 | 2026-11-30 | qwen2.5:7b-instruct | sharpened | static (ablation) | ✗ repeat-guard abort at step 13 — conference scenario |
 | 16 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | dynamic + fixes + guard | ✗ repeat-guard abort at step 5 — conference scenario |
 | 17 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | static + fixes + guard | ✗ repeat-guard abort at step 5 — conference scenario |
+| 18 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | masked (rung 3+3b) | ✓ confirmed in 16 steps, 0 rejections — conference scenario, first 7B pass |
 
 Reports for runs 1–5 were written to a session scratchpad and lost; the
 step transcripts are preserved in the research notes. Key finding of the
@@ -99,6 +100,18 @@ closed operations rarely produce inconsistencies). Cross-form grouping
 is exactly what the masked oneOf schema (rung 3, `--schema masked`)
 makes unutterable: the first sampled label commits the grammar to one
 form. Latency: dynamic again costs on 7B (11.4 vs 7.1 s/step).
+
+Run 18 is the masked-schema measurement (6fc080a + a482c22, 52-branch
+oneOf menu incl. the SPARQL-derived add_relation pairs): 7B passes the
+conference scenario FOR THE FIRST TIME - confirmed in 16 steps with
+ZERO rejections, where runs 14-17 all aborted. Steps 0-4 are exactly
+the five semantic one-form rows whose cross-form variant killed the
+earlier runs: the first sampled label commits the grammar to one form,
+so the model's grouping intention could only come out correct. Masked
+is also the fastest condition on 7B (6.5 s/step vs 7.1 static / 11.4
+dynamic). Honest caveat: steps 6-14 cycle `move form review` through
+positions 2-5 (legal, all different, so no guard catches cycles - a
+known gap), and the Pellet step guard again never fired.
 
 Runs 6–9 repeated the full matrix with the fixed schema (staging Ollama,
 8 vCPU; original-prompt cells from a worktree that reverts only loop.py
