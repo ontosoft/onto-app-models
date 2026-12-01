@@ -52,6 +52,7 @@ from app.model_tester.agent_core import (
     run_agent,
 )
 from app.model_tester.env_protocol import ProtocolEnv
+from app.model_tester.ltl import ltl_run_properties
 from app.model_tester.oracles import OracleResult, fam_well_formed, shacl_round_trip
 from app.model_tester.reasoning import check_trace_consistency
 from app.model_tester.violations import DeterministicDecider
@@ -151,6 +152,11 @@ def run_model_test(
                 "data that violates the shapes",
             )
         )
+
+    # Oracle: temporal run properties - LTL_f over the recorded trace
+    # (Part E row 4): rejections re-present the same form, decisions only
+    # after actions, some form was shown. Microseconds, every mode.
+    oracles.append(ltl_run_properties(env.trace))
 
     if dl_oracle:
         # Oracle 3: the observed trace must not contradict the model (Pellet).

@@ -327,7 +327,7 @@ Evaluation design (the publishable experiment):
 | OWL-DL (Pellet/HermiT) | "Does the design contradict the vocabulary?" (A1–A5); trace consistency | engine load check, `dl_trace_consistency` oracle | exists; Part A sharpens it |
 | SHACL / CWA | "Is the design structurally complete?" (M1–M7); "does collected data conform?" | pySHACL | data side exists; meta-shapes are Part B |
 | Workflow soundness (Petri-net style, van der Aalst) | "Does every run terminate? Is every form reachable? Can every loop exit?" over the BBO layer | BPMN export exists → check option-to-complete / no-dead-activity on it | **new**; the natural third checker, and the honest answer to loops — M5 approximates reachability, soundness proves it |
-| Temporal (LTL over traces) | "Every rejected submit is eventually followed by the same form" and similar run properties | checkable over the tester's existing `TraceStep` sequences | cheap to add to the oracle family later |
+| Temporal (LTL over traces) | "Every rejected submit is eventually followed by the same form" and similar run properties | LTL_f evaluator + properties P1–P3 in `model_tester/ltl.py`, oracle `ltl_run_properties` in every `run_model_test` | implemented |
 
 The matrix is also the paper's framing: one generated artifact, four
 complementary logics, each catching a failure class the others cannot —
