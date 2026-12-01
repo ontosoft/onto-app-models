@@ -199,6 +199,30 @@ def test_step_guard_rolls_back_a_red_edit() -> None:
     assert env.guard_rejections == 1
 
 
+def test_cycle_detector_warns_then_aborts() -> None:
+    """Moving a form back and forth changes the state every step, so
+    neither the repeat guard nor the no-op nudge fires - the cycle
+    detector must warn on the second visit of a state and abort on the
+    third (run 18 burned 9 steps circling a form through 4 positions)."""
+    shapes = _restaurant_shapes()
+    decide = ScriptedDecider(
+        [
+            {"action": "move_entity", "entity": "menu", "position": 2},
+            {"action": "move_entity", "entity": "menu", "position": 1},
+            {"action": "move_entity", "entity": "menu", "position": 2},
+            {"action": "move_entity", "entity": "menu", "position": 1},
+        ]
+    )
+    result = agentic_generate(shapes, decide, checkers=(_stub_green,))
+    transcript = result.transcript
+    assert transcript.aborted
+    assert "same state" in (transcript.reason or "")
+    # Second visits of the draft state / the moved state carry the note.
+    assert "going in circles" in transcript.steps[1].outcome
+    assert "going in circles" in transcript.steps[2].outcome
+    assert len(transcript.steps) == 4
+
+
 def test_noop_edits_nudge_towards_done() -> None:
     """An accepted edit that changes nothing must say so and point to
     'done' instead of repeating a plain 'ok' (run 15: the agent looped on

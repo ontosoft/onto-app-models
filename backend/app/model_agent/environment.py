@@ -203,6 +203,16 @@ class EditEnv:
             )
         return text
 
+    def state_fingerprint(self) -> str:
+        """The current model state as a comparable string (the summary).
+
+        The loop compares fingerprints across steps to detect CYCLES:
+        edit sequences whose single steps all change something but whose
+        sum returns to an earlier state (run 18 circled a form through
+        four positions - no per-step check can see that).
+        """
+        return self.session.summary()
+
     def apply(self, action: EditAction) -> str:
         """Apply one action and report the outcome as a short text."""
         guard = self.step_guard

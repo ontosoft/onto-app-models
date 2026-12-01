@@ -75,15 +75,23 @@ def run_edit_loop(
     * ``env.finished`` after an apply - either a confirmed candidate or an
       exhausted repair budget (the environment distinguishes them via
       ``env.confirmed``; the transcript's verdict mirrors that),
-    * the identical operation three times in a row (stuck agent), or
+    * the identical operation three times in a row (stuck agent),
+    * the model state reached for the THIRD time (cycling agent: every
+      step changes something, but the sum goes in circles - the second
+      visit already gets a warning note in the outcome), or
     * ``max_steps`` exhausted.
 
-    The last two mark the transcript ``aborted``, same as the tester loop.
+    The last three mark the transcript ``aborted``, same as the tester loop.
     """
     transcript = Transcript(mode="design")
     history: list[str] = []
     repeats = 0
     last_described = ""
+    # Cycle detection counts VISITED STATES, not actions: a rejected or
+    # no-op step leaves the state unchanged and is deliberately not
+    # counted (the repeat guard and the no-op nudge own those cases).
+    prev_state = env.state_fingerprint()
+    state_visits: dict[str, int] = {prev_state: 1}
 
     for index in range(max_steps):
         observation = env.observe()
@@ -99,12 +107,32 @@ def run_edit_loop(
         logger.debug("design agent step %d: %s", index, action.describe())
 
         outcome = env.apply(action)
+        state = env.state_fingerprint()
+        revisits = 0
+        if state != prev_state:
+            revisits = state_visits.get(state, 0) + 1
+            state_visits[state] = revisits
+            prev_state = state
+            if revisits == 2:
+                outcome += (
+                    " [note: the model is back in a state it was in some "
+                    "steps ago - the edits are going in circles. If the "
+                    "design is finished, answer with the 'done' action.]"
+                )
         transcript.steps.append(Step(index, observation, action, outcome, llm_ms))
         history.append(f"step {index}: {action.describe()} -> {outcome}")
 
         if env.finished:
             transcript.verdict = "pass" if env.confirmed else "fail"
             transcript.reason = outcome
+            return transcript
+
+        if revisits >= 3:
+            transcript.aborted = True
+            transcript.reason = (
+                "aborted: the edits returned to the same state 3 times "
+                "(cycling without progress)"
+            )
             return transcript
 
         described = action.describe()
