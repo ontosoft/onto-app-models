@@ -90,6 +90,11 @@ def main(argv: list[str] | None = None) -> int:
         "-o", "--output", help="Write the confirmed model's Turtle here"
     )
     parser.add_argument("--report", help="Write the full run report (JSON) here")
+    parser.add_argument(
+        "--prov",
+        help="Write the edit trajectory as a PROV-O Turtle graph here "
+        "(rung 4: queryable provenance for the generated model)",
+    )
     args = parser.parse_args(argv)
 
     with open(args.shapes, encoding="utf-8") as fh:
@@ -126,6 +131,19 @@ def main(argv: list[str] | None = None) -> int:
         with open(args.report, "w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=2)
         print(f"Wrote {args.report}", file=sys.stderr)
+    if args.prov:
+        from .provenance import trajectory_graph
+
+        graph = trajectory_graph(
+            result,
+            shapes_ttl,
+            llm_model=args.model,
+            schema_mode=args.schema,
+            step_guard=args.step_guard,
+            base=args.base,
+        )
+        graph.serialize(destination=args.prov, format="turtle")
+        print(f"Wrote {args.prov}", file=sys.stderr)
     if result.model is not None:
         if args.output:
             with open(args.output, "w", encoding="utf-8") as fh:

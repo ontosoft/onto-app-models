@@ -199,6 +199,48 @@ def test_step_guard_rolls_back_a_red_edit() -> None:
     assert env.guard_rejections == 1
 
 
+def test_trajectory_provenance_graph() -> None:
+    """Rung 4: the edit trajectory becomes a queryable PROV-O graph -
+    one DesignRun, one EditStep per step chained via wasInformedBy, the
+    confirmed model wasGeneratedBy the run, and SPARQL can ask which
+    step grouped fields."""
+    from rdflib import RDF
+    from rdflib.namespace import PROV
+
+    from app.model_agent.provenance import EDIT, trajectory_graph
+
+    shapes = _restaurant_shapes()
+    decide = ScriptedDecider(
+        [
+            {"action": "group_fields", "fields": ["Price", "Description"]},
+            {"action": "done", "rationale": "ok"},
+        ]
+    )
+    result = agentic_generate(shapes, decide, checkers=(_stub_green,))
+    graph = trajectory_graph(
+        result,
+        shapes,
+        llm_model="scripted",
+        schema_mode="dynamic",
+        step_guard="off",
+    )
+
+    runs = list(graph.subjects(RDF.type, EDIT.DesignRun))
+    assert len(runs) == 1
+    steps = list(graph.subjects(RDF.type, EDIT.EditStep))
+    assert len(steps) == 2
+    assert len(list(graph.subject_objects(PROV.wasInformedBy))) == 1
+    assert len(list(graph.subjects(PROV.wasGeneratedBy, runs[0]))) == 1
+
+    grouped = list(
+        graph.query(
+            "SELECT ?s WHERE { ?s <https://w3id.org/ontoui-edit#action> "
+            "'group_fields' }"
+        )
+    )
+    assert len(grouped) == 1
+
+
 def test_cycle_detector_warns_then_aborts() -> None:
     """Moving a form back and forth changes the state every step, so
     neither the repeat guard nor the no-op nudge fires - the cycle
