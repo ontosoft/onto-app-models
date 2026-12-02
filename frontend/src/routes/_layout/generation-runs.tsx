@@ -13,7 +13,7 @@ import { Skeleton } from "~/components/ui/skeleton"
 export const Route = createFileRoute("/_layout/generation-runs")({
   component: GenerationRunsPage,
   head: () => ({
-    meta: [{ title: "Generation Runs - OntoUI" }],
+    meta: [{ title: "LLM Generator - OntoUI" }],
   }),
 })
 
@@ -124,7 +124,7 @@ function GenerationRunsPage() {
     <div className="p-4 md:p-6 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Generation runs</h1>
+          <h1 className="text-2xl font-semibold">LLM Generator</h1>
           <p className="text-sm text-muted-foreground">
             Agentic model designs: conditions, live progress and results.
           </p>

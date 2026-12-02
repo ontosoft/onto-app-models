@@ -14,9 +14,9 @@ import { User } from "./User"
 
 const baseItems: Item[] = [
   { icon: Home, title: "Dashboard", path: "/" },
-  { icon: Briefcase, title: "App-models", path: "/appmodels" },
   { icon: Shapes, title: "Shapes", path: "/shapes" },
-  { icon: Bot, title: "Generation Runs", path: "/generation-runs" },
+  { icon: Briefcase, title: "App-models", path: "/appmodels" },
+  { icon: Bot, title: "LLM Generator", path: "/generation-runs" },
 ]
 
 export function AppSidebar() {

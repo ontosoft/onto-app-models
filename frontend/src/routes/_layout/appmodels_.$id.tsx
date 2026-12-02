@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { createFileRoute, Link } from "@tanstack/react-router"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Rocket } from "lucide-react"
 
 import { AppmodelsService } from "~/client"
 import { BpmnDiagram, RdfView } from "~/components/AppModels/ModelViews"
@@ -77,6 +77,12 @@ function AppModelDetail() {
             {appmodel.generation_method ?? "manual"}
           </Badge>
           {appmodel.is_public && <Badge variant="secondary">public</Badge>}
+          <Button asChild className="ml-auto">
+            <Link to="/run" search={{ id: appmodel.id, title: appmodel.title }}>
+              <Rocket />
+              Run
+            </Link>
+          </Button>
         </div>
         {appmodel.description && (
           <p className="text-muted-foreground">{appmodel.description}</p>
@@ -89,7 +95,7 @@ function AppModelDetail() {
         </TabsList>
         {/* a fixed viewport share keeps the diagram tall even though the
             layout's content area grows with its content */}
-        <TabsContent value="bpmn" className="h-[70vh]">
+        <TabsContent value="bpmn" className="h-[78vh]">
           <BpmnDiagram id={appmodel.id} title={appmodel.title} />
         </TabsContent>
         <TabsContent value="rdf" className="h-[70vh]">

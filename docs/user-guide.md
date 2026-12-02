@@ -10,8 +10,8 @@ http://localhost:5173.
 
 Log in with your account (a fresh instance has the superuser from the
 `.env` file: `FIRST_SUPERUSER` / `FIRST_SUPERUSER_PASSWORD`). The
-sidebar then offers **Dashboard**, **App-models**, **Shapes** and
-**Generation Runs**; superusers also see **Admin** for user management.
+sidebar then offers **Dashboard**, **Shapes**, **App-models** and
+**LLM Generator**; superusers also see **Admin** for user management.
 
 ## App models
 
@@ -65,14 +65,14 @@ the model list.
 
 The **Shapes** page manages SHACL shapes documents. Upload a document
 (every environment seeds the generator examples, including the larger
-conference scenario) and press **Generate**: the deterministic,
+conference scenario) and press **Generate (rule-based)**: the deterministic,
 rule-based generator derives a complete application model from it,
 which appears under the document and on the App-models page, ready to
 run.
 
 ## Agentic generation runs
 
-The **Generation Runs** page drives the LLM-based generator and shows
+The **LLM Generator** page drives the LLM-based generator and shows
 its work live:
 
 - **Start run** asks for the LLM model, the action-schema condition

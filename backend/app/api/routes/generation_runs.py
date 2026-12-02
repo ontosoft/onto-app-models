@@ -101,8 +101,22 @@ def _execute_run(run_id: uuid.UUID) -> None:
             row.prov_ttl = prov
             row.finished_at = get_datetime_utc()
             if result.confirmed and result.model is not None and row.store_model:
+                # Default title starts with the source shapes document, in
+                # the same pattern the rule-based generator uses
+                # ("<shapes> (rule-based vN)"); pasted-Turtle runs have no
+                # document to name, so they keep the generic fallback.
+                shapes_doc = (
+                    done_session.get(ShapesDocument, row.shapes_id)
+                    if row.shapes_id
+                    else None
+                )
+                default_title = (
+                    f"{shapes_doc.name} (agentic design, {llm_model})"
+                    if shapes_doc
+                    else f"Agentic design ({llm_model})"
+                )
                 app_model = AppModel(
-                    title=row.title or f"Agentic design ({llm_model})",
+                    title=row.title or default_title,
                     description=f"Agentically designed; generation run {run_id}",
                     knowledge_graph_rdf=result.model.rdf,
                     knowledge_graph_json=convert_rdf_to_jsonld(result.model.rdf),

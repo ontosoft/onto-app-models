@@ -18,7 +18,7 @@ import { statusBadge } from "./generation-runs"
 export const Route = createFileRoute("/_layout/generation-runs_/$id")({
   component: GenerationRunDetailPage,
   head: () => ({
-    meta: [{ title: "Generation Run - OntoUI" }],
+    meta: [{ title: "LLM Generator Run - OntoUI" }],
   }),
 })
 

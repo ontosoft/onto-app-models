@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import NavigatedViewer from "bpmn-js/lib/NavigatedViewer"
 import type Canvas from "diagram-js/lib/core/Canvas"
-import { Check, Copy, Download } from "lucide-react"
+import { Check, Copy, Download, Maximize, ZoomIn, ZoomOut } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import "bpmn-js/dist/assets/diagram-js.css"
@@ -21,6 +21,7 @@ import { Skeleton } from "~/components/ui/skeleton"
  */
 export const BpmnDiagram = ({ id, title }: { id: string; title: string }) => {
   const containerRef = useRef<HTMLDivElement>(null)
+  const viewerRef = useRef<NavigatedViewer | null>(null)
   const [renderError, setRenderError] = useState<string | null>(null)
 
   const {
@@ -41,6 +42,7 @@ export const BpmnDiagram = ({ id, title }: { id: string; title: string }) => {
     let cancelled = false
     setRenderError(null)
     const viewer = new NavigatedViewer({ container: containerRef.current })
+    viewerRef.current = viewer
     viewer
       .importXML(xml)
       .then(() => {
@@ -59,9 +61,21 @@ export const BpmnDiagram = ({ id, title }: { id: string; title: string }) => {
     // reopen would stack another canvas into the container
     return () => {
       cancelled = true
+      viewerRef.current = null
       viewer.destroy()
     }
   }, [xml])
+
+  // Visible zoom controls: ctrl+scroll and drag-to-pan work natively in
+  // bpmn-js, but nothing hints at that - buttons make it discoverable.
+  const zoomBy = (factor: number) => {
+    const canvas = viewerRef.current?.get("canvas") as Canvas | undefined
+    if (canvas) canvas.zoom(canvas.zoom() * factor)
+  }
+  const zoomFit = () => {
+    const canvas = viewerRef.current?.get("canvas") as Canvas | undefined
+    if (canvas) canvas.zoom("fit-viewport")
+  }
 
   const downloadBpmn = () => {
     if (!xml) return
@@ -90,6 +104,32 @@ export const BpmnDiagram = ({ id, title }: { id: string; title: string }) => {
       {/* bpmn-js draws black strokes on a transparent canvas - a fixed white
           background keeps the diagram readable in dark mode too */}
       <div ref={containerRef} className="h-full w-full rounded-md bg-white" />
+      <div className="absolute top-2 left-2 flex flex-col gap-1">
+        <Button
+          variant="outline"
+          size="icon"
+          title="Zoom in"
+          onClick={() => zoomBy(1.25)}
+        >
+          <ZoomIn />
+        </Button>
+        <Button
+          variant="outline"
+          size="icon"
+          title="Zoom out"
+          onClick={() => zoomBy(0.8)}
+        >
+          <ZoomOut />
+        </Button>
+        <Button
+          variant="outline"
+          size="icon"
+          title="Fit diagram"
+          onClick={zoomFit}
+        >
+          <Maximize />
+        </Button>
+      </div>
       <Button
         variant="outline"
         size="sm"

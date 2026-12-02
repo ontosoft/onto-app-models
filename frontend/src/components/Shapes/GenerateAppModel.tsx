@@ -44,7 +44,7 @@ const GenerateAppModel = ({ id, onSuccess }: GenerateAppModelProps) => {
       onClick={() => mutation.mutate()}
     >
       <Wand2 className="mr-1 size-4" />
-      {mutation.isPending ? "Generating..." : "Generate"}
+      {mutation.isPending ? "Generating..." : "Generate (rule-based)"}
     </Button>
   )
 }
