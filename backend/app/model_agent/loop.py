@@ -61,6 +61,7 @@ def run_edit_loop(
     system_prompt: str,
     max_steps: int = 20,
     schema_mode: str = "dynamic",
+    on_step: Callable[[Step], None] | None = None,
 ) -> Transcript:
     """Run the loop until the environment finishes or a guard trips.
 
@@ -121,6 +122,13 @@ def run_edit_loop(
                 )
         transcript.steps.append(Step(index, observation, action, outcome, llm_ms))
         history.append(f"step {index}: {action.describe()} -> {outcome}")
+        if on_step is not None:
+            # Progress hook (e.g. the generation_run row's live counters);
+            # observers must never kill the run.
+            try:
+                on_step(transcript.steps[-1])
+            except Exception:  # pragma: no cover - observer bug, not ours
+                logger.exception("on_step observer failed at step %d", index)
 
         if env.finished:
             transcript.verdict = "pass" if env.confirmed else "fail"
@@ -261,6 +269,7 @@ def agentic_generate(
     checkers: tuple[Checker, ...] | None = None,
     schema_mode: str = "dynamic",
     step_guard: Checker | None = None,
+    on_step: Callable[[Step], None] | None = None,
 ) -> AgenticResult:
     """Generate a model agentically: deterministic draft + LLM edits + checkers.
 
@@ -286,6 +295,7 @@ def agentic_generate(
         system_prompt,
         max_steps=max_steps,
         schema_mode=schema_mode,
+        on_step=on_step,
     )
     return AgenticResult(
         confirmed=env.confirmed,

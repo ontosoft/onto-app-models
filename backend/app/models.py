@@ -125,6 +125,88 @@ class AppModelsPublic(SQLModel):
     count: int
 
 
+class GenerationRunBase(SQLModel):
+    """Conditions of one agentic design run - the scalar, filterable part."""
+
+    llm_model: str = Field(min_length=1, max_length=128)
+    schema_mode: str = Field(default="masked", max_length=16)
+    step_guard: str = Field(default="pellet", max_length=16)
+    max_steps: int = Field(default=20, ge=1, le=100)
+    num_ctx: int = Field(default=16384, ge=2048)
+    # Title for the AppModel created from a confirmed run.
+    title: str | None = Field(default=None, max_length=255)
+
+
+class GenerationRunCreate(GenerationRunBase):
+    # The input shapes: either inline Turtle or a stored ShapesDocument
+    # (the route resolves the document and keeps a verbatim copy, so the
+    # run stays reproducible even if the document is edited later).
+    shapes_ttl: str | None = None
+    shapes_id: uuid.UUID | None = None
+    # Store a confirmed model as an AppModel (dual-write) and link it.
+    store_model: bool = True
+
+
+class GenerationRun(GenerationRunBase, table=True):
+    """One agentic design run: conditions, live progress, results.
+
+    Scalar columns answer "which runs, under which conditions, with what
+    outcome"; the full transcript lives in ``report`` (JSONB - the same
+    pattern as AppModel.knowledge_graph_json) and the PROV-O trajectory
+    in ``prov_ttl``. ``steps``/``last_action`` are updated after every
+    edit, which is what the frontend polls while ``status`` is running.
+    """
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    owner_id: uuid.UUID = Field(foreign_key="user.id", nullable=False)
+    #: running | confirmed | unconfirmed | error
+    status: str = Field(default="running", max_length=16)
+    started_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),  # type: ignore
+    )
+    finished_at: datetime | None = Field(
+        default=None,
+        sa_type=DateTime(timezone=True),  # type: ignore
+    )
+    steps: int = Field(default=0)
+    last_action: str | None = Field(default=None, max_length=512)
+    outcome: str | None = Field(default=None, sa_column=Column(Text))
+    store_model: bool = Field(default=True)
+    shapes_id: uuid.UUID | None = Field(
+        default=None, foreign_key="shapesdocument.id", nullable=True
+    )
+    shapes_ttl: str = Field(default=None, sa_column=Column(Text))
+    app_model_id: uuid.UUID | None = Field(
+        default=None, foreign_key="appmodel.id", nullable=True
+    )
+    report: Any = Field(default=None, sa_column=Column(JSONB, nullable=True))
+    prov_ttl: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
+
+
+class GenerationRunPublic(GenerationRunBase):
+    id: uuid.UUID
+    owner_id: uuid.UUID
+    status: str
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
+    steps: int = 0
+    last_action: str | None = None
+    outcome: str | None = None
+    shapes_id: uuid.UUID | None = None
+    app_model_id: uuid.UUID | None = None
+
+
+class GenerationRunDetail(GenerationRunPublic):
+    report: Any = None
+    prov_ttl: str | None = None
+
+
+class GenerationRunsPublic(SQLModel):
+    data: list[GenerationRunPublic]
+    count: int
+
+
 class ShapesDocumentBase(SQLModel):
     name: str = Field(min_length=1, max_length=255)
     # Shapes language of `content`. Only formats with a registered FAM
