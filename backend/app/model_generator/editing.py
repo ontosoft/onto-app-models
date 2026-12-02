@@ -35,6 +35,7 @@ from rdflib.namespace import RDFS, SH
 
 from .builder import GeneratedModel, assemble_model, serialize_model
 from .ir import EntitySpec, PropSpec, RelationSpec
+from .normalize import normalize_shapes
 from .shacl_reader import _local, _snake, read_shapes
 from .templates import DEFAULT_BASE
 
@@ -68,6 +69,7 @@ class EditSession:
         """Parse the input shapes into a fresh session (the generator's draft)."""
         shapes = Graph()
         shapes.parse(data=shapes_ttl, format="turtle")
+        normalize_shapes(shapes)
         entities = read_shapes(shapes)
         if not entities:
             raise EditError(

@@ -18,6 +18,7 @@ from rdflib import RDF, Graph
 from rdflib.namespace import OWL
 
 from .meta_shapes import validate_fam_model
+from .normalize import normalize_shapes
 from .owl_axioms import shacl_to_owl_axioms
 from .shacl_reader import read_shapes
 from .templates import DEFAULT_BASE, build_model_graph
@@ -94,6 +95,7 @@ def generate_model_graph(
     """
     shapes = Graph()
     shapes.parse(data=shapes_ttl, format="turtle")
+    normalize_shapes(shapes)
     entities = read_shapes(shapes)
     if not entities:
         raise ValueError(
