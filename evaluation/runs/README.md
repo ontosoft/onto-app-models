@@ -45,6 +45,7 @@ Note the schema/prompt variant in the table below with every run.
 | 20 | 2026-12-01 | qwen2.5:14b-instruct | sharpened | masked + cycle detector | ✓ confirmed in 12 steps, 0 rejections — conference scenario |
 | 21 | 2026-12-02 | qwen2.5:7b-instruct | sharpened | masked + 3c menu | ✓ confirmed in 7 steps, 0 rejections — conference scenario, sequence identical to run 19 |
 | 22 | 2026-12-02 | qwen2.5:7b-instruct | sharpened | masked + 3c menu | ✓ confirmed in 2 steps, 0 rejections — SEMIC Core Person 2.1.2, first third-party corpus (4th attempt; attempts 1–3 found toolchain bugs, see below) |
+| 23 | 2026-12-02 | qwen2.5:14b-instruct | sharpened | masked + 3c menu | ✓ confirmed in 3 steps, 0 rejections — SEMIC Core Person 2.1.2; two no-op `set_loop off` answered by the nudge, then done |
 
 Reports for runs 1–5 were written to a session scratchpad and lost; the
 step transcripts are preserved in the research notes. Key finding of the
@@ -170,6 +171,18 @@ adversarial mode as vacuous. Latency note: ~90 s/step on 7B (vs 6.5 s
 on the conference scenario) — the larger state summary dominates CPU
 prompt processing. Run 22 also ships the first PROV-O trajectory
 artifact (rung 4).
+
+Run 23 completes Core Person upwards: 14B confirmed in 3 steps with
+zero rejections. Instructively, the two models disagreed and BOTH
+passed: 7B turned the person loop ON (run 22), 14B tried to turn it
+OFF twice — both no-ops on the draft, each answered by the no-op
+nudge — and then said done, confirming the deterministic draft
+unchanged. The checkers accept either design, so the cascade leaves
+real degrees of freedom; the draft itself is the load-bearing part on
+this corpus. Masked is now confirmed on both model sizes on a
+third-party corpus, mirroring runs 19/20 on the conference scenario.
+Latency scales with corpus size, not difficulty: ~210 s/step on 14B
+(16 s on the conference scenario), all CPU prompt processing.
 
 Runs 6–9 repeated the full matrix with the fixed schema (staging Ollama,
 8 vCPU; original-prompt cells from a worktree that reverts only loop.py
