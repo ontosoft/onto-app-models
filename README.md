@@ -1,14 +1,26 @@
 <h1 align="center">
   <img src="frontend/public/assets/images/ontoui-logo.svg" alt="OntoUI">
 
-  <a href="https://example.com">Documentation</a> |
-  <a href="https://testing.example.com">Testing</a>
+  <a href="docs/README.md">Documentation</a> |
+  <a href="docs/testing.md">Testing</a> |
+  <a href="https://doi.org/10.3390/digital5040056">Paper</a>
 </h1>
 
 
 # Onto Application Models 
 
-This project is an implementation of the approach that combines data and the functionality to collect that data in knowledge graphs. The approach includes an implementation of the application generator that creates web-applications which collect data, i.e., generate knowledge graphs according to specified SHACL models.
+This project investigates the generation of smart, logic-based applications for the population of knowledge graphs. It includes the following segments:
+
+- Logic-based applications are themselves written as knowledge graphs (RDF files).
+- A logic-based application combines the form of the collected data with the functionality to collect it, both expressed in one knowledge graph.
+- The OBOP ontology is developed to describe these applications together with their target ontologies.
+- Logic-based applications can be generated from SHACL models by two application generators:
+  - a deterministic, rule-based generator, and
+  - an agentic generator driven by LLM agents under constrained decoding.
+- The generated web applications collect data and thereby produce knowledge graphs that conform to the specified SHACL models.
+- Logic-based reasoning tools automatically ensure that the generated applications are correct: SHACL validation, OWL-DL consistency checking (Pellet/HermiT), workflow soundness over the process layer, and temporal logic (LTL_f) over recorded runs.
+
+The work contributes to modeling applications with complementary logic families — OWL-DL, SHACL, workflow soundness, and LTL_f — where each family catches a class of errors the others cannot.
 
 ## Publications
 
@@ -56,13 +68,13 @@ Run the system using the command:
 docker-compose up
 
 The front-end of the application will be available at:
-http://localhost:3000/
+http://localhost:5173/ (the backend API at http://localhost:8000).
 
-## User Documentation
+## Documentation
 
-A file with user documentation can be found in the documentation folder.
-
-[User Guide](documentation/OntoUI-documentation.pdf)
+The documentation index lives in [docs/](docs/README.md); the
+[User Guide](docs/user-guide.md) walks through the application page by
+page.
 
 ## Architecture
 
@@ -70,13 +82,11 @@ The project consists of two parts. The first one is the backend that processes t
 
 ### Backend
 
-The backend is implemented using the Python programming language with the FastAPI framework and the uvicorn server. It includes three routes:
+The backend is implemented using the Python programming language with the FastAPI framework and the uvicorn server. Its API (prefix `/api/v1`) has two groups of routes:
 
- 1. /run_application - a REST api address for the first communication with the system.  
+ 1. **Application engine routes** (`/api/v1/generator/*`): `/upload_rdf_file`, `/run_application`, `/app_exchange_post` and `/app_exchange_get` (the exchange loop a running application communicates through), `/stop_application`, and model-loading helpers. Each request carries an `X-Onto-Session` header, so several applications run in parallel, isolated per session.
 
- 2. /upload_rdf_file - a route to upload a model RDF file
-
- 3. /get_current_ui_page - this is the URI for exchanging data with the backend when the model is read and the app is running.  
+ 2. **Authenticated management routes**: users and login, app models (`/appmodels`, including the BPMN export), SHACL shapes documents (`/shapes`), and agentic generation runs (`/generator/agentic_runs`, with live progress for the monitoring page).
 
 
  ### Frontend
@@ -91,13 +101,11 @@ The backend is implemented using the Python programming language with the FastAP
 
  ## One simple use case
 
- After you run the application generator (OntoUI environment), you can click on "List server models" button to retrieve all application models which are currently stored internally.  
+ Log in, open the **App-models** page and pick one of the seeded example models (for instance *Complete Restaurant*). **Run** opens the generated application: fill the forms, submit, and watch the produced knowledge graph grow in the panel below. **View Model** shows the same model as a BPMN process diagram and as RDF source. The complete walk-through is in the [User Guide](docs/user-guide.md).
 
- One of the listed application models (RDF graphs) should be loaded and in the next step the application is run. After that the right pannel of the OntoUI screen is reserved for the generated application interface.  
+# Deployment
 
-# Deployment on an OpenStack machine
-
-   act --secret-file .secrets
+Deployment to the OpenStack staging environment (Terraform, Ansible, Docker Compose behind Caddy) is documented under [deployment/](deployment/). The staging workflow can be executed locally with `act --secret-file .secrets` (see `deployment/docs/deploy-act.md`).
 
 
 # Development Environment
