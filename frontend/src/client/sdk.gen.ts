@@ -2,7 +2,7 @@
 
 import { type Client, formDataBodySerializer, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { appmodelsCreateAppModelData, appmodelsCreateAppModelErrors, appmodelsCreateAppModelResponses, appmodelsDeleteAppModelData, appmodelsDeleteAppModelErrors, appmodelsDeleteAppModelResponses, appmodelsExportAppModelBpmnData, appmodelsExportAppModelBpmnErrors, appmodelsExportAppModelBpmnResponses, appmodelsReadAppModelData, appmodelsReadAppModelErrors, appmodelsReadAppModelResponses, appmodelsReadAppModelsData, appmodelsReadAppModelsErrors, appmodelsReadAppModelsResponses, appmodelsRunAppModelData, appmodelsRunAppModelErrors, appmodelsRunAppModelResponses, appmodelsUpdateAppModelData, appmodelsUpdateAppModelErrors, appmodelsUpdateAppModelResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, ontoModelGeneratorLoadInnerServerModelData, ontoModelGeneratorLoadInnerServerModelErrors, ontoModelGeneratorLoadInnerServerModelResponses, ontoModelGeneratorProcessDataSentFromFrontendData, ontoModelGeneratorProcessDataSentFromFrontendErrors, ontoModelGeneratorProcessDataSentFromFrontendResponses, ontoModelGeneratorReadCurrentAppDataFromModelData, ontoModelGeneratorReadCurrentAppDataFromModelErrors, ontoModelGeneratorReadCurrentAppDataFromModelResponses, ontoModelGeneratorReadTheListOfAppModelsData, ontoModelGeneratorReadTheListOfAppModelsResponses, ontoModelGeneratorRunApplicationData, ontoModelGeneratorRunApplicationErrors, ontoModelGeneratorRunApplicationResponses, ontoModelGeneratorStopApplicationData, ontoModelGeneratorStopApplicationErrors, ontoModelGeneratorStopApplicationResponses, ontoModelGeneratorUploadModelFileData, ontoModelGeneratorUploadModelFileErrors, ontoModelGeneratorUploadModelFileResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, shapesCreateShapesDocumentData, shapesCreateShapesDocumentErrors, shapesCreateShapesDocumentResponses, shapesDeleteShapesDocumentData, shapesDeleteShapesDocumentErrors, shapesDeleteShapesDocumentResponses, shapesGenerateAppmodelFromShapesDocumentData, shapesGenerateAppmodelFromShapesDocumentErrors, shapesGenerateAppmodelFromShapesDocumentResponses, shapesReadShapesDocumentAppmodelsData, shapesReadShapesDocumentAppmodelsErrors, shapesReadShapesDocumentAppmodelsResponses, shapesReadShapesDocumentData, shapesReadShapesDocumentErrors, shapesReadShapesDocumentResponses, shapesReadShapesDocumentsData, shapesReadShapesDocumentsErrors, shapesReadShapesDocumentsResponses, shapesUpdateShapesDocumentData, shapesUpdateShapesDocumentErrors, shapesUpdateShapesDocumentResponses, streamStreamAiData, streamStreamAiErrors, streamStreamAiResponses, textProcessingGetWordCountData, textProcessingGetWordCountErrors, textProcessingGetWordCountResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { appmodelsCreateAppModelData, appmodelsCreateAppModelErrors, appmodelsCreateAppModelResponses, appmodelsDeleteAppModelData, appmodelsDeleteAppModelErrors, appmodelsDeleteAppModelResponses, appmodelsExportAppModelBpmnData, appmodelsExportAppModelBpmnErrors, appmodelsExportAppModelBpmnResponses, appmodelsReadAppModelData, appmodelsReadAppModelErrors, appmodelsReadAppModelResponses, appmodelsReadAppModelsData, appmodelsReadAppModelsErrors, appmodelsReadAppModelsResponses, appmodelsRunAppModelData, appmodelsRunAppModelErrors, appmodelsRunAppModelResponses, appmodelsUpdateAppModelData, appmodelsUpdateAppModelErrors, appmodelsUpdateAppModelResponses, generationRunsListGenerationRunsData, generationRunsListGenerationRunsErrors, generationRunsListGenerationRunsResponses, generationRunsReadGenerationRunData, generationRunsReadGenerationRunErrors, generationRunsReadGenerationRunResponses, generationRunsStartGenerationRunData, generationRunsStartGenerationRunErrors, generationRunsStartGenerationRunResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, ontoModelGeneratorLoadInnerServerModelData, ontoModelGeneratorLoadInnerServerModelErrors, ontoModelGeneratorLoadInnerServerModelResponses, ontoModelGeneratorProcessDataSentFromFrontendData, ontoModelGeneratorProcessDataSentFromFrontendErrors, ontoModelGeneratorProcessDataSentFromFrontendResponses, ontoModelGeneratorReadCurrentAppDataFromModelData, ontoModelGeneratorReadCurrentAppDataFromModelErrors, ontoModelGeneratorReadCurrentAppDataFromModelResponses, ontoModelGeneratorReadTheListOfAppModelsData, ontoModelGeneratorReadTheListOfAppModelsResponses, ontoModelGeneratorRunApplicationData, ontoModelGeneratorRunApplicationErrors, ontoModelGeneratorRunApplicationResponses, ontoModelGeneratorStopApplicationData, ontoModelGeneratorStopApplicationErrors, ontoModelGeneratorStopApplicationResponses, ontoModelGeneratorUploadModelFileData, ontoModelGeneratorUploadModelFileErrors, ontoModelGeneratorUploadModelFileResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, shapesCreateShapesDocumentData, shapesCreateShapesDocumentErrors, shapesCreateShapesDocumentResponses, shapesDeleteShapesDocumentData, shapesDeleteShapesDocumentErrors, shapesDeleteShapesDocumentResponses, shapesGenerateAppmodelFromShapesDocumentData, shapesGenerateAppmodelFromShapesDocumentErrors, shapesGenerateAppmodelFromShapesDocumentResponses, shapesReadShapesDocumentAppmodelsData, shapesReadShapesDocumentAppmodelsErrors, shapesReadShapesDocumentAppmodelsResponses, shapesReadShapesDocumentData, shapesReadShapesDocumentErrors, shapesReadShapesDocumentResponses, shapesReadShapesDocumentsData, shapesReadShapesDocumentsErrors, shapesReadShapesDocumentsResponses, shapesUpdateShapesDocumentData, shapesUpdateShapesDocumentErrors, shapesUpdateShapesDocumentResponses, streamStreamAiData, streamStreamAiErrors, streamStreamAiResponses, textProcessingGetWordCountData, textProcessingGetWordCountErrors, textProcessingGetWordCountResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -634,6 +634,54 @@ export class OntoModelGeneratorService {
         return (options.client ?? client).get<ontoModelGeneratorLoadInnerServerModelResponses, ontoModelGeneratorLoadInnerServerModelErrors, ThrowOnError>({
             responseType: 'json',
             url: '/api/v1/generator/load_inner_uimodel_from_server',
+            ...options
+        });
+    }
+}
+
+export class GenerationRunsService {
+    /**
+     * List Generation Runs
+     *
+     * The caller's runs (all runs for a superuser), newest first.
+     */
+    public static runsListGenerationRuns<ThrowOnError extends boolean = true>(options?: Options<generationRunsListGenerationRunsData, ThrowOnError>) {
+        return (options?.client ?? client).get<generationRunsListGenerationRunsResponses, generationRunsListGenerationRunsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/generator/agentic_runs/',
+            ...options
+        });
+    }
+    
+    /**
+     * Start Generation Run
+     *
+     * Create a run row and start the design agent in the background.
+     */
+    public static runsStartGenerationRun<ThrowOnError extends boolean = true>(options: Options<generationRunsStartGenerationRunData, ThrowOnError>) {
+        return (options.client ?? client).post<generationRunsStartGenerationRunResponses, generationRunsStartGenerationRunErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/generator/agentic_runs/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Read Generation Run
+     *
+     * One run with its full report and PROV trajectory.
+     */
+    public static runsReadGenerationRun<ThrowOnError extends boolean = true>(options: Options<generationRunsReadGenerationRunData, ThrowOnError>) {
+        return (options.client ?? client).get<generationRunsReadGenerationRunResponses, generationRunsReadGenerationRunErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/generator/agentic_runs/{run_id}',
             ...options
         });
     }

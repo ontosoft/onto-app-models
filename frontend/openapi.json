@@ -1321,6 +1321,117 @@
         }
       }
     },
+    "/api/v1/generator/agentic_runs/": {
+      "post": {
+        "tags": ["generation-runs"],
+        "summary": "Start Generation Run",
+        "description": "Create a run row and start the design agent in the background.",
+        "operationId": "generation-runs-start_generation_run",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GenerationRunCreate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GenerationRunPublic" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["generation-runs"],
+        "summary": "List Generation Runs",
+        "description": "The caller's runs (all runs for a superuser), newest first.",
+        "operationId": "generation-runs-list_generation_runs",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 0, "title": "Skip" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 50, "title": "Limit" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationRunsPublic"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/generator/agentic_runs/{run_id}": {
+      "get": {
+        "tags": ["generation-runs"],
+        "summary": "Read Generation Run",
+        "description": "One run with its full report and PROV trajectory.",
+        "operationId": "generation-runs-read_generation_run",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Run Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GenerationRunDetail" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/private/users/": {
       "post": {
         "tags": ["private"],
@@ -1585,6 +1696,263 @@
         "type": "object",
         "required": ["file"],
         "title": "Body_onto_model_generator-upload_model_file"
+      },
+      "GenerationRunCreate": {
+        "properties": {
+          "llm_model": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Llm Model"
+          },
+          "schema_mode": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Schema Mode",
+            "default": "masked"
+          },
+          "step_guard": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Step Guard",
+            "default": "pellet"
+          },
+          "max_steps": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Max Steps",
+            "default": 20
+          },
+          "num_ctx": {
+            "type": "integer",
+            "minimum": 2048.0,
+            "title": "Num Ctx",
+            "default": 16384
+          },
+          "title": {
+            "anyOf": [
+              { "type": "string", "maxLength": 255 },
+              { "type": "null" }
+            ],
+            "title": "Title"
+          },
+          "shapes_ttl": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Shapes Ttl"
+          },
+          "shapes_id": {
+            "anyOf": [
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
+            ],
+            "title": "Shapes Id"
+          },
+          "store_model": {
+            "type": "boolean",
+            "title": "Store Model",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": ["llm_model"],
+        "title": "GenerationRunCreate"
+      },
+      "GenerationRunDetail": {
+        "properties": {
+          "llm_model": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Llm Model"
+          },
+          "schema_mode": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Schema Mode",
+            "default": "masked"
+          },
+          "step_guard": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Step Guard",
+            "default": "pellet"
+          },
+          "max_steps": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Max Steps",
+            "default": 20
+          },
+          "num_ctx": {
+            "type": "integer",
+            "minimum": 2048.0,
+            "title": "Num Ctx",
+            "default": 16384
+          },
+          "title": {
+            "anyOf": [
+              { "type": "string", "maxLength": 255 },
+              { "type": "null" }
+            ],
+            "title": "Title"
+          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "owner_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Owner Id"
+          },
+          "status": { "type": "string", "title": "Status" },
+          "started_at": {
+            "anyOf": [
+              { "type": "string", "format": "date-time" },
+              { "type": "null" }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              { "type": "string", "format": "date-time" },
+              { "type": "null" }
+            ],
+            "title": "Finished At"
+          },
+          "steps": { "type": "integer", "title": "Steps", "default": 0 },
+          "last_action": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Last Action"
+          },
+          "outcome": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Outcome"
+          },
+          "shapes_id": {
+            "anyOf": [
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
+            ],
+            "title": "Shapes Id"
+          },
+          "app_model_id": {
+            "anyOf": [
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
+            ],
+            "title": "App Model Id"
+          },
+          "report": { "title": "Report" },
+          "prov_ttl": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Prov Ttl"
+          }
+        },
+        "type": "object",
+        "required": ["llm_model", "id", "owner_id", "status"],
+        "title": "GenerationRunDetail"
+      },
+      "GenerationRunPublic": {
+        "properties": {
+          "llm_model": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Llm Model"
+          },
+          "schema_mode": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Schema Mode",
+            "default": "masked"
+          },
+          "step_guard": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Step Guard",
+            "default": "pellet"
+          },
+          "max_steps": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Max Steps",
+            "default": 20
+          },
+          "num_ctx": {
+            "type": "integer",
+            "minimum": 2048.0,
+            "title": "Num Ctx",
+            "default": 16384
+          },
+          "title": {
+            "anyOf": [
+              { "type": "string", "maxLength": 255 },
+              { "type": "null" }
+            ],
+            "title": "Title"
+          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "owner_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Owner Id"
+          },
+          "status": { "type": "string", "title": "Status" },
+          "started_at": {
+            "anyOf": [
+              { "type": "string", "format": "date-time" },
+              { "type": "null" }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              { "type": "string", "format": "date-time" },
+              { "type": "null" }
+            ],
+            "title": "Finished At"
+          },
+          "steps": { "type": "integer", "title": "Steps", "default": 0 },
+          "last_action": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Last Action"
+          },
+          "outcome": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Outcome"
+          },
+          "shapes_id": {
+            "anyOf": [
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
+            ],
+            "title": "Shapes Id"
+          },
+          "app_model_id": {
+            "anyOf": [
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
+            ],
+            "title": "App Model Id"
+          }
+        },
+        "type": "object",
+        "required": ["llm_model", "id", "owner_id", "status"],
+        "title": "GenerationRunPublic"
+      },
+      "GenerationRunsPublic": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/GenerationRunPublic" },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": { "type": "integer", "title": "Count" }
+        },
+        "type": "object",
+        "required": ["data", "count"],
+        "title": "GenerationRunsPublic"
       },
       "HTTPValidationError": {
         "properties": {

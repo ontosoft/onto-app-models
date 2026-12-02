@@ -170,6 +170,210 @@ export type Body_onto_model_generator_upload_model_file = {
 };
 
 /**
+ * GenerationRunCreate
+ */
+export type GenerationRunCreate = {
+    /**
+     * Llm Model
+     */
+    llm_model: string;
+    /**
+     * Schema Mode
+     */
+    schema_mode?: string;
+    /**
+     * Step Guard
+     */
+    step_guard?: string;
+    /**
+     * Max Steps
+     */
+    max_steps?: number;
+    /**
+     * Num Ctx
+     */
+    num_ctx?: number;
+    /**
+     * Title
+     */
+    title?: string | null;
+    /**
+     * Shapes Ttl
+     */
+    shapes_ttl?: string | null;
+    /**
+     * Shapes Id
+     */
+    shapes_id?: string | null;
+    /**
+     * Store Model
+     */
+    store_model?: boolean;
+};
+
+/**
+ * GenerationRunDetail
+ */
+export type GenerationRunDetail = {
+    /**
+     * Llm Model
+     */
+    llm_model: string;
+    /**
+     * Schema Mode
+     */
+    schema_mode?: string;
+    /**
+     * Step Guard
+     */
+    step_guard?: string;
+    /**
+     * Max Steps
+     */
+    max_steps?: number;
+    /**
+     * Num Ctx
+     */
+    num_ctx?: number;
+    /**
+     * Title
+     */
+    title?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Started At
+     */
+    started_at?: string | null;
+    /**
+     * Finished At
+     */
+    finished_at?: string | null;
+    /**
+     * Steps
+     */
+    steps?: number;
+    /**
+     * Last Action
+     */
+    last_action?: string | null;
+    /**
+     * Outcome
+     */
+    outcome?: string | null;
+    /**
+     * Shapes Id
+     */
+    shapes_id?: string | null;
+    /**
+     * App Model Id
+     */
+    app_model_id?: string | null;
+    /**
+     * Report
+     */
+    report?: unknown;
+    /**
+     * Prov Ttl
+     */
+    prov_ttl?: string | null;
+};
+
+/**
+ * GenerationRunPublic
+ */
+export type GenerationRunPublic = {
+    /**
+     * Llm Model
+     */
+    llm_model: string;
+    /**
+     * Schema Mode
+     */
+    schema_mode?: string;
+    /**
+     * Step Guard
+     */
+    step_guard?: string;
+    /**
+     * Max Steps
+     */
+    max_steps?: number;
+    /**
+     * Num Ctx
+     */
+    num_ctx?: number;
+    /**
+     * Title
+     */
+    title?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Started At
+     */
+    started_at?: string | null;
+    /**
+     * Finished At
+     */
+    finished_at?: string | null;
+    /**
+     * Steps
+     */
+    steps?: number;
+    /**
+     * Last Action
+     */
+    last_action?: string | null;
+    /**
+     * Outcome
+     */
+    outcome?: string | null;
+    /**
+     * Shapes Id
+     */
+    shapes_id?: string | null;
+    /**
+     * App Model Id
+     */
+    app_model_id?: string | null;
+};
+
+/**
+ * GenerationRunsPublic
+ */
+export type GenerationRunsPublic = {
+    /**
+     * Data
+     */
+    data: Array<GenerationRunPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
  * HTTPValidationError
  */
 export type HTTPValidationError = {
@@ -1585,6 +1789,95 @@ export type ontoModelGeneratorLoadInnerServerModelResponses = {
      */
     200: unknown;
 };
+
+export type generationRunsListGenerationRunsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/generator/agentic_runs/';
+};
+
+export type generationRunsListGenerationRunsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type generationRunsListGenerationRunsError = generationRunsListGenerationRunsErrors[keyof generationRunsListGenerationRunsErrors];
+
+export type generationRunsListGenerationRunsResponses = {
+    /**
+     * Successful Response
+     */
+    200: GenerationRunsPublic;
+};
+
+export type generationRunsListGenerationRunsResponse = generationRunsListGenerationRunsResponses[keyof generationRunsListGenerationRunsResponses];
+
+export type generationRunsStartGenerationRunData = {
+    body: GenerationRunCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/generator/agentic_runs/';
+};
+
+export type generationRunsStartGenerationRunErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type generationRunsStartGenerationRunError = generationRunsStartGenerationRunErrors[keyof generationRunsStartGenerationRunErrors];
+
+export type generationRunsStartGenerationRunResponses = {
+    /**
+     * Successful Response
+     */
+    200: GenerationRunPublic;
+};
+
+export type generationRunsStartGenerationRunResponse = generationRunsStartGenerationRunResponses[keyof generationRunsStartGenerationRunResponses];
+
+export type generationRunsReadGenerationRunData = {
+    body?: never;
+    path: {
+        /**
+         * Run Id
+         */
+        run_id: string;
+    };
+    query?: never;
+    url: '/api/v1/generator/agentic_runs/{run_id}';
+};
+
+export type generationRunsReadGenerationRunErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type generationRunsReadGenerationRunError = generationRunsReadGenerationRunErrors[keyof generationRunsReadGenerationRunErrors];
+
+export type generationRunsReadGenerationRunResponses = {
+    /**
+     * Successful Response
+     */
+    200: GenerationRunDetail;
+};
+
+export type generationRunsReadGenerationRunResponse = generationRunsReadGenerationRunResponses[keyof generationRunsReadGenerationRunResponses];
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;

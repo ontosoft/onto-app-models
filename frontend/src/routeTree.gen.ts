@@ -18,8 +18,10 @@ import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutShapesRouteImport } from './routes/_layout/shapes'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutRunRouteImport } from './routes/_layout/run'
+import { Route as LayoutGenerationRunsRouteImport } from './routes/_layout/generation-runs'
 import { Route as LayoutAppmodelsRouteImport } from './routes/_layout/appmodels'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
+import { Route as LayoutGenerationRunsIdRouteImport } from './routes/_layout/generation-runs_.$id'
 import { Route as LayoutAppmodelsIdRouteImport } from './routes/_layout/appmodels_.$id'
 
 const SignupRoute = SignupRouteImport.update({
@@ -66,6 +68,11 @@ const LayoutRunRoute = LayoutRunRouteImport.update({
   path: '/run',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutGenerationRunsRoute = LayoutGenerationRunsRouteImport.update({
+  id: '/generation-runs',
+  path: '/generation-runs',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutAppmodelsRoute = LayoutAppmodelsRouteImport.update({
   id: '/appmodels',
   path: '/appmodels',
@@ -74,6 +81,11 @@ const LayoutAppmodelsRoute = LayoutAppmodelsRouteImport.update({
 const LayoutAdminRoute = LayoutAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutGenerationRunsIdRoute = LayoutGenerationRunsIdRouteImport.update({
+  id: '/generation-runs_/$id',
+  path: '/generation-runs/$id',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutAppmodelsIdRoute = LayoutAppmodelsIdRouteImport.update({
@@ -90,10 +102,12 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
   '/appmodels': typeof LayoutAppmodelsRoute
+  '/generation-runs': typeof LayoutGenerationRunsRoute
   '/run': typeof LayoutRunRoute
   '/settings': typeof LayoutSettingsRoute
   '/shapes': typeof LayoutShapesRoute
   '/appmodels/$id': typeof LayoutAppmodelsIdRoute
+  '/generation-runs/$id': typeof LayoutGenerationRunsIdRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -102,11 +116,13 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
   '/appmodels': typeof LayoutAppmodelsRoute
+  '/generation-runs': typeof LayoutGenerationRunsRoute
   '/run': typeof LayoutRunRoute
   '/settings': typeof LayoutSettingsRoute
   '/shapes': typeof LayoutShapesRoute
   '/': typeof LayoutIndexRoute
   '/appmodels/$id': typeof LayoutAppmodelsIdRoute
+  '/generation-runs/$id': typeof LayoutGenerationRunsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -117,11 +133,13 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/_layout/admin': typeof LayoutAdminRoute
   '/_layout/appmodels': typeof LayoutAppmodelsRoute
+  '/_layout/generation-runs': typeof LayoutGenerationRunsRoute
   '/_layout/run': typeof LayoutRunRoute
   '/_layout/settings': typeof LayoutSettingsRoute
   '/_layout/shapes': typeof LayoutShapesRoute
   '/_layout/': typeof LayoutIndexRoute
   '/_layout/appmodels_/$id': typeof LayoutAppmodelsIdRoute
+  '/_layout/generation-runs_/$id': typeof LayoutGenerationRunsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -133,10 +151,12 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin'
     | '/appmodels'
+    | '/generation-runs'
     | '/run'
     | '/settings'
     | '/shapes'
     | '/appmodels/$id'
+    | '/generation-runs/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -145,11 +165,13 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin'
     | '/appmodels'
+    | '/generation-runs'
     | '/run'
     | '/settings'
     | '/shapes'
     | '/'
     | '/appmodels/$id'
+    | '/generation-runs/$id'
   id:
     | '__root__'
     | '/_layout'
@@ -159,11 +181,13 @@ export interface FileRouteTypes {
     | '/signup'
     | '/_layout/admin'
     | '/_layout/appmodels'
+    | '/_layout/generation-runs'
     | '/_layout/run'
     | '/_layout/settings'
     | '/_layout/shapes'
     | '/_layout/'
     | '/_layout/appmodels_/$id'
+    | '/_layout/generation-runs_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -239,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutRunRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/generation-runs': {
+      id: '/_layout/generation-runs'
+      path: '/generation-runs'
+      fullPath: '/generation-runs'
+      preLoaderRoute: typeof LayoutGenerationRunsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/appmodels': {
       id: '/_layout/appmodels'
       path: '/appmodels'
@@ -251,6 +282,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof LayoutAdminRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/generation-runs_/$id': {
+      id: '/_layout/generation-runs_/$id'
+      path: '/generation-runs/$id'
+      fullPath: '/generation-runs/$id'
+      preLoaderRoute: typeof LayoutGenerationRunsIdRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/appmodels_/$id': {
@@ -266,21 +304,25 @@ declare module '@tanstack/react-router' {
 interface LayoutRouteChildren {
   LayoutAdminRoute: typeof LayoutAdminRoute
   LayoutAppmodelsRoute: typeof LayoutAppmodelsRoute
+  LayoutGenerationRunsRoute: typeof LayoutGenerationRunsRoute
   LayoutRunRoute: typeof LayoutRunRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
   LayoutShapesRoute: typeof LayoutShapesRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
   LayoutAppmodelsIdRoute: typeof LayoutAppmodelsIdRoute
+  LayoutGenerationRunsIdRoute: typeof LayoutGenerationRunsIdRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAdminRoute: LayoutAdminRoute,
   LayoutAppmodelsRoute: LayoutAppmodelsRoute,
+  LayoutGenerationRunsRoute: LayoutGenerationRunsRoute,
   LayoutRunRoute: LayoutRunRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
   LayoutShapesRoute: LayoutShapesRoute,
   LayoutIndexRoute: LayoutIndexRoute,
   LayoutAppmodelsIdRoute: LayoutAppmodelsIdRoute,
+  LayoutGenerationRunsIdRoute: LayoutGenerationRunsIdRoute,
 }
 
 const LayoutRouteWithChildren =

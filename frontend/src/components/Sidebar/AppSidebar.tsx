@@ -1,4 +1,4 @@
-import { Briefcase, Home, Shapes, Users } from "lucide-react"
+import { Bot, Briefcase, Home, Shapes, Users } from "lucide-react"
 
 import { SidebarAppearance } from "~/components/Common/Appearance"
 import { Logo } from "~/components/Common/Logo"
@@ -16,6 +16,7 @@ const baseItems: Item[] = [
   { icon: Home, title: "Dashboard", path: "/" },
   { icon: Briefcase, title: "App-models", path: "/appmodels" },
   { icon: Shapes, title: "Shapes", path: "/shapes" },
+  { icon: Bot, title: "Generation Runs", path: "/generation-runs" },
 ]
 
 export function AppSidebar() {

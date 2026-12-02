@@ -314,6 +314,413 @@ export const Body_onto_model_generator_upload_model_fileSchema = {
     title: 'Body_onto_model_generator-upload_model_file'
 } as const;
 
+export const GenerationRunCreateSchema = {
+    properties: {
+        llm_model: {
+            type: 'string',
+            maxLength: 128,
+            minLength: 1,
+            title: 'Llm Model'
+        },
+        schema_mode: {
+            type: 'string',
+            maxLength: 16,
+            title: 'Schema Mode',
+            default: 'masked'
+        },
+        step_guard: {
+            type: 'string',
+            maxLength: 16,
+            title: 'Step Guard',
+            default: 'pellet'
+        },
+        max_steps: {
+            type: 'integer',
+            maximum: 100,
+            minimum: 1,
+            title: 'Max Steps',
+            default: 20
+        },
+        num_ctx: {
+            type: 'integer',
+            minimum: 2048,
+            title: 'Num Ctx',
+            default: 16384
+        },
+        title: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Title'
+        },
+        shapes_ttl: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Shapes Ttl'
+        },
+        shapes_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'uuid'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Shapes Id'
+        },
+        store_model: {
+            type: 'boolean',
+            title: 'Store Model',
+            default: true
+        }
+    },
+    type: 'object',
+    required: [
+        'llm_model'
+    ],
+    title: 'GenerationRunCreate'
+} as const;
+
+export const GenerationRunDetailSchema = {
+    properties: {
+        llm_model: {
+            type: 'string',
+            maxLength: 128,
+            minLength: 1,
+            title: 'Llm Model'
+        },
+        schema_mode: {
+            type: 'string',
+            maxLength: 16,
+            title: 'Schema Mode',
+            default: 'masked'
+        },
+        step_guard: {
+            type: 'string',
+            maxLength: 16,
+            title: 'Step Guard',
+            default: 'pellet'
+        },
+        max_steps: {
+            type: 'integer',
+            maximum: 100,
+            minimum: 1,
+            title: 'Max Steps',
+            default: 20
+        },
+        num_ctx: {
+            type: 'integer',
+            minimum: 2048,
+            title: 'Num Ctx',
+            default: 16384
+        },
+        title: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Title'
+        },
+        id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Id'
+        },
+        owner_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Owner Id'
+        },
+        status: {
+            type: 'string',
+            title: 'Status'
+        },
+        started_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Started At'
+        },
+        finished_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Finished At'
+        },
+        steps: {
+            type: 'integer',
+            title: 'Steps',
+            default: 0
+        },
+        last_action: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Last Action'
+        },
+        outcome: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Outcome'
+        },
+        shapes_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'uuid'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Shapes Id'
+        },
+        app_model_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'uuid'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'App Model Id'
+        },
+        report: {
+            title: 'Report'
+        },
+        prov_ttl: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Prov Ttl'
+        }
+    },
+    type: 'object',
+    required: [
+        'llm_model',
+        'id',
+        'owner_id',
+        'status'
+    ],
+    title: 'GenerationRunDetail'
+} as const;
+
+export const GenerationRunPublicSchema = {
+    properties: {
+        llm_model: {
+            type: 'string',
+            maxLength: 128,
+            minLength: 1,
+            title: 'Llm Model'
+        },
+        schema_mode: {
+            type: 'string',
+            maxLength: 16,
+            title: 'Schema Mode',
+            default: 'masked'
+        },
+        step_guard: {
+            type: 'string',
+            maxLength: 16,
+            title: 'Step Guard',
+            default: 'pellet'
+        },
+        max_steps: {
+            type: 'integer',
+            maximum: 100,
+            minimum: 1,
+            title: 'Max Steps',
+            default: 20
+        },
+        num_ctx: {
+            type: 'integer',
+            minimum: 2048,
+            title: 'Num Ctx',
+            default: 16384
+        },
+        title: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Title'
+        },
+        id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Id'
+        },
+        owner_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Owner Id'
+        },
+        status: {
+            type: 'string',
+            title: 'Status'
+        },
+        started_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Started At'
+        },
+        finished_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Finished At'
+        },
+        steps: {
+            type: 'integer',
+            title: 'Steps',
+            default: 0
+        },
+        last_action: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Last Action'
+        },
+        outcome: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Outcome'
+        },
+        shapes_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'uuid'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Shapes Id'
+        },
+        app_model_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'uuid'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'App Model Id'
+        }
+    },
+    type: 'object',
+    required: [
+        'llm_model',
+        'id',
+        'owner_id',
+        'status'
+    ],
+    title: 'GenerationRunPublic'
+} as const;
+
+export const GenerationRunsPublicSchema = {
+    properties: {
+        data: {
+            items: {
+                $ref: '#/components/schemas/GenerationRunPublic'
+            },
+            type: 'array',
+            title: 'Data'
+        },
+        count: {
+            type: 'integer',
+            title: 'Count'
+        }
+    },
+    type: 'object',
+    required: [
+        'data',
+        'count'
+    ],
+    title: 'GenerationRunsPublic'
+} as const;
+
 export const HTTPValidationErrorSchema = {
     properties: {
         detail: {
