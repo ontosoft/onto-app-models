@@ -484,3 +484,27 @@ def test_masked_add_relation_scopes_source_and_target_by_domain_range() -> None:
     # 'a' stores hasB already, 'b' (class B) falls under no domain of it;
     # 'c' inherits domain A via rdfs:subClassOf. Targets are range-scoped.
     assert menu == {("c", "http://example.org/x/hasB"): ["b"]}
+
+
+def test_env_checkers_validate_against_normalized_shapes() -> None:
+    """Run-22 regression: the EditSession builds the model from NORMALIZED
+    shapes, so the environment's checkers must validate against the same
+    contract. With the raw input instead, an rdf:langString field makes the
+    green_light round trip permanently red (the runner stores untagged
+    strings) - a failure no model edit can repair, so the agent flails
+    until the repeat guard aborts. The environment therefore normalizes
+    shapes_ttl once in __init__."""
+    from app.model_agent.environment import EditEnv
+    from app.model_generator.editing import EditSession
+
+    ttl = """
+    @prefix sh:  <http://www.w3.org/ns/shacl#> .
+    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix ex:  <http://example.org/x/> .
+
+    ex:AShape a sh:NodeShape ; sh:targetClass ex:A ;
+        sh:property [ sh:path ex:name ; sh:datatype rdf:langString ] .
+    """
+    env = EditEnv(EditSession.from_shacl(ttl), ttl)
+    assert "langString" not in env.shapes_ttl
+    assert "xsd:string" in env.shapes_ttl

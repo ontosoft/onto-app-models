@@ -22,6 +22,7 @@ from rdflib import Graph
 
 from app.model_generator.builder import GeneratedModel
 from app.model_generator.editing import EditError, EditSession
+from app.model_generator.normalize import normalize_shapes
 from app.model_generator.soundness import check_workflow_soundness
 from app.model_tester import run_model_test
 from app.model_tester.reasoning import check_trace_consistency
@@ -128,7 +129,15 @@ class EditEnv:
         step_guard: Checker | None = None,
     ) -> None:
         self.session = session
-        self.shapes_ttl = shapes_ttl
+        # The session's draft is built from NORMALIZED shapes
+        # (EditSession.from_shacl); the checkers must validate against the
+        # same contract. Checking the RAW input instead makes a construct
+        # the normalizer rewrote (e.g. an rdf:langString field) permanently
+        # red - a mismatch no model edit can ever repair (run 22).
+        shapes_graph = Graph()
+        shapes_graph.parse(data=shapes_ttl, format="turtle")
+        normalize_shapes(shapes_graph)
+        self.shapes_ttl = shapes_graph.serialize(format="turtle")
         self.checkers = DEFAULT_CHECKERS if checkers is None else checkers
         self.max_repair_rounds = max_repair_rounds
         #: Ladder rung 2: a checker run after EVERY mutating edit on the

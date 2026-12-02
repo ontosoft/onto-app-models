@@ -111,18 +111,18 @@ def test_datatype_marker_relation_becomes_datetime_field(normalized) -> None:
     assert birth.datatype == str(XSD.dateTime)
 
 
-def test_class_marker_relation_becomes_iri_field(normalized) -> None:
+def test_class_marker_relation_becomes_text_field(normalized) -> None:
     """Rule 2, class-marker branch: skos:Concept has no real form, so the
-    citizenship reference becomes a field restricted to IRI values
-    (sh:nodeKind sh:IRI) - the closest widget-free rendering of "pick a
-    concept". (Backlog: a SKOS vocabulary picker would be the better UI.)"""
+    citizenship reference becomes a plain xsd:string field - the only
+    rendering the engine can execute today. An sh:nodeKind sh:IRI
+    constraint instead is unsatisfiable through a text input and made
+    every cooperative green_light run fail (run 22). (Backlog: a SKOS
+    vocabulary picker would be the proper UI.)"""
     graph, _ = normalized
     person = next(e for e in read_shapes(graph) if e.iri_token == "person")
     citizenship = next(p for p in person.properties if p.iri_token == "citizenship")
-    assert any(
-        c.pred == str(SH.nodeKind) and c.value == str(SH.IRI)
-        for c in citizenship.constraints
-    )
+    assert citizenship.datatype == str(XSD.string)
+    assert not any(c.pred == str(SH.nodeKind) for c in citizenship.constraints)
 
 
 def test_langstring_becomes_string(normalized) -> None:

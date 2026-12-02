@@ -16,8 +16,12 @@ Rules, in order:
    (otherwise each becomes a separate, duplicated form field).
 2. Rewrite relations whose target is a marker shape (a node shape without
    properties) into plain fields: a datatype marker becomes ``sh:datatype``,
-   a class marker an ``sh:nodeKind sh:IRI`` field. A ``sh:class`` that a
-   non-empty shape also targets stays a real relation.
+   a class marker (e.g. skos:Concept) a plain ``xsd:string`` field - the
+   engine has no IRI-input widget yet, and an ``sh:nodeKind sh:IRI``
+   constraint no text input can satisfy would make every cooperative run
+   fail (seen in run 22; a vocabulary picker is the backlogged upgrade).
+   A ``sh:class`` that a non-empty shape also targets stays a real
+   relation.
 3. Drop the marker shapes themselves - they would render as empty forms.
 4. Rewrite datatypes: ``xsd:date`` -> ``xsd:dateTime`` (xsd:date is not in
    the OWL 2 datatype map, so the reasoners reject it), ``rdf:langString``
@@ -141,12 +145,15 @@ def _rewrite_marker_references(graph: Graph, report: list[str]) -> None:
                 f"to a {_local(datatype)} field"
             )
         else:
-            if graph.value(ps, SH.nodeKind) is None:
-                graph.add((ps, SH.nodeKind, SH.IRI))
+            # Class marker (skos:Concept & co.): a free-text field is the
+            # only rendering the engine can execute today; a nodeKind-IRI
+            # constraint would be unsatisfiable through a text input.
+            graph.remove((ps, SH.nodeKind, None))
+            graph.add((ps, SH.datatype, XSD.string))
             report.append(
                 f"path {_local(path)}: relation to marker shape for "
                 f"{_local(target) if target else '(no class)'} rewritten "
-                "to an IRI field"
+                "to a text field (vocabulary picker is future work)"
             )
 
 

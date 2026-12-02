@@ -11,8 +11,13 @@ from app.app_engine.static_model_cache import (
     serialize_world,
     load_world,
 )
+from app.utilities.owlready2_patches import install_hermit_prefixed_iri_fix
 
 ontoui_logger = logging.getLogger("ontoui_app")
+
+# owlready2's HermiT output parser crashes on prefixed IRIs (rdfs:label as a
+# field path, first seen with SEMIC Core Person); see owlready2_patches.py.
+install_hermit_prefixed_iri_fix()
 
 if "JAVA_HOME" not in os.environ:
     os.environ["JAVA_HOME"] = settings.CURRENT_JAVA_HOME
