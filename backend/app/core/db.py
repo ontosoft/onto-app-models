@@ -63,6 +63,7 @@ EXAMPLE_SHAPES: list[tuple[str, str]] = [
     ("string_form.shapes.ttl", "string_form.shapes.ttl"),
     ("restaurant.shapes.ttl", "restaurant.shapes.ttl"),
     ("conference.shapes.ttl", "conference.shapes.ttl"),
+    ("core-person.shapes.ttl", "core-person.shapes.ttl"),
 ]
 
 
