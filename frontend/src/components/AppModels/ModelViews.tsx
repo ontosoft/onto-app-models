@@ -50,6 +50,20 @@ export const BpmnDiagram = ({ id, title }: { id: string; title: string }) => {
         // scale the whole process into view instead of showing the top-left corner
         const canvas = viewer.get("canvas") as Canvas
         canvas.zoom("fit-viewport")
+        // A very WIDE process fits only as an unreadable strip. Below a
+        // readable zoom, start at the diagram's left edge instead and let
+        // the user pan/zoom (the Fit button still offers the full view).
+        const MIN_ZOOM = 0.5
+        const el = containerRef.current
+        if (el && canvas.zoom() < MIN_ZOOM) {
+          const { inner } = canvas.viewbox()
+          canvas.viewbox({
+            x: inner.x - 24,
+            y: inner.y - 24,
+            width: el.clientWidth / MIN_ZOOM,
+            height: el.clientHeight / MIN_ZOOM,
+          })
+        }
       })
       .catch((err: Error) => {
         // destroying the viewer while importXML is in flight (tab switched,

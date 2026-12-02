@@ -95,7 +95,10 @@ function AppModelDetail() {
         </TabsList>
         {/* a fixed viewport share keeps the diagram tall even though the
             layout's content area grows with its content */}
-        <TabsContent value="bpmn" className="h-[78vh]">
+        {/* flex-none: TabsContent ships flex-1, which overrides the
+            explicit height inside this flex column and collapses the
+            canvas - opt out so 78vh really applies */}
+        <TabsContent value="bpmn" className="h-[78vh] flex-none">
           <BpmnDiagram id={appmodel.id} title={appmodel.title} />
         </TabsContent>
         <TabsContent value="rdf" className="h-[70vh]">
