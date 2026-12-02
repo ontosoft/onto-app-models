@@ -62,6 +62,7 @@ EXAMPLE_SHAPES_DIR = Path(__file__).resolve().parents[1] / "model_generator" / "
 EXAMPLE_SHAPES: list[tuple[str, str]] = [
     ("string_form.shapes.ttl", "string_form.shapes.ttl"),
     ("restaurant.shapes.ttl", "restaurant.shapes.ttl"),
+    ("conference.shapes.ttl", "conference.shapes.ttl"),
 ]
 
 
