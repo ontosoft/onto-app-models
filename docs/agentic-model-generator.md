@@ -322,6 +322,26 @@ Evaluation design (the publishable experiment):
 
 ## Part E — Reasoning-type matrix (the "not only OWL-DL" part)
 
+```mermaid
+flowchart LR
+    subgraph static["static — over the model"]
+        OWL["<b>OWL-DL</b><br/>consistency<br/>(Pellet / HermiT)"]
+        SHACL["<b>SHACL</b><br/>structure and data<br/>(pySHACL)"]
+        SOUND["<b>workflow soundness</b><br/>process always terminates<br/>(graph analysis)"]
+    end
+    subgraph dynamic["dynamic — over recorded runs"]
+        LTL["<b>LTL over finite traces</b><br/>run behaviour<br/>(P1–P3)"]
+    end
+    OWL --> C{"checker cascade<br/>cheapest first"}
+    SHACL --> C
+    SOUND --> C
+    LTL --> C
+    C -->|all green| OK["model confirmed"]
+```
+
+Each family answers a question the other three cannot even express;
+the table gives the question, the engine and the failure class per family.
+
 | Reasoning | Question it answers | Engine | Status |
 |-----------|---------------------|--------|--------|
 | OWL-DL (Pellet/HermiT) | "Does the design contradict the vocabulary?" (A1–A5); trace consistency | engine load check, `dl_trace_consistency` oracle | exists; Part A sharpens it |
