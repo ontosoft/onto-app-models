@@ -338,3 +338,39 @@ def test_obop_axioms_reject_category_confusion_in_the_model() -> None:
     assert not consistent, (
         f"two layouts for one button should be inconsistent: {detail}"
     )
+
+
+def test_adversarial_violability_of_real_world_profiles() -> None:
+    """SEMIC-style profiles declare almost nothing but OPTIONAL STRING
+    fields - no minCount, no lengths, no patterns. Two consequences the
+    run-22 analysis pinned:
+
+    1. A date/dateTime/boolean field must count as violable ("abc" is no
+       valid lexical form), otherwise such profiles have no violation to
+       inject at all.
+    2. With NO violable field anywhere, the decider must say so
+       (can_violate == False), so green_light can skip the adversarial
+       mode as vacuous instead of failing a goal that is logically
+       unsatisfiable (no invalid submit can exist).
+    """
+    from app.model_tester.violations import FieldSpec, invalid_value
+
+    xsd = "http://www.w3.org/2001/XMLSchema#"
+    # 1: strict-lexical datatypes are violable, bare strings are not
+    assert invalid_value(FieldSpec("birth date", datatype=f"{xsd}dateTime"))
+    assert invalid_value(FieldSpec("name", datatype=f"{xsd}string")) is None
+
+    # 2: a profile of only optional strings has nothing to violate ...
+    strings_only = """
+    @prefix sh:  <http://www.w3.org/ns/shacl#> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+    @prefix ex:  <http://example.org/x/> .
+    ex:AShape a sh:NodeShape ; sh:targetClass ex:A ;
+        sh:property [ sh:path ex:name ; sh:name "name" ;
+                      sh:datatype xsd:string ] .
+    """
+    assert not DeterministicDecider(strings_only, adversarial=True).can_violate
+
+    # ... one dateTime field flips it
+    with_date = strings_only.replace("xsd:string", "xsd:dateTime")
+    assert DeterministicDecider(with_date, adversarial=True).can_violate

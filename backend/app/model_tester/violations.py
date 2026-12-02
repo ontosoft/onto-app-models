@@ -43,6 +43,16 @@ _NUMERIC_DATATYPES = {
     f"{_XSD}double",
 }
 
+#: All datatypes "abc" can violate: the numeric ones plus date/time and
+#: boolean. Real-world profiles (SEMIC Core Person) often declare NOTHING
+#: but optional strings and one date — without these, no field is violable
+#: and the adversarial mode has no violation to inject.
+_STRICT_LEXICAL_DATATYPES = _NUMERIC_DATATYPES | {
+    f"{_XSD}date",
+    f"{_XSD}dateTime",
+    f"{_XSD}boolean",
+}
+
 
 @dataclass
 class FieldSpec:
@@ -154,7 +164,7 @@ def invalid_value(spec: FieldSpec | None) -> str | None:
         for candidate in ("definitely-invalid §", "x"):
             if not re.fullmatch(spec.pattern.lstrip("^").rstrip("$"), candidate):
                 return candidate
-    if spec.datatype in _NUMERIC_DATATYPES:
+    if spec.datatype in _STRICT_LEXICAL_DATATYPES:
         return "abc"
     if spec.required:
         return OMIT
@@ -205,6 +215,17 @@ class DeterministicDecider:
         self.adversarial = adversarial
         self.awaiting_rejection = False
         self.rejection_seen = False
+
+    @property
+    def can_violate(self) -> bool:
+        """Whether ANY declared field constraint is violable at all.
+
+        False for constraint-free profiles (only optional strings): there
+        the adversarial goal "an invalid submit must be rejected" is
+        logically unsatisfiable - no invalid submit can be constructed -
+        and callers should skip the adversarial run instead of failing it.
+        """
+        return any(invalid_value(spec) is not None for spec in self.specs.values())
 
     def _fill_all_valid(
         self, fields: list[tuple[str, list[str]]], button: str

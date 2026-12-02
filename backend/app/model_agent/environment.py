@@ -84,6 +84,15 @@ def green_light(fam_ttl: str, shapes_ttl: str) -> tuple[bool, str]:
     """
     for mode in ("cooperative", "adversarial"):
         decider = DeterministicDecider(shapes_ttl, adversarial=(mode == "adversarial"))
+        if mode == "adversarial" and not decider.can_violate:
+            # Vacuously green: the shapes declare no violable constraint,
+            # so no invalid submit exists that the application could
+            # reject. (The cooperative mode has already passed here.)
+            return True, (
+                "green light (cooperative); adversarial skipped: the shapes "
+                "declare no violable constraint, so no invalid submit can "
+                "be constructed"
+            )
         report = run_model_test(fam_ttl, shapes_ttl, mode, decider, dl_oracle=False)
         if report.passed:
             continue
