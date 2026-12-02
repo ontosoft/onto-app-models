@@ -1,0 +1,3952 @@
+@prefix : <http://example.org/generated/> .
+@prefix bbo: <https://www.irit.fr/recherches/MELODI/ontologies/BBO#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix obop: <http://purl.org/net/obop/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix shacl: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/> rdfs:member <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdminUnitShape>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AgentShape>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPointShape>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#JurisdictionShape>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#LocationShape>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape> .
+
+:add_another_btn_address a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :add_another_action_address ;
+    obop:belongsTo :address_notification_block ;
+    obop:belongsToVisual :address_notification_layout ;
+    obop:hasLabel "Add another Address" ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:add_another_btn_admin_unit a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :add_another_action_admin_unit ;
+    obop:belongsTo :admin_unit_notification_block ;
+    obop:belongsToVisual :admin_unit_notification_layout ;
+    obop:hasLabel "Add another AdminUnit" ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:add_another_btn_agent a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :add_another_action_agent ;
+    obop:belongsTo :agent_notification_block ;
+    obop:belongsToVisual :agent_notification_layout ;
+    obop:hasLabel "Add another Agent" ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:add_another_btn_contact_point a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :add_another_action_contact_point ;
+    obop:belongsTo :contact_point_notification_block ;
+    obop:belongsToVisual :contact_point_notification_layout ;
+    obop:hasLabel "Add another ContactPoint" ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:add_another_btn_identifier a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :add_another_action_identifier ;
+    obop:belongsTo :identifier_notification_block ;
+    obop:belongsToVisual :identifier_notification_layout ;
+    obop:hasLabel "Add another Identifier" ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:add_another_btn_jurisdiction a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :add_another_action_jurisdiction ;
+    obop:belongsTo :jurisdiction_notification_block ;
+    obop:belongsToVisual :jurisdiction_notification_layout ;
+    obop:hasLabel "Add another Jurisdiction" ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:add_another_btn_location a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :add_another_action_location ;
+    obop:belongsTo :location_notification_block ;
+    obop:belongsToVisual :location_notification_layout ;
+    obop:hasLabel "Add another Location" ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:add_another_btn_person a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :add_another_action_person ;
+    obop:belongsTo :person_notification_block ;
+    obop:belongsToVisual :person_notification_layout ;
+    obop:hasLabel "Add another Person" ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:address_notification_label a obop:Label,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_notification_block ;
+    obop:belongsToVisual :address_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:hasText "The Address data have been stored in the database."^^rdf:PlainLiteral .
+
+:admin_unit_notification_label a obop:Label,
+        owl:NamedIndividual ;
+    obop:belongsTo :admin_unit_notification_block ;
+    obop:belongsToVisual :admin_unit_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:hasText "The AdminUnit data have been stored in the database."^^rdf:PlainLiteral .
+
+:agent_notification_label a obop:Label,
+        owl:NamedIndividual ;
+    obop:belongsTo :agent_notification_block ;
+    obop:belongsToVisual :agent_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:hasText "The Agent data have been stored in the database."^^rdf:PlainLiteral .
+
+:app_model a obop:Model,
+        owl:NamedIndividual .
+
+:cancel_btn_address a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :cancel_action_address ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_hlayout ;
+    obop:hasLabel "Cancel" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:cancel_btn_admin_unit a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :cancel_action_admin_unit ;
+    obop:belongsTo :admin_unit_block ;
+    obop:belongsToVisual :admin_unit_hlayout ;
+    obop:hasLabel "Cancel" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:cancel_btn_agent a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :cancel_action_agent ;
+    obop:belongsTo :agent_block ;
+    obop:belongsToVisual :agent_hlayout ;
+    obop:hasLabel "Cancel" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:cancel_btn_contact_point a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :cancel_action_contact_point ;
+    obop:belongsTo :contact_point_block ;
+    obop:belongsToVisual :contact_point_hlayout ;
+    obop:hasLabel "Cancel" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:cancel_btn_identifier a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :cancel_action_identifier ;
+    obop:belongsTo :identifier_block ;
+    obop:belongsToVisual :identifier_hlayout ;
+    obop:hasLabel "Cancel" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:cancel_btn_jurisdiction a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :cancel_action_jurisdiction ;
+    obop:belongsTo :jurisdiction_block ;
+    obop:belongsToVisual :jurisdiction_hlayout ;
+    obop:hasLabel "Cancel" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:cancel_btn_location a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :cancel_action_location ;
+    obop:belongsTo :location_block ;
+    obop:belongsToVisual :location_hlayout ;
+    obop:hasLabel "Cancel" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:cancel_btn_person a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :cancel_action_person ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_hlayout ;
+    obop:hasLabel "Cancel" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:contact_point_notification_label a obop:Label,
+        owl:NamedIndividual ;
+    obop:belongsTo :contact_point_notification_block ;
+    obop:belongsToVisual :contact_point_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:hasText "The ContactPoint data have been stored in the database."^^rdf:PlainLiteral .
+
+:continue_btn_address a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :continue_action ;
+    obop:belongsTo :address_notification_block ;
+    obop:belongsToVisual :address_notification_layout ;
+    obop:hasLabel "Continue" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:continue_btn_admin_unit a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :continue_action ;
+    obop:belongsTo :admin_unit_notification_block ;
+    obop:belongsToVisual :admin_unit_notification_layout ;
+    obop:hasLabel "Continue" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:continue_btn_agent a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :continue_action ;
+    obop:belongsTo :agent_notification_block ;
+    obop:belongsToVisual :agent_notification_layout ;
+    obop:hasLabel "Continue" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:continue_btn_contact_point a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :continue_action ;
+    obop:belongsTo :contact_point_notification_block ;
+    obop:belongsToVisual :contact_point_notification_layout ;
+    obop:hasLabel "Continue" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:continue_btn_identifier a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :continue_action ;
+    obop:belongsTo :identifier_notification_block ;
+    obop:belongsToVisual :identifier_notification_layout ;
+    obop:hasLabel "Continue" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:continue_btn_jurisdiction a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :continue_action ;
+    obop:belongsTo :jurisdiction_notification_block ;
+    obop:belongsToVisual :jurisdiction_notification_layout ;
+    obop:hasLabel "Continue" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:continue_btn_location a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :continue_action ;
+    obop:belongsTo :location_notification_block ;
+    obop:belongsToVisual :location_notification_layout ;
+    obop:hasLabel "Continue" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:continue_btn_person a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :continue_action ;
+    obop:belongsTo :person_notification_block ;
+    obop:belongsToVisual :person_notification_layout ;
+    obop:hasLabel "Continue" ;
+    obop:hasPositionNumber "1"^^xsd:int .
+
+:flow_address_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :start_address ;
+    bbo:has_targetRef :generate_form_address .
+
+:flow_address_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :generate_form_address ;
+    bbo:has_targetRef :user_enters_address .
+
+:flow_address_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :user_enters_address ;
+    bbo:has_targetRef :processing_address .
+
+:flow_address_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :processing_address ;
+    bbo:has_targetRef :gateway_address .
+
+:flow_address_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :save_address ;
+    bbo:has_targetRef :confirmation_address .
+
+:flow_address_6 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :confirmation_address ;
+    bbo:has_targetRef :user_gets_notification_address .
+
+:flow_address_7 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :user_gets_notification_address ;
+    bbo:has_targetRef :loop_gateway_address .
+
+:flow_address_abort_end a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :abort_address ;
+    bbo:has_targetRef :cancel_end_address .
+
+:flow_address_cancel a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :cancel_cond_address ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :gateway_address ;
+    bbo:has_targetRef :abort_address .
+
+:flow_address_loop_again a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_again_cond_address ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :loop_gateway_address ;
+    bbo:has_targetRef :generate_form_address .
+
+:flow_address_loop_end a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_continue_cond_address ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :loop_gateway_address ;
+    bbo:has_targetRef :end_address .
+
+:flow_address_submit a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :submit_cond_address ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :gateway_address ;
+    bbo:has_targetRef :validate_form_address .
+
+:flow_address_val_fail a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_fail_cond_address ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :validation_gateway_address ;
+    bbo:has_targetRef :user_enters_address .
+
+:flow_address_val_ok a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_ok_cond_address ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :validation_gateway_address ;
+    bbo:has_targetRef :save_address .
+
+:flow_address_validate a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_address ;
+    bbo:has_sourceRef :validate_form_address ;
+    bbo:has_targetRef :validation_gateway_address .
+
+:flow_admin_unit_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :start_admin_unit ;
+    bbo:has_targetRef :generate_form_admin_unit .
+
+:flow_admin_unit_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :generate_form_admin_unit ;
+    bbo:has_targetRef :user_enters_admin_unit .
+
+:flow_admin_unit_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :user_enters_admin_unit ;
+    bbo:has_targetRef :processing_admin_unit .
+
+:flow_admin_unit_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :processing_admin_unit ;
+    bbo:has_targetRef :gateway_admin_unit .
+
+:flow_admin_unit_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :make_connection_address_admin_unit ;
+    bbo:has_targetRef :confirmation_admin_unit .
+
+:flow_admin_unit_5_conn_0 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :save_admin_unit ;
+    bbo:has_targetRef :make_connection_address_admin_unit .
+
+:flow_admin_unit_6 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :confirmation_admin_unit ;
+    bbo:has_targetRef :user_gets_notification_admin_unit .
+
+:flow_admin_unit_7 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :user_gets_notification_admin_unit ;
+    bbo:has_targetRef :loop_gateway_admin_unit .
+
+:flow_admin_unit_abort_end a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :abort_admin_unit ;
+    bbo:has_targetRef :cancel_end_admin_unit .
+
+:flow_admin_unit_cancel a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :cancel_cond_admin_unit ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :gateway_admin_unit ;
+    bbo:has_targetRef :abort_admin_unit .
+
+:flow_admin_unit_loop_again a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_again_cond_admin_unit ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :loop_gateway_admin_unit ;
+    bbo:has_targetRef :generate_form_admin_unit .
+
+:flow_admin_unit_loop_end a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_continue_cond_admin_unit ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :loop_gateway_admin_unit ;
+    bbo:has_targetRef :end_admin_unit .
+
+:flow_admin_unit_submit a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :submit_cond_admin_unit ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :gateway_admin_unit ;
+    bbo:has_targetRef :validate_form_admin_unit .
+
+:flow_admin_unit_val_fail a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_fail_cond_admin_unit ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :validation_gateway_admin_unit ;
+    bbo:has_targetRef :user_enters_admin_unit .
+
+:flow_admin_unit_val_ok a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_ok_cond_admin_unit ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :validation_gateway_admin_unit ;
+    bbo:has_targetRef :save_admin_unit .
+
+:flow_admin_unit_validate a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_admin_unit ;
+    bbo:has_sourceRef :validate_form_admin_unit ;
+    bbo:has_targetRef :validation_gateway_admin_unit .
+
+:flow_agent_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :start_agent ;
+    bbo:has_targetRef :generate_form_agent .
+
+:flow_agent_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :generate_form_agent ;
+    bbo:has_targetRef :user_enters_agent .
+
+:flow_agent_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :user_enters_agent ;
+    bbo:has_targetRef :processing_agent .
+
+:flow_agent_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :processing_agent ;
+    bbo:has_targetRef :gateway_agent .
+
+:flow_agent_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :save_agent ;
+    bbo:has_targetRef :confirmation_agent .
+
+:flow_agent_6 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :confirmation_agent ;
+    bbo:has_targetRef :user_gets_notification_agent .
+
+:flow_agent_7 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :user_gets_notification_agent ;
+    bbo:has_targetRef :loop_gateway_agent .
+
+:flow_agent_abort_end a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :abort_agent ;
+    bbo:has_targetRef :cancel_end_agent .
+
+:flow_agent_cancel a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :cancel_cond_agent ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :gateway_agent ;
+    bbo:has_targetRef :abort_agent .
+
+:flow_agent_loop_again a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_again_cond_agent ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :loop_gateway_agent ;
+    bbo:has_targetRef :generate_form_agent .
+
+:flow_agent_loop_end a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_continue_cond_agent ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :loop_gateway_agent ;
+    bbo:has_targetRef :end_agent .
+
+:flow_agent_submit a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :submit_cond_agent ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :gateway_agent ;
+    bbo:has_targetRef :validate_form_agent .
+
+:flow_agent_val_fail a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_fail_cond_agent ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :validation_gateway_agent ;
+    bbo:has_targetRef :user_enters_agent .
+
+:flow_agent_val_ok a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_ok_cond_agent ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :validation_gateway_agent ;
+    bbo:has_targetRef :save_agent .
+
+:flow_agent_validate a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_agent ;
+    bbo:has_sourceRef :validate_form_agent ;
+    bbo:has_targetRef :validation_gateway_agent .
+
+:flow_contact_point_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :start_contact_point ;
+    bbo:has_targetRef :generate_form_contact_point .
+
+:flow_contact_point_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :generate_form_contact_point ;
+    bbo:has_targetRef :user_enters_contact_point .
+
+:flow_contact_point_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :user_enters_contact_point ;
+    bbo:has_targetRef :processing_contact_point .
+
+:flow_contact_point_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :processing_contact_point ;
+    bbo:has_targetRef :gateway_contact_point .
+
+:flow_contact_point_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :save_contact_point ;
+    bbo:has_targetRef :confirmation_contact_point .
+
+:flow_contact_point_6 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :confirmation_contact_point ;
+    bbo:has_targetRef :user_gets_notification_contact_point .
+
+:flow_contact_point_7 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :user_gets_notification_contact_point ;
+    bbo:has_targetRef :loop_gateway_contact_point .
+
+:flow_contact_point_abort_end a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :abort_contact_point ;
+    bbo:has_targetRef :cancel_end_contact_point .
+
+:flow_contact_point_cancel a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :cancel_cond_contact_point ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :gateway_contact_point ;
+    bbo:has_targetRef :abort_contact_point .
+
+:flow_contact_point_loop_again a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_again_cond_contact_point ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :loop_gateway_contact_point ;
+    bbo:has_targetRef :generate_form_contact_point .
+
+:flow_contact_point_loop_end a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_continue_cond_contact_point ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :loop_gateway_contact_point ;
+    bbo:has_targetRef :end_contact_point .
+
+:flow_contact_point_submit a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :submit_cond_contact_point ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :gateway_contact_point ;
+    bbo:has_targetRef :validate_form_contact_point .
+
+:flow_contact_point_val_fail a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_fail_cond_contact_point ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :validation_gateway_contact_point ;
+    bbo:has_targetRef :user_enters_contact_point .
+
+:flow_contact_point_val_ok a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_ok_cond_contact_point ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :validation_gateway_contact_point ;
+    bbo:has_targetRef :save_contact_point .
+
+:flow_contact_point_validate a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_contact_point ;
+    bbo:has_sourceRef :validate_form_contact_point ;
+    bbo:has_targetRef :validation_gateway_contact_point .
+
+:flow_identifier_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :start_identifier ;
+    bbo:has_targetRef :generate_form_identifier .
+
+:flow_identifier_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :generate_form_identifier ;
+    bbo:has_targetRef :user_enters_identifier .
+
+:flow_identifier_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :user_enters_identifier ;
+    bbo:has_targetRef :processing_identifier .
+
+:flow_identifier_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :processing_identifier ;
+    bbo:has_targetRef :gateway_identifier .
+
+:flow_identifier_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :make_connection_identifier_agent ;
+    bbo:has_targetRef :confirmation_identifier .
+
+:flow_identifier_5_conn_0 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :save_identifier ;
+    bbo:has_targetRef :make_connection_identifier_agent .
+
+:flow_identifier_6 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :confirmation_identifier ;
+    bbo:has_targetRef :user_gets_notification_identifier .
+
+:flow_identifier_7 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :user_gets_notification_identifier ;
+    bbo:has_targetRef :loop_gateway_identifier .
+
+:flow_identifier_abort_end a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :abort_identifier ;
+    bbo:has_targetRef :cancel_end_identifier .
+
+:flow_identifier_cancel a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :cancel_cond_identifier ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :gateway_identifier ;
+    bbo:has_targetRef :abort_identifier .
+
+:flow_identifier_loop_again a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_again_cond_identifier ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :loop_gateway_identifier ;
+    bbo:has_targetRef :generate_form_identifier .
+
+:flow_identifier_loop_end a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_continue_cond_identifier ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :loop_gateway_identifier ;
+    bbo:has_targetRef :end_identifier .
+
+:flow_identifier_submit a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :submit_cond_identifier ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :gateway_identifier ;
+    bbo:has_targetRef :validate_form_identifier .
+
+:flow_identifier_val_fail a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_fail_cond_identifier ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :validation_gateway_identifier ;
+    bbo:has_targetRef :user_enters_identifier .
+
+:flow_identifier_val_ok a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_ok_cond_identifier ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :validation_gateway_identifier ;
+    bbo:has_targetRef :save_identifier .
+
+:flow_identifier_validate a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_identifier ;
+    bbo:has_sourceRef :validate_form_identifier ;
+    bbo:has_targetRef :validation_gateway_identifier .
+
+:flow_jurisdiction_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :start_jurisdiction ;
+    bbo:has_targetRef :generate_form_jurisdiction .
+
+:flow_jurisdiction_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :generate_form_jurisdiction ;
+    bbo:has_targetRef :user_enters_jurisdiction .
+
+:flow_jurisdiction_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :user_enters_jurisdiction ;
+    bbo:has_targetRef :processing_jurisdiction .
+
+:flow_jurisdiction_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :processing_jurisdiction ;
+    bbo:has_targetRef :gateway_jurisdiction .
+
+:flow_jurisdiction_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :save_jurisdiction ;
+    bbo:has_targetRef :confirmation_jurisdiction .
+
+:flow_jurisdiction_6 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :confirmation_jurisdiction ;
+    bbo:has_targetRef :user_gets_notification_jurisdiction .
+
+:flow_jurisdiction_7 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :user_gets_notification_jurisdiction ;
+    bbo:has_targetRef :loop_gateway_jurisdiction .
+
+:flow_jurisdiction_abort_end a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :abort_jurisdiction ;
+    bbo:has_targetRef :cancel_end_jurisdiction .
+
+:flow_jurisdiction_cancel a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :cancel_cond_jurisdiction ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :gateway_jurisdiction ;
+    bbo:has_targetRef :abort_jurisdiction .
+
+:flow_jurisdiction_loop_again a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_again_cond_jurisdiction ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :loop_gateway_jurisdiction ;
+    bbo:has_targetRef :generate_form_jurisdiction .
+
+:flow_jurisdiction_loop_end a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_continue_cond_jurisdiction ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :loop_gateway_jurisdiction ;
+    bbo:has_targetRef :end_jurisdiction .
+
+:flow_jurisdiction_submit a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :submit_cond_jurisdiction ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :gateway_jurisdiction ;
+    bbo:has_targetRef :validate_form_jurisdiction .
+
+:flow_jurisdiction_val_fail a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_fail_cond_jurisdiction ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :validation_gateway_jurisdiction ;
+    bbo:has_targetRef :user_enters_jurisdiction .
+
+:flow_jurisdiction_val_ok a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_ok_cond_jurisdiction ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :validation_gateway_jurisdiction ;
+    bbo:has_targetRef :save_jurisdiction .
+
+:flow_jurisdiction_validate a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_jurisdiction ;
+    bbo:has_sourceRef :validate_form_jurisdiction ;
+    bbo:has_targetRef :validation_gateway_jurisdiction .
+
+:flow_location_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :start_location ;
+    bbo:has_targetRef :generate_form_location .
+
+:flow_location_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :generate_form_location ;
+    bbo:has_targetRef :user_enters_location .
+
+:flow_location_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :user_enters_location ;
+    bbo:has_targetRef :processing_location .
+
+:flow_location_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :processing_location ;
+    bbo:has_targetRef :gateway_location .
+
+:flow_location_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :save_location ;
+    bbo:has_targetRef :confirmation_location .
+
+:flow_location_6 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :confirmation_location ;
+    bbo:has_targetRef :user_gets_notification_location .
+
+:flow_location_7 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :user_gets_notification_location ;
+    bbo:has_targetRef :loop_gateway_location .
+
+:flow_location_abort_end a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :abort_location ;
+    bbo:has_targetRef :cancel_end_location .
+
+:flow_location_cancel a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :cancel_cond_location ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :gateway_location ;
+    bbo:has_targetRef :abort_location .
+
+:flow_location_loop_again a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_again_cond_location ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :loop_gateway_location ;
+    bbo:has_targetRef :generate_form_location .
+
+:flow_location_loop_end a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_continue_cond_location ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :loop_gateway_location ;
+    bbo:has_targetRef :end_location .
+
+:flow_location_submit a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :submit_cond_location ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :gateway_location ;
+    bbo:has_targetRef :validate_form_location .
+
+:flow_location_val_fail a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_fail_cond_location ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :validation_gateway_location ;
+    bbo:has_targetRef :user_enters_location .
+
+:flow_location_val_ok a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_ok_cond_location ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :validation_gateway_location ;
+    bbo:has_targetRef :save_location .
+
+:flow_location_validate a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_location ;
+    bbo:has_sourceRef :validate_form_location ;
+    bbo:has_targetRef :validation_gateway_location .
+
+:flow_main_0 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :start ;
+    bbo:has_targetRef :insert_address .
+
+:flow_main_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :insert_address ;
+    bbo:has_targetRef :insert_admin_unit .
+
+:flow_main_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :insert_admin_unit ;
+    bbo:has_targetRef :insert_agent .
+
+:flow_main_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :insert_agent ;
+    bbo:has_targetRef :insert_contact_point .
+
+:flow_main_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :insert_contact_point ;
+    bbo:has_targetRef :insert_identifier .
+
+:flow_main_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :insert_identifier ;
+    bbo:has_targetRef :insert_jurisdiction .
+
+:flow_main_6 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :insert_jurisdiction ;
+    bbo:has_targetRef :insert_location .
+
+:flow_main_7 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :insert_location ;
+    bbo:has_targetRef :insert_person .
+
+:flow_main_end a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :user_receives_validation ;
+    bbo:has_targetRef :end_event .
+
+:flow_main_final a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :insert_person ;
+    bbo:has_targetRef :final_validation .
+
+:flow_main_urv a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :app_process ;
+    bbo:has_sourceRef :final_validation ;
+    bbo:has_targetRef :user_receives_validation .
+
+:flow_person_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :start_person ;
+    bbo:has_targetRef :generate_form_person .
+
+:flow_person_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :generate_form_person ;
+    bbo:has_targetRef :user_enters_person .
+
+:flow_person_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :user_enters_person ;
+    bbo:has_targetRef :processing_person .
+
+:flow_person_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :processing_person ;
+    bbo:has_targetRef :gateway_person .
+
+:flow_person_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :make_connection_person_location ;
+    bbo:has_targetRef :confirmation_person .
+
+:flow_person_5_conn_0 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :save_person ;
+    bbo:has_targetRef :make_connection_identifier_person .
+
+:flow_person_5_conn_1 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :make_connection_identifier_person ;
+    bbo:has_targetRef :make_connection_person_address .
+
+:flow_person_5_conn_2 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :make_connection_person_address ;
+    bbo:has_targetRef :make_connection_person_contact_point .
+
+:flow_person_5_conn_3 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :make_connection_person_contact_point ;
+    bbo:has_targetRef :make_connection_person_identifier .
+
+:flow_person_5_conn_4 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :make_connection_person_identifier ;
+    bbo:has_targetRef :make_connection_person_jurisdiction .
+
+:flow_person_5_conn_5 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :make_connection_person_jurisdiction ;
+    bbo:has_targetRef :make_connection_person_location .
+
+:flow_person_6 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :confirmation_person ;
+    bbo:has_targetRef :user_gets_notification_person .
+
+:flow_person_7 a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :user_gets_notification_person ;
+    bbo:has_targetRef :loop_gateway_person .
+
+:flow_person_abort_end a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :abort_person ;
+    bbo:has_targetRef :cancel_end_person .
+
+:flow_person_cancel a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :cancel_cond_person ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :gateway_person ;
+    bbo:has_targetRef :abort_person .
+
+:flow_person_loop_again a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_again_cond_person ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :loop_gateway_person ;
+    bbo:has_targetRef :generate_form_person .
+
+:flow_person_loop_end a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :loop_continue_cond_person ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :loop_gateway_person ;
+    bbo:has_targetRef :end_person .
+
+:flow_person_submit a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :submit_cond_person ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :gateway_person ;
+    bbo:has_targetRef :validate_form_person .
+
+:flow_person_val_fail a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_fail_cond_person ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :validation_gateway_person ;
+    bbo:has_targetRef :user_enters_person .
+
+:flow_person_val_ok a owl:NamedIndividual,
+        bbo:ConditionalSequenceFlow ;
+    bbo:has_conditionExpression :val_ok_cond_person ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :validation_gateway_person ;
+    bbo:has_targetRef :save_person .
+
+:flow_person_validate a owl:NamedIndividual,
+        bbo:NormalSequenceFlow ;
+    bbo:has_container :insert_person ;
+    bbo:has_sourceRef :validate_form_person ;
+    bbo:has_targetRef :validation_gateway_person .
+
+:identifier_notification_label a obop:Label,
+        owl:NamedIndividual ;
+    obop:belongsTo :identifier_notification_block ;
+    obop:belongsToVisual :identifier_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:hasText "The Identifier data have been stored in the database."^^rdf:PlainLiteral .
+
+:jurisdiction_notification_label a obop:Label,
+        owl:NamedIndividual ;
+    obop:belongsTo :jurisdiction_notification_block ;
+    obop:belongsToVisual :jurisdiction_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:hasText "The Jurisdiction data have been stored in the database."^^rdf:PlainLiteral .
+
+:location_notification_label a obop:Label,
+        owl:NamedIndividual ;
+    obop:belongsTo :location_notification_block ;
+    obop:belongsToVisual :location_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:hasText "The Location data have been stored in the database."^^rdf:PlainLiteral .
+
+:person_notification_label a obop:Label,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_notification_block ;
+    obop:belongsToVisual :person_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:hasText "The Person data have been stored in the database."^^rdf:PlainLiteral .
+
+:picker_admin_unit_address_admin_unit a obop:ListField,
+        owl:NamedIndividual ;
+    obop:belongsTo :admin_unit_block ;
+    obop:belongsToVisual :admin_unit_vlayout ;
+    obop:hasLabel "Address" ;
+    obop:hasPositionNumber "3"^^xsd:int ;
+    obop:picksInstanceFor :address_admin_unit_connection .
+
+:picker_identifier_identifier_agent a obop:ListField,
+        owl:NamedIndividual ;
+    obop:belongsTo :identifier_block ;
+    obop:belongsToVisual :identifier_vlayout ;
+    obop:hasLabel "Agent" ;
+    obop:hasPositionNumber "3"^^xsd:int ;
+    obop:picksInstanceFor :identifier_agent_connection .
+
+:picker_person_identifier_person a obop:ListField,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:hasLabel "Identifier" ;
+    obop:hasPositionNumber "11"^^xsd:int ;
+    obop:picksInstanceFor :identifier_person_connection .
+
+:picker_person_person_address a obop:ListField,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:hasLabel "Address" ;
+    obop:hasPositionNumber "12"^^xsd:int ;
+    obop:picksInstanceFor :person_address_connection .
+
+:picker_person_person_contact_point a obop:ListField,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:hasLabel "ContactPoint" ;
+    obop:hasPositionNumber "13"^^xsd:int ;
+    obop:picksInstanceFor :person_contact_point_connection .
+
+:picker_person_person_identifier a obop:ListField,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:hasLabel "Identifier (2)" ;
+    obop:hasPositionNumber "14"^^xsd:int ;
+    obop:picksInstanceFor :person_identifier_connection .
+
+:picker_person_person_jurisdiction a obop:ListField,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:hasLabel "Jurisdiction" ;
+    obop:hasPositionNumber "15"^^xsd:int ;
+    obop:picksInstanceFor :person_jurisdiction_connection .
+
+:picker_person_person_location a obop:ListField,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:hasLabel "Location" ;
+    obop:hasPositionNumber "16"^^xsd:int ;
+    obop:picksInstanceFor :person_location_connection .
+
+:submit_btn_address a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :submit_action_address ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_hlayout ;
+    obop:hasLabel "Submit" ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:submit_btn_admin_unit a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :submit_action_admin_unit ;
+    obop:belongsTo :admin_unit_block ;
+    obop:belongsToVisual :admin_unit_hlayout ;
+    obop:hasLabel "Submit" ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:submit_btn_agent a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :submit_action_agent ;
+    obop:belongsTo :agent_block ;
+    obop:belongsToVisual :agent_hlayout ;
+    obop:hasLabel "Submit" ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:submit_btn_contact_point a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :submit_action_contact_point ;
+    obop:belongsTo :contact_point_block ;
+    obop:belongsToVisual :contact_point_hlayout ;
+    obop:hasLabel "Submit" ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:submit_btn_identifier a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :submit_action_identifier ;
+    obop:belongsTo :identifier_block ;
+    obop:belongsToVisual :identifier_hlayout ;
+    obop:hasLabel "Submit" ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:submit_btn_jurisdiction a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :submit_action_jurisdiction ;
+    obop:belongsTo :jurisdiction_block ;
+    obop:belongsToVisual :jurisdiction_hlayout ;
+    obop:hasLabel "Submit" ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:submit_btn_location a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :submit_action_location ;
+    obop:belongsTo :location_block ;
+    obop:belongsToVisual :location_hlayout ;
+    obop:hasLabel "Submit" ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:submit_btn_person a obop:Button,
+        owl:NamedIndividual ;
+    obop:activatesAction :submit_action_person ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_hlayout ;
+    obop:hasLabel "Submit" ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape> a shacl:NodeShape ;
+    shacl:closed false ;
+    shacl:property <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/006de06965023999963c4307153479c8629991d9>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/03690748629ed1c685fc6a365780375be09bce76>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/17384dfa4a75117e7dd2bc0f2bbf61ac91fd8676>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/256ffe464f9c7682e950f7853ef0b6060580435b>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/3a0fcecd9e5f4e8deb4d102b9d072a4b067b773e>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/470060a15e97aeacd56fcc5beb701e647a6aa56e>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/5d7f103641a62a590c3c6d874d2a14987e054924>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/8b4c4bdd61e921f78483a3141338773693d4b2ef>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/9097b947404def8604330ec2fc5a0bd405128b35>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/98016263ed1fd03fc2066e397f3ae3343ce3bf79>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/9c278b09ca17b0ef710224829c0354dc4c2f9a40>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/c0a2b78a80a731301e2f54d040ca9aa2c9b125b1> ;
+    shacl:targetClass <http://www.w3.org/ns/locn#Address> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/006de06965023999963c4307153479c8629991d9> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.locatorname" ;
+    shacl:datatype xsd:string ;
+    shacl:description "Proper noun(s) applied to the real world entity identified by the locator. The locator name could be the name of the property or complex, of the building or part of the building, or it could be the name of a room inside a building."@en ;
+    shacl:name "locator name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#locatorName> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/03690748629ed1c685fc6a365780375be09bce76> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.administrativeunitlevel1" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The name of the uppermost level of the address, almost always a country."@en ;
+    shacl:name "administrative unit level 1"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#adminUnitL1> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/17384dfa4a75117e7dd2bc0f2bbf61ac91fd8676> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.thoroughfare" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The name of a passage or way through from one location to another."@en ;
+    shacl:name "thoroughfare"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#thoroughfare> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/256ffe464f9c7682e950f7853ef0b6060580435b> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.administrativeunitlevel2" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The name of a secondary level/region of the address, usually a county, state or other such area that typically encompasses several localities."@en ;
+    shacl:name "administrative unit level 2"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#adminUnitL2> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/3a0fcecd9e5f4e8deb4d102b9d072a4b067b773e> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.fulladdress" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The complete address written as a string."@en ;
+    shacl:name "full address"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#fullAddress> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/470060a15e97aeacd56fcc5beb701e647a6aa56e> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.addressarea" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The name of a geographic area that groups Addresses."@en ;
+    shacl:name "address area"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#addressArea> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/5d7f103641a62a590c3c6d874d2a14987e054924> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.administrativeunit" ;
+    shacl:class <http://data.europa.eu/m8g/AdminUnit> ;
+    shacl:description "The adminUnit relationship links an Address with the Administrative Unit class."@en ;
+    shacl:name "administrative unit"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://data.europa.eu/m8g/adminUnit> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/8b4c4bdd61e921f78483a3141338773693d4b2ef> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.addressID" ;
+    shacl:description "A globally unique identifier for each instance of an Address."@en ;
+    shacl:name "address ID"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#addressId> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/9097b947404def8604330ec2fc5a0bd405128b35> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.locatordesignator" ;
+    shacl:description "A number or sequence of characters that uniquely identifies the locator within the relevant scope."@en ;
+    shacl:name "locator designator"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#locatorDesignator> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/98016263ed1fd03fc2066e397f3ae3343ce3bf79> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.postname" ;
+    shacl:datatype xsd:string ;
+    shacl:description "A name created and maintained for postal purposes to identify a subdivision of addresses and postal delivery points."@en ;
+    shacl:name "post name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#postName> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/9c278b09ca17b0ef710224829c0354dc4c2f9a40> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.postofficebox" ;
+    shacl:description "A location designator for a postal delivery point at a post office, usually a number."@en ;
+    shacl:name "post office box"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#poBox> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AddressShape/c0a2b78a80a731301e2f54d040ca9aa2c9b125b1> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Address.postcode" ;
+    shacl:description "The code created and maintained for postal purposes to identify a subdivision of addresses and postal delivery points."@en ;
+    shacl:name "post code"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#postCode> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdminUnitShape> a shacl:NodeShape ;
+    shacl:closed false ;
+    shacl:property <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdminUnitShape/0624f53106f6c8e265a6637987aa84df1f51e3ec>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdminUnitShape/263a563c5bed08cdaadf4a0fd0a5fb9874d742bc>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdminUnitShape/34d95733daf7d992483c679b8caea965979b76a8> ;
+    shacl:targetClass <http://data.europa.eu/m8g/AdminUnit> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdminUnitShape/0624f53106f6c8e265a6637987aa84df1f51e3ec> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdministrativeUnit.level" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The level of the administrative unit in the hierarchy."@en ;
+    shacl:name "level"@en ;
+    shacl:path <http://data.europa.eu/m8g/level> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdminUnitShape/263a563c5bed08cdaadf4a0fd0a5fb9874d742bc> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdministrativeUnit.name" ;
+    shacl:datatype xsd:string ;
+    shacl:description "Official, geographical name of the administrative unit, given in different languages where required."@en ;
+    shacl:name "name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path rdfs:label ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdminUnitShape/34d95733daf7d992483c679b8caea965979b76a8> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AdministrativeUnit.code" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The classification of the administrative unit."@en ;
+    shacl:name "code"@en ;
+    shacl:path <http://data.europa.eu/m8g/code> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AgentShape> a shacl:NodeShape ;
+    shacl:closed false ;
+    shacl:property <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AgentShape/263a563c5bed08cdaadf4a0fd0a5fb9874d742bc>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AgentShape/322371a77364a50f049d46180f6192532eea26dc> ;
+    shacl:targetClass foaf:Agent .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AgentShape/263a563c5bed08cdaadf4a0fd0a5fb9874d742bc> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Agent.name" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The noun given to the Agent."@en ;
+    shacl:name "name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path dcterms:title ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#AgentShape/322371a77364a50f049d46180f6192532eea26dc> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Agent.type" ;
+    shacl:datatype xsd:string ;
+    shacl:description "A classification assigned to an Agent."@en ;
+    shacl:name "type"@en ;
+    shacl:path dcterms:type .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPointShape> a shacl:NodeShape ;
+    shacl:closed false ;
+    shacl:property <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPointShape/0c404fa56c64463c15f65878d02efa16eec065b0>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPointShape/8547f9fea103d51b54d608cf10f98b003fde7378>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPointShape/95cf5318d1604f72f1c5d4d22a360ce268437bf0> ;
+    shacl:targetClass <http://data.europa.eu/m8g/ContactPoint> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPointShape/0c404fa56c64463c15f65878d02efa16eec065b0> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPoint.hasemail" ;
+    shacl:description "An electronic address through which the Contact Point can be contacted."@en ;
+    shacl:name "has email"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://data.europa.eu/m8g/email> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPointShape/8547f9fea103d51b54d608cf10f98b003fde7378> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPoint.hastelephone" ;
+    shacl:description "A telephone number through which the Contact Point can be contacted."@en ;
+    shacl:name "has telephone"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://data.europa.eu/m8g/telephone> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPointShape/95cf5318d1604f72f1c5d4d22a360ce268437bf0> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#ContactPoint.contactpage" ;
+    shacl:datatype xsd:string ;
+    shacl:description "A web page that could be used to reach out the Contact Point."@en ;
+    shacl:name "contact page"@en ;
+    shacl:path <http://data.europa.eu/m8g/contactPage> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape> a shacl:NodeShape ;
+    shacl:closed false ;
+    shacl:property <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/02979d67c706a6886ef581ec3af63f1c67325a24>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/053d0ae3c4b213ae2f708e5e492b97e2cce08686>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/16a39520e446e5b794a01467eaeb5fe3e10ab704>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/2a651d971ab01625b0570bd938c92580ad8fea8b>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/e17cae15cd3a2db8b6c9aeef586141ff8b261cab> ;
+    shacl:targetClass <http://www.w3.org/ns/adms#Identifier> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/02979d67c706a6886ef581ec3af63f1c67325a24> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Identifier.identifies" ;
+    shacl:class <http://www.w3.org/ns/person#Person> ;
+    shacl:description "The entity that is referenced by the Identifier."@en ;
+    shacl:name "identifies"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://data.europa.eu/m8g/identifies> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/053d0ae3c4b213ae2f708e5e492b97e2cce08686> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Identifier.notation" ;
+    shacl:description "A string of characters to uniquely identify a concept."@en ;
+    shacl:name "notation"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path skos:notation .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/16a39520e446e5b794a01467eaeb5fe3e10ab704> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Identifier.dateissued" ;
+    shacl:datatype xsd:dateTime ;
+    shacl:description "Date of formal issuance of the identifier."@en ;
+    shacl:name "date issued"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path dcterms:issued .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/2a651d971ab01625b0570bd938c92580ad8fea8b> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Identifier.issuedby" ;
+    shacl:class foaf:Agent ;
+    shacl:description "Agent legally responsible for the Identifier."@en ;
+    shacl:name "issued by"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path dcterms:creator .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#IdentifierShape/e17cae15cd3a2db8b6c9aeef586141ff8b261cab> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Identifier.schemaagency" ;
+    shacl:description "The name of the agency that issued the identifier."@en ;
+    shacl:name "schema agency"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/adms#schemeAgency> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#JurisdictionShape> a shacl:NodeShape ;
+    shacl:closed false ;
+    shacl:property <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#JurisdictionShape/0d913ac7222b4a9b73152f30451f727c90294f39>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#JurisdictionShape/263a563c5bed08cdaadf4a0fd0a5fb9874d742bc> ;
+    shacl:targetClass dcterms:Jurisdiction .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#JurisdictionShape/0d913ac7222b4a9b73152f30451f727c90294f39> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Jurisdiction.id" ;
+    shacl:datatype xsd:anyURI ;
+    shacl:description "A reference in the form of a Uniform Resource Identifier to the Jurisdiction."@en ;
+    shacl:name "id"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path dcterms:identifier .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#JurisdictionShape/263a563c5bed08cdaadf4a0fd0a5fb9874d742bc> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Jurisdiction.name" ;
+    shacl:datatype xsd:string ;
+    shacl:description "A string of characters that represents a Jurisdiction."@en ;
+    shacl:name "name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path rdfs:label ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#LocationShape> a shacl:NodeShape ;
+    shacl:closed false ;
+    shacl:property <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#LocationShape/2481cfd943c5249d2ca01949dc073a42a579a3ab>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#LocationShape/de64768127c2c96295191bbf7ced703cb1b65346> ;
+    shacl:targetClass dcterms:Location .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#LocationShape/2481cfd943c5249d2ca01949dc073a42a579a3ab> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Location.geographicname" ;
+    shacl:datatype xsd:string ;
+    shacl:description "A textual description for a Location."@en ;
+    shacl:name "geographic name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/locn#geographicName> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#LocationShape/de64768127c2c96295191bbf7ced703cb1b65346> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Location.geographicidentifier" ;
+    shacl:datatype xsd:anyURI ;
+    shacl:description "A reference in the form of a Uniform Resource Identifier to the Location."@en ;
+    shacl:name "geographic identifier"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path rdfs:seeAlso .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape> a shacl:NodeShape ;
+    shacl:closed false ;
+    shacl:property <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/02385f3b9d1535bd73391c90a820bc54033f8fc6>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/04e2a7f3717362cd45d6ed88689062f505b55288>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/06c52015ab780d7c69de3691cd20cb0e13a246ea>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/0dcae38d37919a3205164e6f0695b1ad233bb64a>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/17753da6f4f2354f710c8038acdf91bd263e20a4>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/23e0d5b7e102a68f695e96d6488725cad24bf86e>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/2b456dbde8d1cdc5d16ddb6e98a33d1e6a27ec36>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/32bbe808d9f048d5ad8c63c38ca9f0979a5f6e22>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/417049e481f126bd62d475e78214104517de15cc>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/45b15ba29c98ac584fc8a034f731f0f0183997ad>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/4cf95d28daf701f2920393efc9b24e00afd4b5c0>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/55b5451dbdf7a52f51562f996bc320d6e00bf47d>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/7349aedd98256d90685571bddc6da8ac9eab1767>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/7b6713c1f4a52e964f5db57eabef294b6d04e90e>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/865ba935520021b8f25482279eb8ad77a9783e05>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/866a37e9b1a9dba8235fae06f696a8292c4af3ff>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/91a4a6a43abf6ac412ca05007c92c27a574894d4>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/aadbd67a77a624f073be2076627fb9dc883cbe48>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/b3a65155abdf78e609997919f6f053e252c52153>,
+        <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/b9da0bb511b75552c4edec2383d2c9ebb35f0774> ;
+    shacl:targetClass <http://www.w3.org/ns/person#Person> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/02385f3b9d1535bd73391c90a820bc54033f8fc6> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.familyname" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The hereditary surname of a family."@en ;
+    shacl:name "family name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path foaf:familyName ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/04e2a7f3717362cd45d6ed88689062f505b55288> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.patronymicname" ;
+    shacl:datatype xsd:string ;
+    shacl:description "Name based on the given name of the Person's father."@en ;
+    shacl:name "patronymic name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/person#patronymicName> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/06c52015ab780d7c69de3691cd20cb0e13a246ea> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.birthname" ;
+    shacl:datatype xsd:string ;
+    shacl:description "Full name of the Person given upon their birth."@en ;
+    shacl:name "birth name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://www.w3.org/ns/person#birthName> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/0dcae38d37919a3205164e6f0695b1ad233bb64a> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.placeofbirth" ;
+    shacl:class dcterms:Location ;
+    shacl:description "The Location where the Person was born."@en ;
+    shacl:name "place of birth"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://www.w3.org/ns/person#placeOfBirth> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/17753da6f4f2354f710c8038acdf91bd263e20a4> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.citizenship" ;
+    shacl:class dcterms:Jurisdiction ;
+    shacl:description "The Jurisdiction that has conferred citizenship rights on the Person such as the right to vote, to receive certain protection from the community or the issuance of a passport."@en ;
+    shacl:name "citizenship"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://www.w3.org/ns/person#citizenship> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/23e0d5b7e102a68f695e96d6488725cad24bf86e> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.fullname" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The complete name of the Person as one string."@en ;
+    shacl:name "full name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path foaf:name ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/2b456dbde8d1cdc5d16ddb6e98a33d1e6a27ec36> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.matronymicname" ;
+    shacl:datatype xsd:string ;
+    shacl:description "Name based on the given name of the Person's mother."@en ;
+    shacl:name "matronymic name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://data.europa.eu/m8g/matronymicName> ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/32bbe808d9f048d5ad8c63c38ca9f0979a5f6e22> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.countryofbirth" ;
+    shacl:class dcterms:Location ;
+    shacl:description "The country in which the Person was born."@en ;
+    shacl:name "country of birth"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://www.w3.org/ns/person#countryOfBirth> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/417049e481f126bd62d475e78214104517de15cc> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.sex" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The organism's biological sex."@en ;
+    shacl:name "sex"@en ;
+    shacl:path <http://data.europa.eu/m8g/sex> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/45b15ba29c98ac584fc8a034f731f0f0183997ad> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.alternativename" ;
+    shacl:datatype xsd:string ;
+    shacl:description "Any name by which a Person is known, other than their full name."@en ;
+    shacl:name "alternative name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path dcterms:alternative ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/4cf95d28daf701f2920393efc9b24e00afd4b5c0> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.countryofdeath" ;
+    shacl:class dcterms:Location ;
+    shacl:description "The country in which the Person died."@en ;
+    shacl:name "country of death"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://www.w3.org/ns/person#countryOfDeath> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/55b5451dbdf7a52f51562f996bc320d6e00bf47d> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.domicile" ;
+    shacl:class <http://www.w3.org/ns/locn#Address> ;
+    shacl:description "The place that the Person treats as permanent home."@en ;
+    shacl:name "domicile"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://data.europa.eu/m8g/domicile> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/7349aedd98256d90685571bddc6da8ac9eab1767> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.givenname" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The name(s) that identify the Person within a family with a common surname."@en ;
+    shacl:name "given name"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path foaf:givenName ;
+    shacl:uniqueLang true .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/7b6713c1f4a52e964f5db57eabef294b6d04e90e> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.contactpoint" ;
+    shacl:class <http://data.europa.eu/m8g/ContactPoint> ;
+    shacl:description "The main contact information of the resource."@en ;
+    shacl:name "contact point"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://data.europa.eu/m8g/contactPoint> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/865ba935520021b8f25482279eb8ad77a9783e05> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.residency" ;
+    shacl:class dcterms:Jurisdiction ;
+    shacl:description "Jurisdiction where the Person has their dwelling."@en ;
+    shacl:name "residency"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://www.w3.org/ns/person#residency> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/866a37e9b1a9dba8235fae06f696a8292c4af3ff> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.dateofdeath" ;
+    shacl:description "The point in time on which the Person died."@en ;
+    shacl:name "date of death"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://data.europa.eu/m8g/deathDate> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/91a4a6a43abf6ac412ca05007c92c27a574894d4> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.placeofdeath" ;
+    shacl:class dcterms:Location ;
+    shacl:description "The Location where the Person died."@en ;
+    shacl:name "place of death"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path <http://www.w3.org/ns/person#placeOfDeath> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/aadbd67a77a624f073be2076627fb9dc883cbe48> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.identifier" ;
+    shacl:class <http://www.w3.org/ns/adms#Identifier> ;
+    shacl:description "The unambiguous structured reference to the Person."@en ;
+    shacl:name "identifier"@en ;
+    shacl:nodeKind shacl:BlankNodeOrIRI ;
+    shacl:path dcterms:identifier .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/b3a65155abdf78e609997919f6f053e252c52153> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.gender" ;
+    shacl:datatype xsd:string ;
+    shacl:description "The identities, expressions and societal roles of the Person."@en ;
+    shacl:name "gender"@en ;
+    shacl:path <http://data.europa.eu/m8g/gender> .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#PersonShape/b9da0bb511b75552c4edec2383d2c9ebb35f0774> rdfs:seeAlso "https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.2/#Person.dateofbirth" ;
+    shacl:description "The point in time on which the Person was born."@en ;
+    shacl:name "date of birth"@en ;
+    shacl:nodeKind shacl:Literal ;
+    shacl:path <http://data.europa.eu/m8g/birthDate> .
+
+:cancel_cond_address a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :cancel_action_address .
+
+:cancel_cond_admin_unit a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :cancel_action_admin_unit .
+
+:cancel_cond_agent a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :cancel_action_agent .
+
+:cancel_cond_contact_point a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :cancel_action_contact_point .
+
+:cancel_cond_identifier a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :cancel_action_identifier .
+
+:cancel_cond_jurisdiction a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :cancel_action_jurisdiction .
+
+:cancel_cond_location a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :cancel_action_location .
+
+:cancel_cond_person a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :cancel_action_person .
+
+:cancel_end_address a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Address data entry cancelled." ;
+    bbo:has_container :insert_address .
+
+:cancel_end_admin_unit a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "AdminUnit data entry cancelled." ;
+    bbo:has_container :insert_admin_unit .
+
+:cancel_end_agent a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Agent data entry cancelled." ;
+    bbo:has_container :insert_agent .
+
+:cancel_end_contact_point a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "ContactPoint data entry cancelled." ;
+    bbo:has_container :insert_contact_point .
+
+:cancel_end_identifier a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Identifier data entry cancelled." ;
+    bbo:has_container :insert_identifier .
+
+:cancel_end_jurisdiction a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Jurisdiction data entry cancelled." ;
+    bbo:has_container :insert_jurisdiction .
+
+:cancel_end_location a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Location data entry cancelled." ;
+    bbo:has_container :insert_location .
+
+:cancel_end_person a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Person data entry cancelled." ;
+    bbo:has_container :insert_person .
+
+:confirm_action_address a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :address_notification_block .
+
+:confirm_action_admin_unit a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :admin_unit_notification_block .
+
+:confirm_action_agent a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :agent_notification_block .
+
+:confirm_action_contact_point a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :contact_point_notification_block .
+
+:confirm_action_identifier a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :identifier_notification_block .
+
+:confirm_action_jurisdiction a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :jurisdiction_notification_block .
+
+:confirm_action_location a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :location_notification_block .
+
+:confirm_action_person a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :person_notification_block .
+
+:connection_action_address_admin_unit a obop:MakeConnectionAction,
+        owl:NamedIndividual ;
+    obop:hasConnection :address_admin_unit_connection .
+
+:connection_action_identifier_agent a obop:MakeConnectionAction,
+        owl:NamedIndividual ;
+    obop:hasConnection :identifier_agent_connection .
+
+:connection_action_identifier_person a obop:MakeConnectionAction,
+        owl:NamedIndividual ;
+    obop:hasConnection :identifier_person_connection .
+
+:connection_action_person_address a obop:MakeConnectionAction,
+        owl:NamedIndividual ;
+    obop:hasConnection :person_address_connection .
+
+:connection_action_person_contact_point a obop:MakeConnectionAction,
+        owl:NamedIndividual ;
+    obop:hasConnection :person_contact_point_connection .
+
+:connection_action_person_identifier a obop:MakeConnectionAction,
+        owl:NamedIndividual ;
+    obop:hasConnection :person_identifier_connection .
+
+:connection_action_person_jurisdiction a obop:MakeConnectionAction,
+        owl:NamedIndividual ;
+    obop:hasConnection :person_jurisdiction_connection .
+
+:connection_action_person_location a obop:MakeConnectionAction,
+        owl:NamedIndividual ;
+    obop:hasConnection :person_location_connection .
+
+:connector_address_admin_unit_admin_unit a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://data.europa.eu/m8g/adminUnit> .
+
+:connector_identifier_agent_creator a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path dcterms:creator .
+
+:connector_identifier_person_identifies a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://data.europa.eu/m8g/identifies> .
+
+:connector_person_address_domicile a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://data.europa.eu/m8g/domicile> .
+
+:connector_person_contact_point_contact_point a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://data.europa.eu/m8g/contactPoint> .
+
+:connector_person_identifier_identifier a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path dcterms:identifier .
+
+:connector_person_jurisdiction_citizenship a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://www.w3.org/ns/person#citizenship> .
+
+:connector_person_jurisdiction_residency a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://www.w3.org/ns/person#residency> .
+
+:connector_person_location_country_of_birth a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://www.w3.org/ns/person#countryOfBirth> .
+
+:connector_person_location_country_of_death a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://www.w3.org/ns/person#countryOfDeath> .
+
+:connector_person_location_place_of_birth a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://www.w3.org/ns/person#placeOfBirth> .
+
+:connector_person_location_place_of_death a obop:Connector,
+        owl:NamedIndividual ;
+    shacl:path <http://www.w3.org/ns/person#placeOfDeath> .
+
+:end_address a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Address data stored." ;
+    bbo:has_container :insert_address .
+
+:end_admin_unit a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "AdminUnit data stored." ;
+    bbo:has_container :insert_admin_unit .
+
+:end_agent a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Agent data stored." ;
+    bbo:has_container :insert_agent .
+
+:end_contact_point a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "ContactPoint data stored." ;
+    bbo:has_container :insert_contact_point .
+
+:end_event a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "The data insertion process is completed." ;
+    bbo:has_container :app_process .
+
+:end_identifier a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Identifier data stored." ;
+    bbo:has_container :insert_identifier .
+
+:end_jurisdiction a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Jurisdiction data stored." ;
+    bbo:has_container :insert_jurisdiction .
+
+:end_location a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Location data stored." ;
+    bbo:has_container :insert_location .
+
+:end_person a owl:NamedIndividual,
+        bbo:EndEvent ;
+    rdfs:comment "Person data stored." ;
+    bbo:has_container :insert_person .
+
+:field_address_address_area a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#addressArea> ;
+    obop:hasLabel "address area" ;
+    obop:hasPositionNumber "5"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_address_id a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#addressId> ;
+    obop:hasLabel "address ID" ;
+    obop:hasPositionNumber "6"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_admin_unit_l1 a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#adminUnitL1> ;
+    obop:hasLabel "administrative unit level 1" ;
+    obop:hasPositionNumber "1"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_admin_unit_l2 a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#adminUnitL2> ;
+    obop:hasLabel "administrative unit level 2" ;
+    obop:hasPositionNumber "3"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_full_address a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#fullAddress> ;
+    obop:hasLabel "full address" ;
+    obop:hasPositionNumber "4"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_locator_designator a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#locatorDesignator> ;
+    obop:hasLabel "locator designator" ;
+    obop:hasPositionNumber "7"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_locator_name a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#locatorName> ;
+    obop:hasLabel "locator name" ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_po_box a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#poBox> ;
+    obop:hasLabel "post office box" ;
+    obop:hasPositionNumber "9"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_post_code a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#postCode> ;
+    obop:hasLabel "post code" ;
+    obop:hasPositionNumber "10"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_post_name a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#postName> ;
+    obop:hasLabel "post name" ;
+    obop:hasPositionNumber "8"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_address_thoroughfare a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#thoroughfare> ;
+    obop:hasLabel "thoroughfare" ;
+    obop:hasPositionNumber "2"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :address_shape .
+
+:field_admin_unit_code a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :admin_unit_block ;
+    obop:belongsToVisual :admin_unit_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/code> ;
+    obop:hasLabel "code" ;
+    obop:hasPositionNumber "2"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :admin_unit_shape .
+
+:field_admin_unit_label a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :admin_unit_block ;
+    obop:belongsToVisual :admin_unit_vlayout ;
+    obop:containsDatatype rdfs:label ;
+    obop:hasLabel "name" ;
+    obop:hasPositionNumber "1"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :admin_unit_shape .
+
+:field_admin_unit_level a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :admin_unit_block ;
+    obop:belongsToVisual :admin_unit_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/level> ;
+    obop:hasLabel "level" ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :admin_unit_shape .
+
+:field_agent_title a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :agent_block ;
+    obop:belongsToVisual :agent_vlayout ;
+    obop:containsDatatype dcterms:title ;
+    obop:hasLabel "name" ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :agent_shape .
+
+:field_agent_type a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :agent_block ;
+    obop:belongsToVisual :agent_vlayout ;
+    obop:containsDatatype dcterms:type ;
+    obop:hasLabel "type" ;
+    obop:hasPositionNumber "1"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :agent_shape .
+
+:field_contact_point_contact_page a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :contact_point_block ;
+    obop:belongsToVisual :contact_point_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/contactPage> ;
+    obop:hasLabel "contact page" ;
+    obop:hasPositionNumber "2"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :contact_point_shape .
+
+:field_contact_point_email a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :contact_point_block ;
+    obop:belongsToVisual :contact_point_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/email> ;
+    obop:hasLabel "has email" ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :contact_point_shape .
+
+:field_contact_point_telephone a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :contact_point_block ;
+    obop:belongsToVisual :contact_point_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/telephone> ;
+    obop:hasLabel "has telephone" ;
+    obop:hasPositionNumber "1"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :contact_point_shape .
+
+:field_identifier_issued a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :identifier_block ;
+    obop:belongsToVisual :identifier_vlayout ;
+    obop:containsDatatype dcterms:issued ;
+    obop:hasLabel "date issued" ;
+    obop:hasPositionNumber "1"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :identifier_shape .
+
+:field_identifier_notation a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :identifier_block ;
+    obop:belongsToVisual :identifier_vlayout ;
+    obop:containsDatatype skos:notation ;
+    obop:hasLabel "notation" ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :identifier_shape .
+
+:field_identifier_scheme_agency a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :identifier_block ;
+    obop:belongsToVisual :identifier_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/adms#schemeAgency> ;
+    obop:hasLabel "schema agency" ;
+    obop:hasPositionNumber "2"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :identifier_shape .
+
+:field_jurisdiction_identifier a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :jurisdiction_block ;
+    obop:belongsToVisual :jurisdiction_vlayout ;
+    obop:containsDatatype dcterms:identifier ;
+    obop:hasLabel "id" ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :jurisdiction_shape .
+
+:field_jurisdiction_label a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :jurisdiction_block ;
+    obop:belongsToVisual :jurisdiction_vlayout ;
+    obop:containsDatatype rdfs:label ;
+    obop:hasLabel "name" ;
+    obop:hasPositionNumber "1"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :jurisdiction_shape .
+
+:field_location_geographic_name a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :location_block ;
+    obop:belongsToVisual :location_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/locn#geographicName> ;
+    obop:hasLabel "geographic name" ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :location_shape .
+
+:field_location_see_also a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :location_block ;
+    obop:belongsToVisual :location_vlayout ;
+    obop:containsDatatype rdfs:seeAlso ;
+    obop:hasLabel "geographic identifier" ;
+    obop:hasPositionNumber "1"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :location_shape .
+
+:field_person_alternative a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype dcterms:alternative ;
+    obop:hasLabel "alternative name" ;
+    obop:hasPositionNumber "6"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_birth_date a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/birthDate> ;
+    obop:hasLabel "date of birth" ;
+    obop:hasPositionNumber "10"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_birth_name a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/person#birthName> ;
+    obop:hasLabel "birth name" ;
+    obop:hasPositionNumber "2"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_death_date a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/deathDate> ;
+    obop:hasLabel "date of death" ;
+    obop:hasPositionNumber "8"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_family_name a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype foaf:familyName ;
+    obop:hasLabel "family name" ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_gender a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/gender> ;
+    obop:hasLabel "gender" ;
+    obop:hasPositionNumber "9"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_given_name a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype foaf:givenName ;
+    obop:hasLabel "given name" ;
+    obop:hasPositionNumber "7"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_matronymic_name a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/matronymicName> ;
+    obop:hasLabel "matronymic name" ;
+    obop:hasPositionNumber "4"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_name a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype foaf:name ;
+    obop:hasLabel "full name" ;
+    obop:hasPositionNumber "3"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_patronymic_name a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype <http://www.w3.org/ns/person#patronymicName> ;
+    obop:hasLabel "patronymic name" ;
+    obop:hasPositionNumber "1"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:field_person_sex a obop:Field,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:containsDatatype <http://data.europa.eu/m8g/sex> ;
+    obop:hasLabel "sex" ;
+    obop:hasPositionNumber "5"^^xsd:int ;
+    obop:isRelatedToTargetOntologyInstance :person_shape .
+
+:final_validation_action a obop:SHACLGraphValidation,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick",
+        "onEnter" .
+
+:gen_action_address a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :address_block .
+
+:gen_action_admin_unit a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :admin_unit_block .
+
+:gen_action_agent a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :agent_block .
+
+:gen_action_contact_point a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :contact_point_block .
+
+:gen_action_identifier a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :identifier_block .
+
+:gen_action_jurisdiction a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :jurisdiction_block .
+
+:gen_action_location a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :location_block .
+
+:gen_action_person a obop:GenerateJSONForm,
+        owl:NamedIndividual ;
+    obop:actionInBlock :person_block .
+
+:loop_again_cond_address a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :add_another_action_address .
+
+:loop_again_cond_admin_unit a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :add_another_action_admin_unit .
+
+:loop_again_cond_agent a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :add_another_action_agent .
+
+:loop_again_cond_contact_point a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :add_another_action_contact_point .
+
+:loop_again_cond_identifier a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :add_another_action_identifier .
+
+:loop_again_cond_jurisdiction a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :add_another_action_jurisdiction .
+
+:loop_again_cond_location a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :add_another_action_location .
+
+:loop_again_cond_person a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :add_another_action_person .
+
+:loop_continue_cond_address a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :continue_action .
+
+:loop_continue_cond_admin_unit a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :continue_action .
+
+:loop_continue_cond_agent a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :continue_action .
+
+:loop_continue_cond_contact_point a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :continue_action .
+
+:loop_continue_cond_identifier a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :continue_action .
+
+:loop_continue_cond_jurisdiction a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :continue_action .
+
+:loop_continue_cond_location a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :continue_action .
+
+:loop_continue_cond_person a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :continue_action .
+
+:start a owl:NamedIndividual,
+        bbo:ProcessStartEvent ;
+    bbo:has_container :app_process .
+
+:start_address a owl:NamedIndividual,
+        bbo:SubProcessStartEvent ;
+    bbo:has_container :insert_address .
+
+:start_admin_unit a owl:NamedIndividual,
+        bbo:SubProcessStartEvent ;
+    bbo:has_container :insert_admin_unit .
+
+:start_agent a owl:NamedIndividual,
+        bbo:SubProcessStartEvent ;
+    bbo:has_container :insert_agent .
+
+:start_contact_point a owl:NamedIndividual,
+        bbo:SubProcessStartEvent ;
+    bbo:has_container :insert_contact_point .
+
+:start_identifier a owl:NamedIndividual,
+        bbo:SubProcessStartEvent ;
+    bbo:has_container :insert_identifier .
+
+:start_jurisdiction a owl:NamedIndividual,
+        bbo:SubProcessStartEvent ;
+    bbo:has_container :insert_jurisdiction .
+
+:start_location a owl:NamedIndividual,
+        bbo:SubProcessStartEvent ;
+    bbo:has_container :insert_location .
+
+:start_person a owl:NamedIndividual,
+        bbo:SubProcessStartEvent ;
+    bbo:has_container :insert_person .
+
+:submit_cond_address a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :submit_action_address .
+
+:submit_cond_admin_unit a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :submit_action_admin_unit .
+
+:submit_cond_agent a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :submit_action_agent .
+
+:submit_cond_contact_point a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :submit_action_contact_point .
+
+:submit_cond_identifier a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :submit_action_identifier .
+
+:submit_cond_jurisdiction a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :submit_action_jurisdiction .
+
+:submit_cond_location a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :submit_action_location .
+
+:submit_cond_person a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:selectedAction :submit_action_person .
+
+:val_fail_cond_address a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationViolation .
+
+:val_fail_cond_admin_unit a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationViolation .
+
+:val_fail_cond_agent a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationViolation .
+
+:val_fail_cond_contact_point a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationViolation .
+
+:val_fail_cond_identifier a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationViolation .
+
+:val_fail_cond_jurisdiction a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationViolation .
+
+:val_fail_cond_location a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationViolation .
+
+:val_fail_cond_person a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationViolation .
+
+:val_ok_cond_address a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationConforms .
+
+:val_ok_cond_admin_unit a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationConforms .
+
+:val_ok_cond_agent a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationConforms .
+
+:val_ok_cond_contact_point a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationConforms .
+
+:val_ok_cond_identifier a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationConforms .
+
+:val_ok_cond_jurisdiction a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationConforms .
+
+:val_ok_cond_location a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationConforms .
+
+:val_ok_cond_person a owl:NamedIndividual,
+        bbo:ConditionExpression ;
+    obop:engineDecision obop:FormValidationConforms .
+
+:validate_action_address a obop:SHACLFormValidation,
+        owl:NamedIndividual ;
+    obop:actionInBlock :address_block .
+
+:validate_action_admin_unit a obop:SHACLFormValidation,
+        owl:NamedIndividual ;
+    obop:actionInBlock :admin_unit_block .
+
+:validate_action_agent a obop:SHACLFormValidation,
+        owl:NamedIndividual ;
+    obop:actionInBlock :agent_block .
+
+:validate_action_contact_point a obop:SHACLFormValidation,
+        owl:NamedIndividual ;
+    obop:actionInBlock :contact_point_block .
+
+:validate_action_identifier a obop:SHACLFormValidation,
+        owl:NamedIndividual ;
+    obop:actionInBlock :identifier_block .
+
+:validate_action_jurisdiction a obop:SHACLFormValidation,
+        owl:NamedIndividual ;
+    obop:actionInBlock :jurisdiction_block .
+
+:validate_action_location a obop:SHACLFormValidation,
+        owl:NamedIndividual ;
+    obop:actionInBlock :location_block .
+
+:validate_action_person a obop:SHACLFormValidation,
+        owl:NamedIndividual ;
+    obop:actionInBlock :person_block .
+
+:abort_address a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :cancel_action_address ;
+    bbo:has_container :insert_address .
+
+:abort_admin_unit a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :cancel_action_admin_unit ;
+    bbo:has_container :insert_admin_unit .
+
+:abort_agent a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :cancel_action_agent ;
+    bbo:has_container :insert_agent .
+
+:abort_contact_point a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :cancel_action_contact_point ;
+    bbo:has_container :insert_contact_point .
+
+:abort_identifier a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :cancel_action_identifier ;
+    bbo:has_container :insert_identifier .
+
+:abort_jurisdiction a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :cancel_action_jurisdiction ;
+    bbo:has_container :insert_jurisdiction .
+
+:abort_location a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :cancel_action_location ;
+    bbo:has_container :insert_location .
+
+:abort_person a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :cancel_action_person ;
+    bbo:has_container :insert_person .
+
+:add_another_action_address a obop:Action,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Add another Address" ;
+    rdfs:comment "Loop back to enter one more Address." .
+
+:add_another_action_admin_unit a obop:Action,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Add another AdminUnit" ;
+    rdfs:comment "Loop back to enter one more AdminUnit." .
+
+:add_another_action_agent a obop:Action,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Add another Agent" ;
+    rdfs:comment "Loop back to enter one more Agent." .
+
+:add_another_action_contact_point a obop:Action,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Add another ContactPoint" ;
+    rdfs:comment "Loop back to enter one more ContactPoint." .
+
+:add_another_action_identifier a obop:Action,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Add another Identifier" ;
+    rdfs:comment "Loop back to enter one more Identifier." .
+
+:add_another_action_jurisdiction a obop:Action,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Add another Jurisdiction" ;
+    rdfs:comment "Loop back to enter one more Jurisdiction." .
+
+:add_another_action_location a obop:Action,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Add another Location" ;
+    rdfs:comment "Loop back to enter one more Location." .
+
+:add_another_action_person a obop:Action,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Add another Person" ;
+    rdfs:comment "Loop back to enter one more Person." .
+
+:address_admin_unit_connection a obop:Connection,
+        owl:NamedIndividual ;
+    obop:connectionHasSource :address_shape ;
+    obop:connectionHasTarget :admin_unit_shape ;
+    obop:hasConnector :connector_address_admin_unit_admin_unit .
+
+:address_hlayout a obop:HorizontalLayout,
+        owl:NamedIndividual ;
+    obop:belongsToVisual :address_vlayout ;
+    obop:hasPositionNumber "11"^^xsd:int .
+
+:admin_unit_hlayout a obop:HorizontalLayout,
+        owl:NamedIndividual ;
+    obop:belongsToVisual :admin_unit_vlayout ;
+    obop:hasPositionNumber "4"^^xsd:int .
+
+:agent_hlayout a obop:HorizontalLayout,
+        owl:NamedIndividual ;
+    obop:belongsToVisual :agent_vlayout ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:confirmation_address a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :confirm_action_address ;
+    bbo:has_container :insert_address .
+
+:confirmation_admin_unit a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :confirm_action_admin_unit ;
+    bbo:has_container :insert_admin_unit .
+
+:confirmation_agent a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :confirm_action_agent ;
+    bbo:has_container :insert_agent .
+
+:confirmation_contact_point a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :confirm_action_contact_point ;
+    bbo:has_container :insert_contact_point .
+
+:confirmation_identifier a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :confirm_action_identifier ;
+    bbo:has_container :insert_identifier .
+
+:confirmation_jurisdiction a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :confirm_action_jurisdiction ;
+    bbo:has_container :insert_jurisdiction .
+
+:confirmation_location a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :confirm_action_location ;
+    bbo:has_container :insert_location .
+
+:confirmation_person a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :confirm_action_person ;
+    bbo:has_container :insert_person .
+
+:contact_point_hlayout a obop:HorizontalLayout,
+        owl:NamedIndividual ;
+    obop:belongsToVisual :contact_point_vlayout ;
+    obop:hasPositionNumber "3"^^xsd:int .
+
+:final_validation a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :final_validation_action ;
+    rdfs:comment "Validate the whole stored knowledge graph using SHACL shapes." ;
+    bbo:has_container :app_process .
+
+:identifier_agent_connection a obop:Connection,
+        owl:NamedIndividual ;
+    obop:connectionHasSource :identifier_shape ;
+    obop:connectionHasTarget :agent_shape ;
+    obop:hasConnector :connector_identifier_agent_creator .
+
+:identifier_hlayout a obop:HorizontalLayout,
+        owl:NamedIndividual ;
+    obop:belongsToVisual :identifier_vlayout ;
+    obop:hasPositionNumber "4"^^xsd:int .
+
+:identifier_person_connection a obop:Connection,
+        owl:NamedIndividual ;
+    obop:connectionHasSource :identifier_shape ;
+    obop:connectionHasTarget :person_shape ;
+    obop:hasConnector :connector_identifier_person_identifies .
+
+:jurisdiction_hlayout a obop:HorizontalLayout,
+        owl:NamedIndividual ;
+    obop:belongsToVisual :jurisdiction_vlayout ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:location_hlayout a obop:HorizontalLayout,
+        owl:NamedIndividual ;
+    obop:belongsToVisual :location_vlayout ;
+    obop:hasPositionNumber "2"^^xsd:int .
+
+:make_connection_address_admin_unit a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :connection_action_address_admin_unit ;
+    rdfs:comment "Save the object properties linking the address instance to the admin_unit instance." ;
+    bbo:has_container :insert_admin_unit .
+
+:make_connection_identifier_agent a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :connection_action_identifier_agent ;
+    rdfs:comment "Save the object properties linking the identifier instance to the agent instance." ;
+    bbo:has_container :insert_identifier .
+
+:make_connection_identifier_person a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :connection_action_identifier_person ;
+    rdfs:comment "Save the object properties linking the identifier instance to the person instance." ;
+    bbo:has_container :insert_person .
+
+:make_connection_person_address a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :connection_action_person_address ;
+    rdfs:comment "Save the object properties linking the person instance to the address instance." ;
+    bbo:has_container :insert_person .
+
+:make_connection_person_contact_point a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :connection_action_person_contact_point ;
+    rdfs:comment "Save the object properties linking the person instance to the contact_point instance." ;
+    bbo:has_container :insert_person .
+
+:make_connection_person_identifier a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :connection_action_person_identifier ;
+    rdfs:comment "Save the object properties linking the person instance to the identifier instance." ;
+    bbo:has_container :insert_person .
+
+:make_connection_person_jurisdiction a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :connection_action_person_jurisdiction ;
+    rdfs:comment "Save the object properties linking the person instance to the jurisdiction instance." ;
+    bbo:has_container :insert_person .
+
+:make_connection_person_location a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :connection_action_person_location ;
+    rdfs:comment "Save the object properties linking the person instance to the location instance." ;
+    bbo:has_container :insert_person .
+
+:person_address_connection a obop:Connection,
+        owl:NamedIndividual ;
+    obop:connectionHasSource :person_shape ;
+    obop:connectionHasTarget :address_shape ;
+    obop:hasConnector :connector_person_address_domicile .
+
+:person_contact_point_connection a obop:Connection,
+        owl:NamedIndividual ;
+    obop:connectionHasSource :person_shape ;
+    obop:connectionHasTarget :contact_point_shape ;
+    obop:hasConnector :connector_person_contact_point_contact_point .
+
+:person_hlayout a obop:HorizontalLayout,
+        owl:NamedIndividual ;
+    obop:belongsToVisual :person_vlayout ;
+    obop:hasPositionNumber "17"^^xsd:int .
+
+:person_identifier_connection a obop:Connection,
+        owl:NamedIndividual ;
+    obop:connectionHasSource :person_shape ;
+    obop:connectionHasTarget :identifier_shape ;
+    obop:hasConnector :connector_person_identifier_identifier .
+
+:person_jurisdiction_connection a obop:Connection,
+        owl:NamedIndividual ;
+    obop:connectionHasSource :person_shape ;
+    obop:connectionHasTarget :jurisdiction_shape ;
+    obop:hasConnector :connector_person_jurisdiction_citizenship,
+        :connector_person_jurisdiction_residency .
+
+:person_location_connection a obop:Connection,
+        owl:NamedIndividual ;
+    obop:connectionHasSource :person_shape ;
+    obop:connectionHasTarget :location_shape ;
+    obop:hasConnector :connector_person_location_country_of_birth,
+        :connector_person_location_country_of_death,
+        :connector_person_location_place_of_birth,
+        :connector_person_location_place_of_death .
+
+:processing_address a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    bbo:has_container :insert_address .
+
+:processing_admin_unit a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    bbo:has_container :insert_admin_unit .
+
+:processing_agent a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    bbo:has_container :insert_agent .
+
+:processing_contact_point a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    bbo:has_container :insert_contact_point .
+
+:processing_identifier a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    bbo:has_container :insert_identifier .
+
+:processing_jurisdiction a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    bbo:has_container :insert_jurisdiction .
+
+:processing_location a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    bbo:has_container :insert_location .
+
+:processing_person a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    bbo:has_container :insert_person .
+
+:save_address a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :submit_action_address ;
+    bbo:has_container :insert_address .
+
+:save_admin_unit a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :submit_action_admin_unit ;
+    bbo:has_container :insert_admin_unit .
+
+:save_agent a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :submit_action_agent ;
+    bbo:has_container :insert_agent .
+
+:save_contact_point a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :submit_action_contact_point ;
+    bbo:has_container :insert_contact_point .
+
+:save_identifier a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :submit_action_identifier ;
+    bbo:has_container :insert_identifier .
+
+:save_jurisdiction a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :submit_action_jurisdiction ;
+    bbo:has_container :insert_jurisdiction .
+
+:save_location a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :submit_action_location ;
+    bbo:has_container :insert_location .
+
+:save_person a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :submit_action_person ;
+    bbo:has_container :insert_person .
+
+:user_gets_notification_address a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_address .
+
+:user_gets_notification_admin_unit a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_admin_unit .
+
+:user_gets_notification_agent a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_agent .
+
+:user_gets_notification_contact_point a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_contact_point .
+
+:user_gets_notification_identifier a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_identifier .
+
+:user_gets_notification_jurisdiction a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_jurisdiction .
+
+:user_gets_notification_location a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_location .
+
+:user_gets_notification_person a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_person .
+
+:user_receives_validation a owl:NamedIndividual,
+        bbo:UserTask ;
+    rdfs:comment "User receives the validation results." ;
+    bbo:has_container :app_process .
+
+:validate_form_address a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :validate_action_address ;
+    rdfs:comment "Validate the entered Address data against its field shapes." ;
+    bbo:has_container :insert_address .
+
+:validate_form_admin_unit a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :validate_action_admin_unit ;
+    rdfs:comment "Validate the entered AdminUnit data against its field shapes." ;
+    bbo:has_container :insert_admin_unit .
+
+:validate_form_agent a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :validate_action_agent ;
+    rdfs:comment "Validate the entered Agent data against its field shapes." ;
+    bbo:has_container :insert_agent .
+
+:validate_form_contact_point a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :validate_action_contact_point ;
+    rdfs:comment "Validate the entered ContactPoint data against its field shapes." ;
+    bbo:has_container :insert_contact_point .
+
+:validate_form_identifier a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :validate_action_identifier ;
+    rdfs:comment "Validate the entered Identifier data against its field shapes." ;
+    bbo:has_container :insert_identifier .
+
+:validate_form_jurisdiction a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :validate_action_jurisdiction ;
+    rdfs:comment "Validate the entered Jurisdiction data against its field shapes." ;
+    bbo:has_container :insert_jurisdiction .
+
+:validate_form_location a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :validate_action_location ;
+    rdfs:comment "Validate the entered Location data against its field shapes." ;
+    bbo:has_container :insert_location .
+
+:validate_form_person a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :validate_action_person ;
+    rdfs:comment "Validate the entered Person data against its field shapes." ;
+    bbo:has_container :insert_person .
+
+<http://data.europa.eu/m8g/adminUnit> a owl:ObjectProperty .
+
+<http://data.europa.eu/m8g/code> a owl:DatatypeProperty .
+
+<http://data.europa.eu/m8g/contactPage> a owl:DatatypeProperty .
+
+<http://data.europa.eu/m8g/contactPoint> a owl:ObjectProperty .
+
+<http://data.europa.eu/m8g/domicile> a owl:ObjectProperty .
+
+<http://data.europa.eu/m8g/gender> a owl:DatatypeProperty .
+
+<http://data.europa.eu/m8g/identifies> a owl:ObjectProperty .
+
+<http://data.europa.eu/m8g/level> a owl:DatatypeProperty .
+
+<http://data.europa.eu/m8g/matronymicName> a owl:DatatypeProperty .
+
+<http://data.europa.eu/m8g/sex> a owl:DatatypeProperty .
+
+:cancel_action_address a obop:CancelBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :address_block ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Cancel" .
+
+:cancel_action_admin_unit a obop:CancelBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :admin_unit_block ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Cancel" .
+
+:cancel_action_agent a obop:CancelBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :agent_block ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Cancel" .
+
+:cancel_action_contact_point a obop:CancelBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :contact_point_block ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Cancel" .
+
+:cancel_action_identifier a obop:CancelBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :identifier_block ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Cancel" .
+
+:cancel_action_jurisdiction a obop:CancelBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :jurisdiction_block ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Cancel" .
+
+:cancel_action_location a obop:CancelBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :location_block ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Cancel" .
+
+:cancel_action_person a obop:CancelBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :person_block ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Cancel" .
+
+:gateway_address a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_address .
+
+:gateway_admin_unit a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_admin_unit .
+
+:gateway_agent a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_agent .
+
+:gateway_contact_point a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_contact_point .
+
+:gateway_identifier a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_identifier .
+
+:gateway_jurisdiction a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_jurisdiction .
+
+:gateway_location a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_location .
+
+:gateway_person a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_person .
+
+:generate_form_address a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :gen_action_address ;
+    bbo:has_container :insert_address .
+
+:generate_form_admin_unit a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :gen_action_admin_unit ;
+    bbo:has_container :insert_admin_unit .
+
+:generate_form_agent a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :gen_action_agent ;
+    bbo:has_container :insert_agent .
+
+:generate_form_contact_point a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :gen_action_contact_point ;
+    bbo:has_container :insert_contact_point .
+
+:generate_form_identifier a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :gen_action_identifier ;
+    bbo:has_container :insert_identifier .
+
+:generate_form_jurisdiction a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :gen_action_jurisdiction ;
+    bbo:has_container :insert_jurisdiction .
+
+:generate_form_location a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :gen_action_location ;
+    bbo:has_container :insert_location .
+
+:generate_form_person a owl:NamedIndividual,
+        bbo:ScriptTask ;
+    obop:executesAction :gen_action_person ;
+    bbo:has_container :insert_person .
+
+:loop_gateway_address a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_address .
+
+:loop_gateway_admin_unit a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_admin_unit .
+
+:loop_gateway_agent a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_agent .
+
+:loop_gateway_contact_point a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_contact_point .
+
+:loop_gateway_identifier a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_identifier .
+
+:loop_gateway_jurisdiction a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_jurisdiction .
+
+:loop_gateway_location a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_location .
+
+:loop_gateway_person a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_person .
+
+:submit_action_address a obop:SubmitBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :address_block ;
+    obop:hasInitiator "onClick",
+        "onEnter" ;
+    obop:hasLabel "Submit" .
+
+:submit_action_admin_unit a obop:SubmitBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :admin_unit_block ;
+    obop:hasInitiator "onClick",
+        "onEnter" ;
+    obop:hasLabel "Submit" .
+
+:submit_action_agent a obop:SubmitBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :agent_block ;
+    obop:hasInitiator "onClick",
+        "onEnter" ;
+    obop:hasLabel "Submit" .
+
+:submit_action_contact_point a obop:SubmitBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :contact_point_block ;
+    obop:hasInitiator "onClick",
+        "onEnter" ;
+    obop:hasLabel "Submit" .
+
+:submit_action_identifier a obop:SubmitBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :identifier_block ;
+    obop:hasInitiator "onClick",
+        "onEnter" ;
+    obop:hasLabel "Submit" .
+
+:submit_action_jurisdiction a obop:SubmitBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :jurisdiction_block ;
+    obop:hasInitiator "onClick",
+        "onEnter" ;
+    obop:hasLabel "Submit" .
+
+:submit_action_location a obop:SubmitBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :location_block ;
+    obop:hasInitiator "onClick",
+        "onEnter" ;
+    obop:hasLabel "Submit" .
+
+:submit_action_person a obop:SubmitBlockAction,
+        owl:NamedIndividual ;
+    obop:actionInBlock :person_block ;
+    obop:hasInitiator "onClick",
+        "onEnter" ;
+    obop:hasLabel "Submit" .
+
+:user_enters_address a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_address .
+
+:user_enters_admin_unit a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_admin_unit .
+
+:user_enters_agent a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_agent .
+
+:user_enters_contact_point a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_contact_point .
+
+:user_enters_identifier a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_identifier .
+
+:user_enters_jurisdiction a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_jurisdiction .
+
+:user_enters_location a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_location .
+
+:user_enters_person a owl:NamedIndividual,
+        bbo:UserTask ;
+    bbo:has_container :insert_person .
+
+:validation_gateway_address a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_address .
+
+:validation_gateway_admin_unit a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_admin_unit .
+
+:validation_gateway_agent a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_agent .
+
+:validation_gateway_contact_point a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_contact_point .
+
+:validation_gateway_identifier a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_identifier .
+
+:validation_gateway_jurisdiction a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_jurisdiction .
+
+:validation_gateway_location a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_location .
+
+:validation_gateway_person a owl:NamedIndividual,
+        bbo:ExclusiveGateway ;
+    bbo:has_container :insert_person .
+
+dcterms:alternative a owl:DatatypeProperty .
+
+dcterms:creator a owl:ObjectProperty .
+
+dcterms:issued a owl:DatatypeProperty .
+
+dcterms:title a owl:DatatypeProperty .
+
+dcterms:type a owl:DatatypeProperty .
+
+rdfs:seeAlso a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/locn#addressArea> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/locn#adminUnitL1> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/locn#adminUnitL2> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/locn#fullAddress> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/locn#geographicName> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/locn#locatorName> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/locn#postName> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/locn#thoroughfare> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/person#birthName> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/person#citizenship> a owl:ObjectProperty .
+
+<http://www.w3.org/ns/person#countryOfBirth> a owl:ObjectProperty .
+
+<http://www.w3.org/ns/person#countryOfDeath> a owl:ObjectProperty .
+
+<http://www.w3.org/ns/person#patronymicName> a owl:DatatypeProperty .
+
+<http://www.w3.org/ns/person#placeOfBirth> a owl:ObjectProperty .
+
+<http://www.w3.org/ns/person#placeOfDeath> a owl:ObjectProperty .
+
+<http://www.w3.org/ns/person#residency> a owl:ObjectProperty .
+
+foaf:familyName a owl:DatatypeProperty .
+
+foaf:givenName a owl:DatatypeProperty .
+
+foaf:name a owl:DatatypeProperty .
+
+<http://data.europa.eu/m8g/AdminUnit> a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://data.europa.eu/m8g/code> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://data.europa.eu/m8g/level> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty rdfs:label ] .
+
+<http://data.europa.eu/m8g/ContactPoint> a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://data.europa.eu/m8g/contactPage> ] .
+
+:address_notification_layout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_notification_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:admin_unit_notification_layout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :admin_unit_notification_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:agent_notification_layout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :agent_notification_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:agent_shape a owl:NamedIndividual,
+        shacl:NodeShape ;
+    obop:modelBelongsTo :agent_block ;
+    shacl:property [ obop:specifiedBy :field_agent_type ;
+            shacl:datatype xsd:string ;
+            shacl:name "type" ;
+            shacl:order 1 ;
+            shacl:path dcterms:type ],
+        [ obop:specifiedBy :field_agent_title ;
+            shacl:datatype xsd:string ;
+            shacl:name "name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 0 ;
+            shacl:path dcterms:title ] ;
+    shacl:targetClass foaf:Agent .
+
+:agent_vlayout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :agent_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:contact_point_notification_layout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :contact_point_notification_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:identifier_notification_layout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :identifier_notification_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:jurisdiction_notification_layout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :jurisdiction_notification_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:jurisdiction_vlayout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :jurisdiction_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:location_notification_layout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :location_notification_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:location_vlayout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :location_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:person_notification_layout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_notification_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+<http://www.w3.org/ns/adms#Identifier> a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom <http://www.w3.org/ns/person#Person> ;
+            owl:onProperty <http://data.europa.eu/m8g/identifies> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom foaf:Agent ;
+            owl:onProperty dcterms:creator ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:dateTime ;
+            owl:onProperty dcterms:issued ] .
+
+<http://www.w3.org/ns/locn#Address> a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/locn#locatorName> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://data.europa.eu/m8g/AdminUnit> ;
+            owl:onProperty <http://data.europa.eu/m8g/adminUnit> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/locn#adminUnitL2> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/locn#fullAddress> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/locn#postName> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/locn#adminUnitL1> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/locn#thoroughfare> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/locn#addressArea> ] .
+
+<http://www.w3.org/ns/person#Person> a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty foaf:name ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom dcterms:Location ;
+            owl:onProperty <http://www.w3.org/ns/person#countryOfDeath> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://data.europa.eu/m8g/ContactPoint> ;
+            owl:onProperty <http://data.europa.eu/m8g/contactPoint> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom dcterms:Jurisdiction ;
+            owl:onProperty <http://www.w3.org/ns/person#citizenship> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty foaf:givenName ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom dcterms:Location ;
+            owl:onProperty <http://www.w3.org/ns/person#placeOfDeath> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://www.w3.org/ns/locn#Address> ;
+            owl:onProperty <http://data.europa.eu/m8g/domicile> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://data.europa.eu/m8g/sex> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty dcterms:alternative ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://data.europa.eu/m8g/gender> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/person#patronymicName> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom dcterms:Location ;
+            owl:onProperty <http://www.w3.org/ns/person#countryOfBirth> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty foaf:familyName ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://www.w3.org/ns/adms#Identifier> ;
+            owl:onProperty dcterms:identifier ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://data.europa.eu/m8g/matronymicName> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom dcterms:Jurisdiction ;
+            owl:onProperty <http://www.w3.org/ns/person#residency> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/person#birthName> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom dcterms:Location ;
+            owl:onProperty <http://www.w3.org/ns/person#placeOfBirth> ] .
+
+foaf:Agent a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty dcterms:type ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty dcterms:title ] .
+
+:address_notification_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Address saved - Notification"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :address_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:admin_unit_notification_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "AdminUnit saved - Notification"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :admin_unit_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:admin_unit_shape a owl:NamedIndividual,
+        shacl:NodeShape ;
+    obop:modelBelongsTo :admin_unit_block ;
+    shacl:property [ obop:specifiedBy :field_admin_unit_label ;
+            shacl:datatype xsd:string ;
+            shacl:name "name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 1 ;
+            shacl:path rdfs:label ],
+        [ obop:specifiedBy :field_admin_unit_level ;
+            shacl:datatype xsd:string ;
+            shacl:name "level" ;
+            shacl:order 0 ;
+            shacl:path <http://data.europa.eu/m8g/level> ],
+        [ obop:specifiedBy :field_admin_unit_code ;
+            shacl:datatype xsd:string ;
+            shacl:name "code" ;
+            shacl:order 2 ;
+            shacl:path <http://data.europa.eu/m8g/code> ] ;
+    shacl:targetClass <http://data.europa.eu/m8g/AdminUnit> .
+
+:agent_notification_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Agent saved - Notification"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :agent_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:contact_point_notification_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "ContactPoint saved - Notification"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :contact_point_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:contact_point_shape a owl:NamedIndividual,
+        shacl:NodeShape ;
+    obop:modelBelongsTo :contact_point_block ;
+    shacl:property [ obop:specifiedBy :field_contact_point_email ;
+            shacl:name "has email" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 0 ;
+            shacl:path <http://data.europa.eu/m8g/email> ],
+        [ obop:specifiedBy :field_contact_point_telephone ;
+            shacl:name "has telephone" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 1 ;
+            shacl:path <http://data.europa.eu/m8g/telephone> ],
+        [ obop:specifiedBy :field_contact_point_contact_page ;
+            shacl:datatype xsd:string ;
+            shacl:name "contact page" ;
+            shacl:order 2 ;
+            shacl:path <http://data.europa.eu/m8g/contactPage> ] ;
+    shacl:targetClass <http://data.europa.eu/m8g/ContactPoint> .
+
+:contact_point_vlayout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :contact_point_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:identifier_notification_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Identifier saved - Notification"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :identifier_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:jurisdiction_notification_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Jurisdiction saved - Notification"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :jurisdiction_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:jurisdiction_shape a owl:NamedIndividual,
+        shacl:NodeShape ;
+    obop:modelBelongsTo :jurisdiction_block ;
+    shacl:property [ obop:specifiedBy :field_jurisdiction_identifier ;
+            shacl:datatype xsd:anyURI ;
+            shacl:name "id" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 0 ;
+            shacl:path dcterms:identifier ],
+        [ obop:specifiedBy :field_jurisdiction_label ;
+            shacl:datatype xsd:string ;
+            shacl:name "name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 1 ;
+            shacl:path rdfs:label ] ;
+    shacl:targetClass dcterms:Jurisdiction .
+
+:location_notification_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Location saved - Notification"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :location_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:person_notification_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Person saved - Notification"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :person_notification_layout ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:admin_unit_vlayout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :admin_unit_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:identifier_vlayout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :identifier_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+dcterms:Jurisdiction a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty rdfs:label ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:anyURI ;
+            owl:onProperty dcterms:identifier ] .
+
+:identifier_shape a owl:NamedIndividual,
+        shacl:NodeShape ;
+    obop:modelBelongsTo :identifier_block ;
+    shacl:property [ shacl:node :agent_shape ;
+            shacl:path dcterms:creator ],
+        [ obop:specifiedBy :field_identifier_issued ;
+            shacl:datatype xsd:dateTime ;
+            shacl:name "date issued" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 1 ;
+            shacl:path dcterms:issued ],
+        [ obop:specifiedBy :field_identifier_scheme_agency ;
+            shacl:name "schema agency" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 2 ;
+            shacl:path <http://www.w3.org/ns/adms#schemeAgency> ],
+        [ obop:specifiedBy :field_identifier_notation ;
+            shacl:name "notation" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 0 ;
+            shacl:path skos:notation ],
+        [ shacl:node :person_shape ;
+            shacl:path <http://data.europa.eu/m8g/identifies> ] ;
+    shacl:targetClass <http://www.w3.org/ns/adms#Identifier> .
+
+:location_shape a owl:NamedIndividual,
+        shacl:NodeShape ;
+    obop:modelBelongsTo :location_block ;
+    shacl:property [ obop:specifiedBy :field_location_see_also ;
+            shacl:datatype xsd:anyURI ;
+            shacl:name "geographic identifier" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 1 ;
+            shacl:path rdfs:seeAlso ],
+        [ obop:specifiedBy :field_location_geographic_name ;
+            shacl:datatype xsd:string ;
+            shacl:name "geographic name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 0 ;
+            shacl:path <http://www.w3.org/ns/locn#geographicName> ] ;
+    shacl:targetClass dcterms:Location .
+
+dcterms:identifier a owl:DatatypeProperty,
+        owl:ObjectProperty .
+
+rdfs:label a owl:DatatypeProperty .
+
+:agent_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Agent data"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :agent_vlayout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:targetClass foaf:Agent .
+
+:jurisdiction_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Jurisdiction data"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :jurisdiction_vlayout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:targetClass dcterms:Jurisdiction .
+
+:location_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Location data"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :location_vlayout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:targetClass dcterms:Location .
+
+dcterms:Location a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:anyURI ;
+            owl:onProperty rdfs:seeAlso ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty <http://www.w3.org/ns/locn#geographicName> ] .
+
+:contact_point_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "ContactPoint data"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :contact_point_vlayout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:targetClass <http://data.europa.eu/m8g/ContactPoint> .
+
+:admin_unit_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "AdminUnit data"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :admin_unit_vlayout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:targetClass <http://data.europa.eu/m8g/AdminUnit> .
+
+:identifier_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Identifier data"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :identifier_vlayout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:targetClass <http://www.w3.org/ns/adms#Identifier> .
+
+:address_vlayout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :address_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:address_shape a owl:NamedIndividual,
+        shacl:NodeShape ;
+    obop:modelBelongsTo :address_block ;
+    shacl:property [ obop:specifiedBy :field_address_po_box ;
+            shacl:name "post office box" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 9 ;
+            shacl:path <http://www.w3.org/ns/locn#poBox> ],
+        [ obop:specifiedBy :field_address_full_address ;
+            shacl:datatype xsd:string ;
+            shacl:name "full address" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 4 ;
+            shacl:path <http://www.w3.org/ns/locn#fullAddress> ],
+        [ obop:specifiedBy :field_address_post_name ;
+            shacl:datatype xsd:string ;
+            shacl:name "post name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 8 ;
+            shacl:path <http://www.w3.org/ns/locn#postName> ],
+        [ obop:specifiedBy :field_address_locator_designator ;
+            shacl:name "locator designator" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 7 ;
+            shacl:path <http://www.w3.org/ns/locn#locatorDesignator> ],
+        [ obop:specifiedBy :field_address_post_code ;
+            shacl:name "post code" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 10 ;
+            shacl:path <http://www.w3.org/ns/locn#postCode> ],
+        [ obop:specifiedBy :field_address_admin_unit_l1 ;
+            shacl:datatype xsd:string ;
+            shacl:name "administrative unit level 1" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 1 ;
+            shacl:path <http://www.w3.org/ns/locn#adminUnitL1> ],
+        [ obop:specifiedBy :field_address_admin_unit_l2 ;
+            shacl:datatype xsd:string ;
+            shacl:name "administrative unit level 2" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 3 ;
+            shacl:path <http://www.w3.org/ns/locn#adminUnitL2> ],
+        [ obop:specifiedBy :field_address_address_id ;
+            shacl:name "address ID" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 6 ;
+            shacl:path <http://www.w3.org/ns/locn#addressId> ],
+        [ shacl:node :admin_unit_shape ;
+            shacl:path <http://data.europa.eu/m8g/adminUnit> ],
+        [ obop:specifiedBy :field_address_address_area ;
+            shacl:datatype xsd:string ;
+            shacl:name "address area" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 5 ;
+            shacl:path <http://www.w3.org/ns/locn#addressArea> ],
+        [ obop:specifiedBy :field_address_locator_name ;
+            shacl:datatype xsd:string ;
+            shacl:name "locator name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 0 ;
+            shacl:path <http://www.w3.org/ns/locn#locatorName> ],
+        [ obop:specifiedBy :field_address_thoroughfare ;
+            shacl:datatype xsd:string ;
+            shacl:name "thoroughfare" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 2 ;
+            shacl:path <http://www.w3.org/ns/locn#thoroughfare> ] ;
+    shacl:targetClass <http://www.w3.org/ns/locn#Address> .
+
+:continue_action a obop:Action,
+        owl:NamedIndividual ;
+    obop:hasInitiator "onClick" ;
+    obop:hasLabel "Continue" ;
+    rdfs:comment "Advance the workflow from a notification screen to the next step." .
+
+:person_shape a owl:NamedIndividual,
+        shacl:NodeShape ;
+    obop:modelBelongsTo :person_block ;
+    shacl:property [ shacl:node :jurisdiction_shape ;
+            shacl:path <http://www.w3.org/ns/person#citizenship> ],
+        [ shacl:node :address_shape ;
+            shacl:path <http://data.europa.eu/m8g/domicile> ],
+        [ obop:specifiedBy :field_person_alternative ;
+            shacl:datatype xsd:string ;
+            shacl:name "alternative name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 6 ;
+            shacl:path dcterms:alternative ],
+        [ shacl:node :location_shape ;
+            shacl:path <http://www.w3.org/ns/person#countryOfBirth> ],
+        [ shacl:node :identifier_shape ;
+            shacl:path dcterms:identifier ],
+        [ shacl:node :location_shape ;
+            shacl:path <http://www.w3.org/ns/person#placeOfDeath> ],
+        [ obop:specifiedBy :field_person_matronymic_name ;
+            shacl:datatype xsd:string ;
+            shacl:name "matronymic name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 4 ;
+            shacl:path <http://data.europa.eu/m8g/matronymicName> ],
+        [ obop:specifiedBy :field_person_death_date ;
+            shacl:name "date of death" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 8 ;
+            shacl:path <http://data.europa.eu/m8g/deathDate> ],
+        [ shacl:node :location_shape ;
+            shacl:path <http://www.w3.org/ns/person#placeOfBirth> ],
+        [ obop:specifiedBy :field_person_birth_date ;
+            shacl:name "date of birth" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 10 ;
+            shacl:path <http://data.europa.eu/m8g/birthDate> ],
+        [ obop:specifiedBy :field_person_patronymic_name ;
+            shacl:datatype xsd:string ;
+            shacl:name "patronymic name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 1 ;
+            shacl:path <http://www.w3.org/ns/person#patronymicName> ],
+        [ obop:specifiedBy :field_person_name ;
+            shacl:datatype xsd:string ;
+            shacl:name "full name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 3 ;
+            shacl:path foaf:name ],
+        [ shacl:node :jurisdiction_shape ;
+            shacl:path <http://www.w3.org/ns/person#residency> ],
+        [ shacl:node :contact_point_shape ;
+            shacl:path <http://data.europa.eu/m8g/contactPoint> ],
+        [ obop:specifiedBy :field_person_birth_name ;
+            shacl:datatype xsd:string ;
+            shacl:name "birth name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 2 ;
+            shacl:path <http://www.w3.org/ns/person#birthName> ],
+        [ obop:specifiedBy :field_person_sex ;
+            shacl:datatype xsd:string ;
+            shacl:name "sex" ;
+            shacl:order 5 ;
+            shacl:path <http://data.europa.eu/m8g/sex> ],
+        [ obop:specifiedBy :field_person_gender ;
+            shacl:datatype xsd:string ;
+            shacl:name "gender" ;
+            shacl:order 9 ;
+            shacl:path <http://data.europa.eu/m8g/gender> ],
+        [ obop:specifiedBy :field_person_given_name ;
+            shacl:datatype xsd:string ;
+            shacl:name "given name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 7 ;
+            shacl:path foaf:givenName ],
+        [ shacl:node :location_shape ;
+            shacl:path <http://www.w3.org/ns/person#countryOfDeath> ],
+        [ obop:specifiedBy :field_person_family_name ;
+            shacl:datatype xsd:string ;
+            shacl:name "family name" ;
+            shacl:nodeKind shacl:Literal ;
+            shacl:order 0 ;
+            shacl:path foaf:familyName ] ;
+    shacl:targetClass <http://www.w3.org/ns/person#Person> .
+
+:address_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Address data"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :address_vlayout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:targetClass <http://www.w3.org/ns/locn#Address> .
+
+:person_vlayout a obop:VerticalLayout,
+        owl:NamedIndividual ;
+    obop:belongsTo :person_block ;
+    obop:hasPositionNumber "0"^^xsd:int .
+
+:app_process a owl:NamedIndividual,
+        bbo:Process .
+
+:person_block a obop:Block,
+        owl:NamedIndividual ;
+    rdfs:label "Person data"^^rdf:PlainLiteral ;
+    obop:hasMainLayout :person_vlayout ;
+    obop:hasPositionNumber "0"^^xsd:int ;
+    obop:targetClass <http://www.w3.org/ns/person#Person> .
+
+:insert_address a owl:NamedIndividual,
+        bbo:SubProcess ;
+    rdfs:comment "Insert Address data." ;
+    bbo:has_container :app_process .
+
+:insert_agent a owl:NamedIndividual,
+        bbo:SubProcess ;
+    rdfs:comment "Insert Agent data." ;
+    bbo:has_container :app_process .
+
+:insert_contact_point a owl:NamedIndividual,
+        bbo:SubProcess ;
+    rdfs:comment "Insert ContactPoint data." ;
+    bbo:has_container :app_process .
+
+:insert_jurisdiction a owl:NamedIndividual,
+        bbo:SubProcess ;
+    rdfs:comment "Insert Jurisdiction data." ;
+    bbo:has_container :app_process .
+
+:insert_location a owl:NamedIndividual,
+        bbo:SubProcess ;
+    rdfs:comment "Insert Location data." ;
+    bbo:has_container :app_process .
+
+:insert_admin_unit a owl:NamedIndividual,
+        bbo:SubProcess ;
+    rdfs:comment "Insert AdminUnit data." ;
+    bbo:has_container :app_process .
+
+:insert_identifier a owl:NamedIndividual,
+        bbo:SubProcess ;
+    rdfs:comment "Insert Identifier data." ;
+    bbo:has_container :app_process .
+
+:insert_person a owl:NamedIndividual,
+        bbo:SubProcess ;
+    rdfs:comment "Insert Person data." ;
+    bbo:has_container :app_process .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( :abort_address :abort_admin_unit :abort_agent :abort_contact_point :abort_identifier :abort_jurisdiction :abort_location :abort_person :add_another_action_address :add_another_action_admin_unit :add_another_action_agent :add_another_action_contact_point :add_another_action_identifier :add_another_action_jurisdiction :add_another_action_location :add_another_action_person :add_another_btn_address :add_another_btn_admin_unit :add_another_btn_agent :add_another_btn_contact_point :add_another_btn_identifier :add_another_btn_jurisdiction :add_another_btn_location :add_another_btn_person :address_admin_unit_connection :address_block :address_hlayout :address_notification_block :address_notification_label :address_notification_layout :address_shape :address_vlayout :admin_unit_block :admin_unit_hlayout :admin_unit_notification_block :admin_unit_notification_label :admin_unit_notification_layout :admin_unit_shape :admin_unit_vlayout :agent_block :agent_hlayout :agent_notification_block :agent_notification_label :agent_notification_layout :agent_shape :agent_vlayout :app_model :app_process :cancel_action_address :cancel_action_admin_unit :cancel_action_agent :cancel_action_contact_point :cancel_action_identifier :cancel_action_jurisdiction :cancel_action_location :cancel_action_person :cancel_btn_address :cancel_btn_admin_unit :cancel_btn_agent :cancel_btn_contact_point :cancel_btn_identifier :cancel_btn_jurisdiction :cancel_btn_location :cancel_btn_person :cancel_cond_address :cancel_cond_admin_unit :cancel_cond_agent :cancel_cond_contact_point :cancel_cond_identifier :cancel_cond_jurisdiction :cancel_cond_location :cancel_cond_person :cancel_end_address :cancel_end_admin_unit :cancel_end_agent :cancel_end_contact_point :cancel_end_identifier :cancel_end_jurisdiction :cancel_end_location :cancel_end_person :confirm_action_address :confirm_action_admin_unit :confirm_action_agent :confirm_action_contact_point :confirm_action_identifier :confirm_action_jurisdiction :confirm_action_location :confirm_action_person :confirmation_address :confirmation_admin_unit :confirmation_agent :confirmation_contact_point :confirmation_identifier :confirmation_jurisdiction :confirmation_location :confirmation_person :connection_action_address_admin_unit :connection_action_identifier_agent :connection_action_identifier_person :connection_action_person_address :connection_action_person_contact_point :connection_action_person_identifier :connection_action_person_jurisdiction :connection_action_person_location :connector_address_admin_unit_admin_unit :connector_identifier_agent_creator :connector_identifier_person_identifies :connector_person_address_domicile :connector_person_contact_point_contact_point :connector_person_identifier_identifier :connector_person_jurisdiction_citizenship :connector_person_jurisdiction_residency :connector_person_location_country_of_birth :connector_person_location_country_of_death :connector_person_location_place_of_birth :connector_person_location_place_of_death :contact_point_block :contact_point_hlayout :contact_point_notification_block :contact_point_notification_label :contact_point_notification_layout :contact_point_shape :contact_point_vlayout :continue_action :continue_btn_address :continue_btn_admin_unit :continue_btn_agent :continue_btn_contact_point :continue_btn_identifier :continue_btn_jurisdiction :continue_btn_location :continue_btn_person :end_address :end_admin_unit :end_agent :end_contact_point :end_event :end_identifier :end_jurisdiction :end_location :end_person :field_address_address_area :field_address_address_id :field_address_admin_unit_l1 :field_address_admin_unit_l2 :field_address_full_address :field_address_locator_designator :field_address_locator_name :field_address_po_box :field_address_post_code :field_address_post_name :field_address_thoroughfare :field_admin_unit_code :field_admin_unit_label :field_admin_unit_level :field_agent_title :field_agent_type :field_contact_point_contact_page :field_contact_point_email :field_contact_point_telephone :field_identifier_issued :field_identifier_notation :field_identifier_scheme_agency :field_jurisdiction_identifier :field_jurisdiction_label :field_location_geographic_name :field_location_see_also :field_person_alternative :field_person_birth_date :field_person_birth_name :field_person_death_date :field_person_family_name :field_person_gender :field_person_given_name :field_person_matronymic_name :field_person_name :field_person_patronymic_name :field_person_sex :final_validation :final_validation_action :flow_address_1 :flow_address_2 :flow_address_3 :flow_address_4 :flow_address_5 :flow_address_6 :flow_address_7 :flow_address_abort_end :flow_address_cancel :flow_address_loop_again :flow_address_loop_end :flow_address_submit :flow_address_val_fail :flow_address_val_ok :flow_address_validate :flow_admin_unit_1 :flow_admin_unit_2 :flow_admin_unit_3 :flow_admin_unit_4 :flow_admin_unit_5 :flow_admin_unit_5_conn_0 :flow_admin_unit_6 :flow_admin_unit_7 :flow_admin_unit_abort_end :flow_admin_unit_cancel :flow_admin_unit_loop_again :flow_admin_unit_loop_end :flow_admin_unit_submit :flow_admin_unit_val_fail :flow_admin_unit_val_ok :flow_admin_unit_validate :flow_agent_1 :flow_agent_2 :flow_agent_3 :flow_agent_4 :flow_agent_5 :flow_agent_6 :flow_agent_7 :flow_agent_abort_end :flow_agent_cancel :flow_agent_loop_again :flow_agent_loop_end :flow_agent_submit :flow_agent_val_fail :flow_agent_val_ok :flow_agent_validate :flow_contact_point_1 :flow_contact_point_2 :flow_contact_point_3 :flow_contact_point_4 :flow_contact_point_5 :flow_contact_point_6 :flow_contact_point_7 :flow_contact_point_abort_end :flow_contact_point_cancel :flow_contact_point_loop_again :flow_contact_point_loop_end :flow_contact_point_submit :flow_contact_point_val_fail :flow_contact_point_val_ok :flow_contact_point_validate :flow_identifier_1 :flow_identifier_2 :flow_identifier_3 :flow_identifier_4 :flow_identifier_5 :flow_identifier_5_conn_0 :flow_identifier_6 :flow_identifier_7 :flow_identifier_abort_end :flow_identifier_cancel :flow_identifier_loop_again :flow_identifier_loop_end :flow_identifier_submit :flow_identifier_val_fail :flow_identifier_val_ok :flow_identifier_validate :flow_jurisdiction_1 :flow_jurisdiction_2 :flow_jurisdiction_3 :flow_jurisdiction_4 :flow_jurisdiction_5 :flow_jurisdiction_6 :flow_jurisdiction_7 :flow_jurisdiction_abort_end :flow_jurisdiction_cancel :flow_jurisdiction_loop_again :flow_jurisdiction_loop_end :flow_jurisdiction_submit :flow_jurisdiction_val_fail :flow_jurisdiction_val_ok :flow_jurisdiction_validate :flow_location_1 :flow_location_2 :flow_location_3 :flow_location_4 :flow_location_5 :flow_location_6 :flow_location_7 :flow_location_abort_end :flow_location_cancel :flow_location_loop_again :flow_location_loop_end :flow_location_submit :flow_location_val_fail :flow_location_val_ok :flow_location_validate :flow_main_0 :flow_main_1 :flow_main_2 :flow_main_3 :flow_main_4 :flow_main_5 :flow_main_6 :flow_main_7 :flow_main_end :flow_main_final :flow_main_urv :flow_person_1 :flow_person_2 :flow_person_3 :flow_person_4 :flow_person_5 :flow_person_5_conn_0 :flow_person_5_conn_1 :flow_person_5_conn_2 :flow_person_5_conn_3 :flow_person_5_conn_4 :flow_person_5_conn_5 :flow_person_6 :flow_person_7 :flow_person_abort_end :flow_person_cancel :flow_person_loop_again :flow_person_loop_end :flow_person_submit :flow_person_val_fail :flow_person_val_ok :flow_person_validate :gateway_address :gateway_admin_unit :gateway_agent :gateway_contact_point :gateway_identifier :gateway_jurisdiction :gateway_location :gateway_person :gen_action_address :gen_action_admin_unit :gen_action_agent :gen_action_contact_point :gen_action_identifier :gen_action_jurisdiction :gen_action_location :gen_action_person :generate_form_address :generate_form_admin_unit :generate_form_agent :generate_form_contact_point :generate_form_identifier :generate_form_jurisdiction :generate_form_location :generate_form_person :identifier_agent_connection :identifier_block :identifier_hlayout :identifier_notification_block :identifier_notification_label :identifier_notification_layout :identifier_person_connection :identifier_shape :identifier_vlayout :insert_address :insert_admin_unit :insert_agent :insert_contact_point :insert_identifier :insert_jurisdiction :insert_location :insert_person :jurisdiction_block :jurisdiction_hlayout :jurisdiction_notification_block :jurisdiction_notification_label :jurisdiction_notification_layout :jurisdiction_shape :jurisdiction_vlayout :location_block :location_hlayout :location_notification_block :location_notification_label :location_notification_layout :location_shape :location_vlayout :loop_again_cond_address :loop_again_cond_admin_unit :loop_again_cond_agent :loop_again_cond_contact_point :loop_again_cond_identifier :loop_again_cond_jurisdiction :loop_again_cond_location :loop_again_cond_person :loop_continue_cond_address :loop_continue_cond_admin_unit :loop_continue_cond_agent :loop_continue_cond_contact_point :loop_continue_cond_identifier :loop_continue_cond_jurisdiction :loop_continue_cond_location :loop_continue_cond_person :loop_gateway_address :loop_gateway_admin_unit :loop_gateway_agent :loop_gateway_contact_point :loop_gateway_identifier :loop_gateway_jurisdiction :loop_gateway_location :loop_gateway_person :make_connection_address_admin_unit :make_connection_identifier_agent :make_connection_identifier_person :make_connection_person_address :make_connection_person_contact_point :make_connection_person_identifier :make_connection_person_jurisdiction :make_connection_person_location :person_address_connection :person_block :person_contact_point_connection :person_hlayout :person_identifier_connection :person_jurisdiction_connection :person_location_connection :person_notification_block :person_notification_label :person_notification_layout :person_shape :person_vlayout :picker_admin_unit_address_admin_unit :picker_identifier_identifier_agent :picker_person_identifier_person :picker_person_person_address :picker_person_person_contact_point :picker_person_person_identifier :picker_person_person_jurisdiction :picker_person_person_location :processing_address :processing_admin_unit :processing_agent :processing_contact_point :processing_identifier :processing_jurisdiction :processing_location :processing_person :save_address :save_admin_unit :save_agent :save_contact_point :save_identifier :save_jurisdiction :save_location :save_person :start :start_address :start_admin_unit :start_agent :start_contact_point :start_identifier :start_jurisdiction :start_location :start_person :submit_action_address :submit_action_admin_unit :submit_action_agent :submit_action_contact_point :submit_action_identifier :submit_action_jurisdiction :submit_action_location :submit_action_person :submit_btn_address :submit_btn_admin_unit :submit_btn_agent :submit_btn_contact_point :submit_btn_identifier :submit_btn_jurisdiction :submit_btn_location :submit_btn_person :submit_cond_address :submit_cond_admin_unit :submit_cond_agent :submit_cond_contact_point :submit_cond_identifier :submit_cond_jurisdiction :submit_cond_location :submit_cond_person :user_enters_address :user_enters_admin_unit :user_enters_agent :user_enters_contact_point :user_enters_identifier :user_enters_jurisdiction :user_enters_location :user_enters_person :user_gets_notification_address :user_gets_notification_admin_unit :user_gets_notification_agent :user_gets_notification_contact_point :user_gets_notification_identifier :user_gets_notification_jurisdiction :user_gets_notification_location :user_gets_notification_person :user_receives_validation :val_fail_cond_address :val_fail_cond_admin_unit :val_fail_cond_agent :val_fail_cond_contact_point :val_fail_cond_identifier :val_fail_cond_jurisdiction :val_fail_cond_location :val_fail_cond_person :val_ok_cond_address :val_ok_cond_admin_unit :val_ok_cond_agent :val_ok_cond_contact_point :val_ok_cond_identifier :val_ok_cond_jurisdiction :val_ok_cond_location :val_ok_cond_person :validate_action_address :validate_action_admin_unit :validate_action_agent :validate_action_contact_point :validate_action_identifier :validate_action_jurisdiction :validate_action_location :validate_action_person :validate_form_address :validate_form_admin_unit :validate_form_agent :validate_form_contact_point :validate_form_identifier :validate_form_jurisdiction :validate_form_location :validate_form_person :validation_gateway_address :validation_gateway_admin_unit :validation_gateway_agent :validation_gateway_contact_point :validation_gateway_identifier :validation_gateway_jurisdiction :validation_gateway_location :validation_gateway_person ) .
+

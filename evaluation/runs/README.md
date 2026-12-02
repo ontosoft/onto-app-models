@@ -44,6 +44,7 @@ Note the schema/prompt variant in the table below with every run.
 | 19 | 2026-12-01 | qwen2.5:7b-instruct | sharpened | masked + cycle detector | ✓ confirmed in 7 steps, 0 rejections — conference scenario |
 | 20 | 2026-12-01 | qwen2.5:14b-instruct | sharpened | masked + cycle detector | ✓ confirmed in 12 steps, 0 rejections — conference scenario |
 | 21 | 2026-12-02 | qwen2.5:7b-instruct | sharpened | masked + 3c menu | ✓ confirmed in 7 steps, 0 rejections — conference scenario, sequence identical to run 19 |
+| 22 | 2026-12-02 | qwen2.5:7b-instruct | sharpened | masked + 3c menu | ✓ confirmed in 2 steps, 0 rejections — SEMIC Core Person 2.1.2, first third-party corpus (4th attempt; attempts 1–3 found toolchain bugs, see below) |
 
 Reports for runs 1–5 were written to a session scratchpad and lost; the
 step transcripts are preserved in the research notes. Key finding of the
@@ -144,6 +145,31 @@ result, because the model never wanted add_relation on this scenario.
 The gain is structural and shown by construction: 42 declaration-
 violating (source, property) pairs left the search space at zero cost,
 mirroring the dynamic-enum lesson from runs 10/11.
+
+Run 22 is the first run on a corpus we did not write: SEMIC Core
+Person 2.1.2, exactly as published (raw file from
+https://github.com/SEMICeu/Core-Person-Vocabulary, releases/2.1.2/shacl/;
+normalization — 35 property-shape merges, 7 marker shapes dropped, 19
+datatype rewrites — happens inside the pipeline). Confirmed on the 4th
+attempt in 2 steps (`set_loop person`, `done`), 0 rejections, 0 repair
+rounds, adversarial mode included (invalid birth date rejected). The
+three failed attempts are kept because each exposed a real toolchain
+bug that our own examples could never trigger: (1) owlready2's HermiT
+output parser crashes on prefixed IRIs when rdfs:label is a field path
+(fixed in utilities/owlready2_patches.py); (2) the checkers validated
+against the RAW shapes while the builder used the normalized ones, so
+rdf:langString made green_light permanently red — a mismatch no model
+edit can repair; the agent flailed until the repeat guard aborted
+(attempt 2, archived) — EditEnv now normalizes once for both;
+(3) the class-marker rewrite to sh:nodeKind sh:IRI produced fields no
+text input can satisfy, and the adversarial decider had no violation
+to inject into a profile of optional strings (attempt 3, archived) —
+markers now become plain text fields, date/dateTime/boolean count as
+violable, and a profile with NO violable constraint skips the
+adversarial mode as vacuous. Latency note: ~90 s/step on 7B (vs 6.5 s
+on the conference scenario) — the larger state summary dominates CPU
+prompt processing. Run 22 also ships the first PROV-O trajectory
+artifact (rung 4).
 
 Runs 6–9 repeated the full matrix with the fixed schema (staging Ollama,
 8 vCPU; original-prompt cells from a worktree that reverts only loop.py
