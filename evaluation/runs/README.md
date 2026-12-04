@@ -190,3 +190,30 @@ to its pre-sharpening version, so the prompt is the sole variable):
 **4/4 confirmed, 0 repair rounds** — including both cells that failed
 before. `move_entity` now always carries its position. The schema, not
 prompt wording or model scale, was the binding constraint.
+
+## KLM interaction cost (rule-based vs agentic designs)
+
+`evaluation/klm_cost.py` prices the cooperative walkthrough of each
+confirmed design with Keystroke-Level Model operators (Card/Moran/
+Newell; K=0.28 s, P=1.1 s, B=0.2 s, H=0.4 s, M=1.35 s) — the same
+deterministic decider and values per corpus, so designs differ only
+where their structure differs (form pages, decision clicks, loops).
+Measured 2026-12-03:
+
+| Design | Forms | Clicks | Fields | Chars | KLM time |
+|---|---|---|---|---|---|
+| Core Person: rule-based | 8 | 9 | 45 | 475 | 340.1 s |
+| Core Person: agentic 7B (run 22) | 8 | 9 | 45 | 475 | 340.1 s |
+| Core Person: agentic 14B (run 23) | 8 | 9 | 45 | 475 | 340.1 s |
+| Conference: rule-based | 7 | 8 | 28 | 317 | 231.1 s |
+| Conference: agentic 7B (run 18) | 7 | 8 | 28 | 301 | 226.6 s |
+| Conference: agentic 14B (run 20) | 7 | 8 | 28 | 317 | 231.1 s |
+| Conference: agentic 7B 3-cycle (run 21) | 7 | 8 | 28 | 317 | 231.1 s |
+
+Reading: identical scores are a correct result, not an artifact — all
+designs of one corpus must serve the same SHACL-required fields, so
+the typing floor is constant and equality means the agent's edits are
+interaction-cost neutral (run 22's loop toggle lies off the cooperative
+path; run 23 confirmed the draft unchanged). Run 18 is the one design
+whose structure changed the cost (−16 chars, −4.5 s). Reproduce from
+`backend/`: `PYTHONPATH=$PWD uv run python ../evaluation/klm_cost.py`.
